@@ -36,12 +36,17 @@ Setiap proyek digitalisasi/rekonstruksi buku wajib memisahkan dengan tegas antar
   ```python
   # ✅ BENAR (Aman dari kutip tunggal, kutip ganda, newline, backslash)
   msg_succ = json.dumps(f"<strong>Tepat Sekali! (Opsi {correct_val})</strong><br>{expl_body}")
-  quiz_js = f"""
-  function checkQuiz_{q_id}() {{
-    ...
-    fb.innerHTML = {msg_succ};
-  }}
-  """
+  quiz_js = (
+      f"function checkQuiz_{q_id}() {{\n"
+      f"  const selected = document.querySelector('input[name=\"{q_id}\"]:checked');\n"
+      f"  const fb = document.getElementById('{q_id}-feedback');\n"
+      f"  fb.style.display = 'block';\n"
+      f"  if (selected && selected.value === '{correct_val}') {{\n"
+      f"    fb.className = 'quiz-feedback success';\n"
+      f"    fb.innerHTML = {msg_succ};\n"
+      f"  }}\n"
+      f"}}"
+  )
   ```
   2. Fungsi pengalih tab/lensa wajib menerima referensi tombol aktif secara eksplisit:
   ```javascript
