@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumbang di Dalam Kotak Tertutup — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Filsafat Bahasa & Bahasa Privat</span>
+      <span style="color:var(--accent-terracotta);">Ludwig Wittgenstein</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Kumbang di Dalam Kotak Tertutup</h1>
+      <p class="hero-subtitle">
+        Ketika setiap manusia memiliki ruang rasa batin yang tak pernah bisa dilihat oleh orang lain, bagaimana bahasa publik mampu menjembatani dunia kita?
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Bagus dan Teguh adalah dua sahabat karib yang sedang duduk di beranda kedai kopi saat senja turun. Keduanya sedang membicarakan pengalaman rasa duka mendalam saat kehilangan orang tua mereka masing-masing.
+        </p>
+        <p>
+          Bagus menggambarkan dukanya: <em>"Ketika mengingat ayahku, rasanya ada balok es dingin yang menekan ulu hatiku hingga nafasku tercekat."</em> Sementara Teguh menyahut: <em>"Bagi diriku, duka itu seperti percikan api membara yang membakar tenggorokan dan membuat kepalaku berdenyut panas."</em>
+        </p>
+        <p>
+          Keduanya terdiam. Bagus menyadari sesuatu yang ganjil: ia tidak akan pernah bisa melompat masuk ke dalam batok kepala Teguh untuk merasakan getaran rasa batin Teguh yang sesungguhnya. Bisa jadi, apa yang dirasakan Teguh saat menyebut kata 'sedih' adalah sensasi yang persis dirasakan Bagus saat ia merasa 'marah'.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Metafora Kotak Tertutup</div>
+          <p>"Bayangkan setiap orang memiliki sebuah kotak tertutup yang tidak boleh dilihat oleh orang lain," ujar Bagus. "Semua orang menyebut isi kotaknya dengan kata 'Kumbang'. Sebagian orang mungkin memiliki kumbang asli, sebagian memiliki kerikil, dan sebagian memiliki kotak kosong. Namun kata 'Kumbang' tetap digunakan dalam percakapan sehari-hari dengan lancar tanpa ada yang menyadari perbedaannya."</p>
+        </div>
+        <p>
+          Sebagaimana yang dirumuskan Ludwig Wittgenstein dalam <em>Investigasi Filosofis</em>, makna bahasa kita tidak bertumpu pada 'benda privat' di dalam batin individu. Makna sebuah kata dibentuk oleh aturan permainan bahasa (<em>language-game</em>) dan penggunaannya dalam interaksi sosial publik.
+        </p>
+        <p>
+          Objek batin yang privat itu sendiri lenyap dari analisis bahasa; yang tersisa hanyalah jembatan kesepakatan sosial yang memungkinkan manusia saling memahami di tengah keterasingan batin masing-masing.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Bahasa Privat vs Permainan Bahasa Sosial</h3>
+            <p class="fork-desc">Di manakah letak makna sejati dari kata-kata emosi batin manusia?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🌐 Pragmatisme Sosial Wittgenstein</span></div>
+              <p class="fork-subtext">Makna kata lahir dari konvensi dan penggunaan publik; rasa batin privat tidak menentukan makna bahasa.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>🔒 Realisme Pengalaman Privat</span></div>
+              <p class="fork-subtext">Kata-kata emosi merujuk pada realitas kualitatif batin yang autentik, meskipun tak bisa diverifikasi orang lain.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Argumen Bahasa Privat (Private Language Argument)</h4>
+          <p>Wittgenstein berpendapat bahwa bahasa privat murni yang hanya merujuk pada sensasi batin tanpa kriteria publik adalah mustahil, karena tidak ada standar objektif untuk membedakan antara 'mengingat dengan benar' dan 'merasa mengingat dengan benar'.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Kumbang yang Dieliminasi (Cancelling Out)</h4>
+          <p>Jika sebuah kata digunakan secara konsisten dalam komunikasi publik, isi kotak privat (apakah berbeda atau bahkan kosong) tidak memengaruhi fungsi komunikasi kata tersebut.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Permainan Bahasa (Language-Games)</h4>
+          <p>Bahasa bukanlah cermin statis realitas, melainkan alat interaksi (<em>tool</em>) yang maknanya ditentukan oleh aturan praktis penggunaannya dalam bentuk kehidupan (<em>forms of life</em>).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Keterisolasian Subjektif vs Koneksi Sosial</h4>
+          <p>Meskipun kita tidak pernah bisa bertukar rasa kualia, kehangatan empati manusia tetap terwujud melalui kesediaan mendengarkan dan merespons tindakan sesama.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Filsafat Bahasa Wittgenstein Akhir</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Fenomenologi Edmund Husserl</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Behaviorisme Logis Gilbert Ryle</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Makna adalah Penggunaan (Meaning as Use)</h4>
+      <p>Dalam <em>Philosophical Investigations</em>, Wittgenstein membongkar ilusi bahwa bahasa bekerja dengan cara melabeli objek mental privat. Bahasa adalah aktivitas sosial terikat aturan publik.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Intensionalitas Kesadaran Murni</h4>
+      <p>Husserl memandang bahwa pengalaman batin memiliki struktur intensionalitas yang valid dan esensial. Deskripsi fenomenologis atas rasa sedih atau cinta adalah fondasi sebelum ia diungkapkan dalam kata-kata.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Hantu di dalam Mesin (Ghost in the Machine)</h4>
+      <p>Ryle berargumen bahwa konsep mental (seperti 'duka' atau 'kecerdasan') merujuk pada kecenderungan perilaku (<em>behavioral dispositions</em>) yang dapat diamati, bukan zat jiwa tersembunyi.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Apa kesimpulan utama dari analogi 'Kumbang di dalam Kotak' yang diajukan Ludwig Wittgenstein?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Bahwa objek privat di dalam batin seseorang tidak memiliki peran dalam menentukan makna kata pada bahasa publik; makna kata ditentukan oleh aturan penggunaannya dalam masyarakat.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Bahwa semua jenis serangga kumbang harus dilindungi oleh undang-undang konservasi satwa.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Bahwa manusia tidak dapat berkomunikasi satu sama lain jika tidak memiliki kotak perhiasan.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Bahwa bahasa kamus harus memuat definisi ilmiah biologi untuk setiap kata emosi.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Mengapa 'bahasa privat' yang hanya dimengerti oleh satu orang dianggap bermasalah secara epistemologis menurut Wittgenstein?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Karena tidak ada kriteria independen atau standar publik untuk mengoreksi jika orang tersebut keliru menggunakan kata tersebut.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Tanpa aturan sosial bersama, konsep 'benar' dan 'salah' kehilangan maknanya.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Karena biaya pencetakan kamus privat terlalu mahal bagi individu.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Aturan bahasa membutuhkan konvensi antarsubjek agar memiliki stabilitas normatif.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Ketika Anda mengatakan 'Aku mencintaimu' atau 'Aku merasa hancur', apakah Anda yakin orang lain memahami rasa persis yang bergolak di dada Anda, ataukah kalian hanya menyepakati kode kata yang sama?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Analogi Wittgenstein membuktikan bahwa jika kita hanya bisa melihat isi batin kita sendiri, 'kumbang privat' itu tereliminasi dari fungsi bahasa; kata tetap bermakna sejauh digunakan secara tepat dalam interaksi sosial publik.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Analogi Wittgenstein membuktikan bahwa jika kita hanya bisa melihat isi batin kita sendiri, 'kumbang privat' itu tereliminasi dari fungsi bahasa; kata tetap bermakna sejauh digunakan secara tepat dalam interaksi sosial publik.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C keliru karena argumen bahasa privat adalah problem logika epistemologi, bukan problem biaya ekonomi pencetakan buku.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C keliru karena argumen bahasa privat adalah problem logika epistemologi, bukan problem biaya ekonomi pencetakan buku.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83c\udf10 Keajaiban Jembatan Sosial</h4><p>Anda melihat bahasa sebagai pencapaian kolektif peradaban. Meskipun kita terkurung dalam raga masing-masing, kesepakatan kata menyatukan langkah kita dalam harmoni.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83d\udd12 Kesunyian Ruang Batin</h4><p>Anda merasakan kesendirian eksistensial manusia. Betapapun fasihnya kata-kata terucap, misteri terdalam rasa jiwa kita tetap terkunci rapat di balik keheningan.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_023_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

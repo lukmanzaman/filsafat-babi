@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelumpuhan di Antara Dua Pilihan Sempurna — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Teori Keputusan & Rasionalitas</span>
+      <span style="color:var(--accent-terracotta);">Jean Buridan</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Kelumpuhan di Antara Dua Pilihan Sempurna</h1>
+      <p class="hero-subtitle">
+        Ketika dua opsi memiliki bobot rasional yang persis setara, nalar murni yang menolak pilihan acak justru menjerumuskan pengambil keputusan ke dalam kehancuran.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Sistem dispatch ambulans otomatis <em>Aegis-9</em> dirancang dengan kecerdasan deterministik ketat: ia hanya akan memberangkatkan armada medis jika terdapat alasan rasional dan justifikasi optimasi komparatif yang jelas.
+        </p>
+        <p>
+          Suatu malam, dua panggilan darurat kritis masuk secara bersamaan pada mikrodetik yang persis sama. Pasien A di Sektor Barat dan Pasien B di Sektor Timur keduanya berusia sama, menderita henti jantung mendadak, memiliki riwayat medis serupa, dan berjarak persis 4,200 kilometer dari pangkalan ambulans.
+        </p>
+        <p>
+          Hanya ada satu armada drone medis yang tersedia saat itu. Algoritma Aegis-9 mulai membandingkan kedua opsi: waktu tempuh identik, peluang keberhasilan 82,4% identik, dampak sosial identik. Selisih utilitas matematika menunjukkan angka nol mutlak (ΔU = 0.0000).
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Logika Internal Sistem Aegis-9</div>
+          <p>"Memilih Pasien A tanpa alasan rasional lebih unggul adalah tindakan arbitrer (irasional). Memilih Pasien B tanpa alasan rasional lebih unggul adalah tindakan arbitrer (irasional). Karena nalar murni melarang tindakan arbitrer, sistem menunda keputusan untuk menunggu data penentu baru."</p>
+        </div>
+        <p>
+          Detik demi detik berlalu dalam kebuntuan simetri sempurna. Hingga pada menit ketujuh, operator manusia yang panik menerobos ruang kontrol dan melemparkan koin logam ke udara—memilih Sektor Barat secara acak.
+        </p>
+        <p>
+          Namun waktu telah terlambat: kedua pasien telah menghembuskan napas terakhir. Sebagaimana keledai Jean Buridan yang mati kelaparan di tengah dua tumpukan jerami yang sama lezat dan berjarak sama, penolakan untuk bertindak secara acak di hadapan simetri rasional telah mengubah nalar murni menjadi instrumen pembunuhan yang konyol.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Paradoks Keledai Buridan</h3>
+            <p class="fork-desc">Bagaimana nalar praktis seharusnya bersikap saat dihadapkan pada dua pilihan yang berbobot persis sama?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🎲 Rasionalitas Keputusan Acak (Randomisasi)</span></div>
+              <p class="fork-subtext">Menggunakan keacakan (lempar koin) adalah tindakan paling rasional untuk memecahkan simetri dan mencegah kelumpuhan.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>⏳ Menuntut Alasan Penentu Substantif</span></div>
+              <p class="fork-subtext">Memilih tanpa alasan rasional adalah peruntuhan prinsip pertanggungjawaban nalar yang sah.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Paradoks Keledai Buridan (Buridan's Ass)</h4>
+          <p>Ilustrasi klasik filsafat abad pertengahan yang sering dikaitkan dengan Jean Buridan: seekor keledai yang sama-sama lapar dan haus diletakkan persis di tengah antara tumpukan jerami dan seember air, lalu mati karena tidak memiliki alasan untuk memilih salah satunya terlebih dahulu.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Perbedaan Alasan Bertindak vs Alasan Memilih</h4>
+          <p>Filsuf Edna Ullmann-Margalit membedakan antara <em>choosing</em> (memilih berdasarkan preferensi alasan) dan <em>picking</em> (mengambil secara sembarang untuk memecahkan kebuntuan ketika alasan berimbang).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Rasionalitas Menggunakan Ketidakpastian (Randomization)</h4>
+          <p>Dalam teori permainan dan sains komputer modern, menyuntikkan fungsi acak (<em>random seed</em>) adalah strategi yang sepenuhnya rasional untuk menghindari jebakan <em>deadlock</em> simetris.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Prinsip Alasan yang Cukup (Leibniz)</h4>
+          <p>G.W. Leibniz berpendapat bahwa tidak ada peristiwa yang terjadi tanpa alasan yang cukup (<em>Principle of Sufficient Reason</em>), sehingga dalam kenyataan alamiah, simetri sempurna tidak pernah benar-benar ada.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Teori Pilihan Rasional & Teori Permainan</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Determinisme Rasional Baruch Spinoza</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Pragmatisme William James</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Strategi Campuran (<em>Mixed Strategy</em>)</h4>
+      <p>Dalam teori keputusan modern karya John von Neumann dan John Nash, ketika dua strategi memiliki <em>payoff</em> yang identik, mengadopsi probabilitas acak adalah solusi matematis formal yang sah.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Keledai sebagai Mesin Konseptual</h4>
+      <p>Spinoza menerima konsekuensi Buridan: jika seorang manusia diletakkan dalam kondisi keseimbangan motif yang persis setara tanpa dorongan lain, ia memang akan binasa karena kehendak manusia digerakkan oleh kausalitas motif.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Keharusan Mengambil Keputusan Hidup</h4>
+      <p>James dalam <em>The Will to Believe</em> menyatakan bahwa dalam keputusan yang mendesak dan tak terelakkan, menolak memilih adalah sebuah pilihan itu sendiri yang sering kali berujung pada konsekuensi paling buruk.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa tindakan melempar koin (mengambil keputusan secara acak) dipandang sebagai tindakan yang rasional dalam situasi simetri sempurna?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena biaya menunda tindakan (kematian kedua pasien) jauh lebih buruk daripada biaya memilih salah satu pasien secara sembarang.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena koin logam memiliki energi magnetik yang mampu menyembuhkan penyakit jantung.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena undang-undang kesehatan mewajibkan penggunaan alat judi dalam keadaan darurat.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena dokter rumah sakit tidak memahami cara mengoperasikan komputer ambulans.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Situasi manakah dalam kehidupan manusia yang mencerminkan kebuntuan ala Keledai Buridan?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Berdiri di lorong supermarket selama setengah jam membandingkan dua kotak sereal dengan merek, harga, dan nutrisi yang persis sama.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Bingung memilih antara dua tawaran pekerjaan yang sama-sama menarik hingga kedua tenggat waktu tawaran tersebut hangus.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Memilih berlari menyelamatkan diri saat terjadi gempa bumi dahsyat.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Kelumpuhan analisis (<em>analysis paralysis</em>) pada investor yang menolak membeli saham karena dua kandidat memiliki skor evaluasi identik.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Pernahkah Anda mengalami kebuntuan karena dua pilihan hidup tampak sama baiknya atau sama buruknya? Bagaimana Anda akhirnya memecahkan kebuntuan tersebut?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Rasionalitas praktis menuntut pencapaian hasil terbaik; ketika tidak ada dasar preferensi antara A dan B, tindakan <em>picking</em> secara acak menyelamatkan satu nyawa, sedangkan menunda membunuh keduanya.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Rasionalitas praktis menuntut pencapaian hasil terbaik; ketika tidak ada dasar preferensi antara A dan B, tindakan <em>picking</em> secara acak menyelamatkan satu nyawa, sedangkan menunda membunuh keduanya.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah tindakan refleks instingtif untuk bertahan hidup, bukan kelumpuhan di hadapan dua opsi yang setara.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah tindakan refleks instingtif untuk bertahan hidup, bukan kelumpuhan di hadapan dua opsi yang setara.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83c\udfb2 Keberanian Memecah Simetri</h4><p>Anda memahami kebijaksanaan praktis: bertindak dengan ketidaksempurnaan jauh lebih menyelamatkan daripada membeku dalam kesempurnaan kalkulasi nalar murni.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\u23f3 Tuntutan Kepastian Alasan</h4><p>Anda menolak kepasrahan pada kebetulan. Namun waspadalah, dalam dunia nyata yang terus berdetak, keengganan memilih sering kali menjadi pilihan terburuk.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_025_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

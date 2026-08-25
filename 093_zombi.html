@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kota Berpenghuni Jiwa Tanpa Cahaya — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Filsafat Kesadaran & Fisikalisme</span>
+      <span style="color:var(--accent-terracotta);">David Chalmers (Philosophical Zombies)</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Kota Berpenghuni Jiwa Tanpa Cahaya</h1>
+      <p class="hero-subtitle">
+        Zombi Filosofis David Chalmers: ketika raga dan perilaku manusia dapat ditiru sempurna tanpa kesadaran batin, runtuhlah doktrin bahwa jiwa hanyalah materi fisik.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Lucia adalah seorang neurosaintis yang ditugaskan di stasiun biosfer terisolasi <em>Habitat Kolibri</em>. Di sana, ia tinggal bersama sekelompok manusia sintetis kloningan yang dikenal sebagai <em>Entitas Z (Zombi Filosofis)</em>.
+        </p>
+        <p>
+          Entitas Z bukanlah mayat hidup pemakan otak dari film horor. Secara fisik, kimiawi, dan perilaku, mereka adalah kembaran molekuler identik dari manusia normal: susunan neuron otaknya sama, letupan neurotransmiternya sama, dan mereka berbicara dalam bahasa yang fasih.
+        </p>
+        <p>
+          Jika tangan mereka tertusuk jarum, mereka akan menarik tangan, meringis, dan berkata <em>"Aduh, sakit sekali!"</em>. Jika mereka menonton film sedih, mata mereka meneteskan air mata.
+        </p>
+        <p>
+          Namun ada satu perbedaan ontologis mutlak yang tersembunyi di balik tengkorak mereka: <strong>di dalam batin mereka gelap gulita tanpa secuil pun kesadaran kualitatif (<em>all dark inside, no qualia</em>)</strong>. Tidak ada rasa sakit batin yang sesungguhnya mereka rasakan, tidak ada pengalaman keindahan warna merah yang mereka lihat; mereka adalah mesin fisik sempurna tanpa lampu kesadaran di dalamnya.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Argumen Keterbayangkan David Chalmers (<em>The Conceivability Argument</em>)</div>
+          <p>"Jika keberadaan Zombi Filosofis—makhluk yang identik secara fisik dengan manusia namun tanpa kesadaran batin—adalah hal yang <strong>dapat dibayangkan secara koheren (<em>logically conceivable</em>)</strong>, maka ini membuktikan bahwa <strong>Kesadaran Batin (<em>Consciousness</em>) BUKANLAH Materi Fisik</strong>!<br>
+          Ada fakta eksistensial ekstra di alam semesta yang melampaui susunan atom-atom materi fisik!"</p>
+        </div>
+        <p>
+          Sebagaimana argumen David Chalmers dalam <em>The Conscious Mind</em> (1996), teka-teki Zombi Filosofis adalah senjata pamungkas untuk menolak Fisikalisme Reduktif dan membuktikan keberadaan <em>Hard Problem of Consciousness</em>.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Zombi Filosofis David Chalmers</h3>
+            <p class="fork-desc">Apakah keberadaan zombi filosofis membuktikan bahwa kesadaran bukan materi fisik?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>💡 Dualisme Properti Kesadaran (David Chalmers)</span></div>
+              <p class="fork-subtext">Fisikalisme runtuh; kesadaran kualia adalah fitur fundamental semesta yang tidak dapat direduksi menjadi atom fisik.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>🧠 Fisikalisme Fungsional Murni (Daniel Dennett)</span></div>
+              <p class="fork-subtext">Zombi filosofis adalah ilusi logika mustahil; jika struktur fisik dan fungsinya identik, kesadaran otomatis hadir.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Argumen Zombi Filosofis David Chalmers (1996)</h4>
+          <p>Silogisme Chalmers: (1) Zombi filosofis dapat dibayangkan secara koheren (<em>conceivable</em>). (2) Jika dapat dibayangkan, maka mereka mungkin secara metafisis (<em>metaphysically possible</em>). (3) Jika mungkin, maka kesadaran tidak identik dengan sifat fisik materi. (4) Maka Fisikalisme salah.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Masalah Keras Kesadaran (The Hard Problem of Consciousness)</h4>
+          <p>Mengapa pemrosesan informasi elektrokimia di otak harus disertai dengan 'pengalaman rasa subjektif batin' (<em>qualia</em>)? Mengapa kita tidak berevolusi sebagai zombi tanpa kesadaran yang tetap berfungsi sempurna?</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Sanggahan Daniel Dennett: 'Kita Semua adalah Zombi'</h4>
+          <p>Dennett dalam <em>Consciousness Explained</em> menyatakan bahwa gagasan tentang 'kualia ekstra di luar fungsi pemrosesan' adalah takhayul. Kita adalah mesin biologis canggih; tidak ada 'cahaya ajaib' di luar operasi fungsional otak.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Problem Pikiran Lain (The Problem of Other Minds)</h4>
+          <p>Karena kita hanya bisa mengamati perilaku luar orang lain, bagaimana Anda tahu secara pasti bahwa teman, pasangan, atau tetangga Anda bukan zombi filosofis yang hanya berpura-pura memiliki kesadaran batin?</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Dualisme Naturalistik David Chalmers</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Ilusionisme Fisikalis (Keith Frankish & Dennett)</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Panpsikisme Terintegrasi (Integrated Information Theory)</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Kesadaran sebagai Entitas Fundamental</h4>
+      <p>Chalmers mengusulkan agar kesadaran dianggap sebagai entitas fundamental semesta (seperti massa, muatan listrik, atau ruang-waktu) yang memiliki hukum psikofisik penghubung tersendiri.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Kualia sebagai Ilusi Pengguna</h4>
+      <p>Penganut ilusionisme berargumen bahwa klaim 'adanya kualia privat yang tak terjangkau sains' adalah ilusi representasional yang diciptakan oleh sistem monitoring internal otak kita sendiri.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Percikan Kesadaran di Segala Struktur</h4>
+      <p>IIT (Giulio Tononi) menyatakan bahwa setiap sistem fisik yang memiliki integrasi informasi tinggi (<em>Phi</em>) secara niscaya memiliki kesadaran subjektif; sehingga zombi fisik dengan Phi tinggi mustahil tanpa kesadaran.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa menurut David Chalmers, jika Zombi Filosofis dapat dibayangkan secara logis (<em>conceivable</em>), maka doktrin Fisikalisme (bahwa segalanya adalah materi) terbukti salah?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena jika sebuah dunia yang identik secara fisik dengan dunia kita dapat eksis tanpa adanya kesadaran batin, maka kesadaran batin di dunia kita adalah sebuah fakta ekstra yang tidak dapat dijelaskan atau direduksi murni oleh hukum-hukum materi fisik.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Because zombi filosofis membutuhkan konsumsi daging segar untuk bertahan hidup.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena biosfer laboratorium luar angkasa mengalami kebocoran gas helium.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Because para peneliti dilarang melakukan uji coba kloning manusia di bawah undang-undang kesehatan.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Ciri-ciri manakah yang membedakan 'Zombi Filosofis' (<em>P-Zombie</em>) dari mayat hidup dalam film horor fiksi populer?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Zombi filosofis memiliki struktur anatomi biologis dan reaksi saraf yang persis sama 100% dengan manusia normal.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Zombi filosofis mampu bercakap-cakap, tersenyum, dan berdebat tentang filsafat tanpa perilaku agresif atau membusuk.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Zombi filosofis selalu berjalan tertatih-tatih sambil mengerang di malam hari.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Zombi filosofis tidak memiliki pengalaman kualia subjektif batin (gelap gulita di dalam kesadaran).</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Pernahkah Anda merenungkan: mengapa letupan aliran listrik dan reaksi kimia di dalam batok kepala Anda menghasilkan 'rasa pedih', 'warna biru', dan 'hangatnya rasa rindu', alih-alih hanya beroperasi dalam kegelapan bisu seperti mesin kalkulator?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Inti Argumen Keterbayangkan Chalmers: jika fakta fisik tidak menjamin hadirnya kesadaran (<em>physical facts do not logically entail phenomenal facts</em>), maka kesadaran adalah properti non-fisik mandiri.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Inti Argumen Keterbayangkan Chalmers: jika fakta fisik tidak menjamin hadirnya kesadaran (<em>physical facts do not logically entail phenomenal facts</em>), maka kesadaran adalah properti non-fisik mandiri.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah gambaran zombi horor Hollywood, bukan konsep eksperimen pemikiran filsafat analitik.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah gambaran zombi horor Hollywood, bukan konsep eksperimen pemikiran filsafat analitik.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83d\udca1 Keajaiban Cahaya Kesadaran</h4><p>Anda merasakan sakralnya misteri batin. Kesadaran adalah anugerah teragung semesta\u2014cahaya kualia yang memberi warna, rasa, dan makna pada tarian materi kosmos.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83e\udde0 Kesatuan Harmoni Fisik</h4><p>Anda memeluk keutuhan materi. Bagi Anda, tarian sinapsis dan aliran darah raga kita adalah kesadaran itu sendiri, tanpa perlu mencari hantu ekstra di balik mesin.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_093_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

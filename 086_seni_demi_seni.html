@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahakarya di Dalam Gua Abadi — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Otonomi Seni & Pertimbangan Moral</span>
+      <span style="color:var(--accent-terracotta);">Estetisisme vs Moralitas Seni</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Mahakarya di Dalam Gua Abadi</h1>
+      <p class="hero-subtitle">
+        Uji Isolasi G.E. Moore: apakah sebuah patung agung tetap bernilai dan indah ketika terkurung di dalam kegelapan abadi tanpa pernah dilihat mata manusia?
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Dalam proyek ekskavasi terowongan geologis di lereng Gunung Merbabu, arkeolog Marion menemukan sebuah ruang kubah bawah tanah kuno yang tertutup segel batu granit tebal.
+        </p>
+        <p>
+          Melalui pemindaian sensor sonik mikro beresolusi kuantum, terungkap bahwa di dalam ruang hampa udara tersebut berdiri sebuah patung emas murni Dewi Saraswati abad kesembilan dengan keindahan pahatan yang tiada duanya di dunia: proporsi tubuhnya sempurna, ekspresi wajahnya memancarkan kedamaian spiritual agung, dan lekukan selendang emasnya luar biasa memukau.
+        </p>
+        <p>
+          Namun laporan tim seismik menyatakan kenyataan pahit: kubah tersebut berada di atas kantung magma aktif dan gas beracun. Upaya mengebor atau membuka pintu batu tersebut dipastikan akan memicu ledakan vulkanik instan yang menghancurkan seluruh patung dan menewaskan ribuan warga desa di kaki gunung.
+        </p>
+        <p>
+          Satu-satunya cara agar patung emas itu tetap utuh adalah <em>mengecor lubang terowongan dengan semen permanen dan membiarkan patung itu berdiri di dalam kegelapan abadi selamanya</em>, tanpa akan pernah ada satu pasang mata manusia pun yang melihatnya hingga akhir zaman.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Uji Isolasi G.E. Moore (The Isolation Test)</div>
+          <p>Filsuf G.E. Moore dalam <em>Principia Ethica</em> (1903) mengajukan pertanyaan ontologis radikal: <em>"Bayangkan sebuah dunia yang dipenuhi karya seni agung dan pemandangan luar biasa indah yang tak pernah disaksikan oleh satu pun makhluk berkesadaran; dan bandingkan dengan dunia kedua yang berupa tumpukan sampah buruk rupa yang juga tak pernah disaksikan siapa pun. Apakah dunia pertama yang indah itu tetap lebih baik daripada dunia yang buruk rupa?"</em></p>
+        </div>
+        <p>
+          Apakah Keindahan (<em>Beauty</em>) memiliki <strong>Nilai Intrinsik Mandiri</strong> yang tetap bernilai luhur meskipun terkurung dalam kegelapan abadi, ataukah keindahan hanyalah <strong>Nilai Relasional Subjektif</strong> yang baru tercipta saat disaksikan oleh kesadaran manusia?
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Uji Isolasi Keindahan G.E. Moore</h3>
+            <p class="fork-desc">Apakah patung Dewi Saraswati tersebut tetap bernilai indah di dalam kegelapan abadi tanpa penonton?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>✨ Realisme Nilai Intrinsik (G.E. Moore)</span></div>
+              <p class="fork-subtext">Keindahan bernilai pada dirinya sendiri; eksistensi objek indah memperkaya nilai semesta terlepas dari ada tidaknya pengamat.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>👁️ Relasionalisme Reseptif Estetika</span></div>
+              <p class="fork-subtext">Nilai seni hanya bermakna dalam pengalaman apresiasi kesadaran; tanpa mata manusia, itu hanyalah susunan atom logam bisu.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Uji Isolasi G.E. Moore (The Isolation Test, 1903)</h4>
+          <p>Metode Moore untuk menguji nilai intrinsik: mempertimbangkan suatu keadaan dalam isolasi mutlak dari segala konsekuensi atau pengalaman pengamat untuk melihat apakah ia tetap memiliki nilai kebaikan (<em>intrinsic goodness</em>).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Objektivisme vs Subjektivisme Nilai</h4>
+          <p>Objektivis meyakini keindahan adalah properti riil dari proporsi dan harmoni wujud; subjektivis berpendapat bahwa keindahan sepenuhnya berada di mata yang memandang (<em>in the eye of the beholder</em>).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Kesatuan Organik (Organic Unities)</h4>
+          <p>Moore mengakui bahwa gabungan antara 'objek indah' dan 'kesadaran yang mengapresiasinya' membentuk kesatuan organik (<em>organic unity</em>) bernilai tertinggi, namun objek itu sendiri tetap memiliki nilai positif dasar.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Pelestarian Warisan Tersembunyi</h4>
+          <p>Mengapa kita rela menghabiskan dana miliaran untuk merestorasi makam kuno di bawah piramida yang mungkin tidak akan pernah dibuka untuk turis umum? Karena rasa hormat pada keberadaan keagungan itu sendiri.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Realisme Moral & Estetika G.E. Moore</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Pragmatisme Humanistik John Dewey</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Kosmologi Antroposentris</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Kebaikan Non-Naturalistik</h4>
+      <p>Moore berpendapat bahwa 'Indah' dan 'Baik' adalah properti sederhana non-fisik. Semesta yang memuat benda indah secara objektif lebih bernilai daripada semesta yang berisi kekacauan buruk rupa.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Seni sebagai Pengalaman (<em>Art as Experience</em>)</h4>
+      <p>Dewey menolak pemisahan seni dari kehidupan manusia. Nilai seni bukan zat misterius yang menempel di batu, melainkan peristiwa interaksi hidup (<em>aesthetic transaction</em>) antara karya dan penikmatnya.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Ketiadaan Nilai di Alam Semesta Bisu</h4>
+      <p>Perspektif fisikalis memandang materi di alam semesta tanpa kesadaran hanyalah debu dan atom netral. Nilai makna, etika, dan estetika sepenuhnya merupakan proyeksi biologis pikiran manusia.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Berdasarkan 'Uji Isolasi' (<em>Isolation Test</em>) filsuf G.E. Moore, mengapa patung emas Dewi Saraswati tetap dinilai memiliki kebaikan dan nilai di dalam gua gelap abadi?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena keberadaan fisik dari sebuah objek yang harmonis dan indah secara intrinsik menjadikan keadaan alam semesta lebih bernilai daripada semesta yang hanya berisi keburukan dan kekosongan, terlepas dari apakah ada mata manusia yang menyaksikannya.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Because patung emas murni dapat digadaikan ke bank sentral dengan bunga rendah.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena gas beracun di dalam gua dapat digunakan sebagai bahan bakar roket.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena penduduk desa setempat menyembah dewa-dewa mitologi kuno.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah dari pernyataan berikut yang mendukung pandangan bahwa 'keindahan seni menuntut kehadiran kesadaran manusia'?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Pengalaman estetik adalah dialog makna dan resonansi emosional antara karya dan jiwa penikmatnya.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Tanpa ada pikiran yang menginterpretasi, patung emas di gua gelap hanyalah susunan molekul unsur kimia bernomor atom 79.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Semua museum seni di dunia wajib mematikan lampu sorot galeri pada siang hari.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Nilai estetika adalah konstruksi nilai yang diciptakan oleh budaya dan bahasa manusia.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Bayangkan sebuah lukisan terindah di dunia yang terkunci rapat di dalam brankas baja di dasar palung laut terdalam dan tidak akan pernah dilihat oleh siapa pun. Apakah Anda merasa berharga bahwa lukisan itu tetap ada di bumi?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>G.E. Moore membuktikan bahwa keindahan memiliki nilai intrinsik mandiri; dunia yang indah dalam isolasi mutlak tetap lebih unggul daripada dunia yang buruk rupa.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. G.E. Moore membuktikan bahwa keindahan memiliki nilai intrinsik mandiri; dunia yang indah dalam isolasi mutlak tetap lebih unggul daripada dunia yang buruk rupa.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah rincian operasional yang tidak relevan secara filosofis.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah rincian operasional yang tidak relevan secara filosofis.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\u2728 Kesakralan Eksistensi Keindahan</h4><p>Anda memandang keindahan sebagai permata abadi semesta. Ada nilai agung dalam keberadaan yang murni, terbebas dari tuntutan untuk dipamerkan kepada mata manusia.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83d\udc41\ufe0f Kehangatan Perjumpaan Batin</h4><p>Anda melihat seni sebagai pelukan antarkesadaran. Tanpa ada mata yang memandang dan hati yang tergetar, keindahan hanyalah batu bisu dalam malam abadi.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_086_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

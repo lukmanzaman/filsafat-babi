@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Kejujuran di Pulau Kei — Eksperimen Epistemologi Skeptisisme & Pengalaman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 60px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 30px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .badge-alt {
+      background: #EDF4EA; color: var(--accent-olive); border: 1px solid rgba(63,94,56,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 40px; }
+    .entry-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent-terracotta);
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 8px;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 38px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 640px; margin: 0 auto;
+    }
+    .meta-box {
+      margin: 24px 0 36px; padding: 14px 20px; background: var(--bg-surface-soft);
+      border-radius: var(--radius-md); border: 1px solid var(--border-strong);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+      font-size: 12.5px;
+    }
+    .meta-item strong { color: var(--accent-ink); display: block; margin-bottom: 2px; }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 2px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 30px; margin: 45px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 24px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 21px; color: var(--accent-ink); margin-bottom: 8px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 18px 20px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .fork-subtext { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 22px; padding: 18px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14.5px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 45px 0 24px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14.5px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 8px;
+    }
+    .reflection-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 8px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 20px;
+    }
+    .lens-tab-btn {
+      padding: 10px 18px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 22px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 16px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 24px; margin-bottom: 24px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 10px 22px;
+      border-radius: var(--radius-full); font-size: 13px; font-weight: 600; cursor: pointer;
+      margin-top: 10px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 16px; padding: 14px 18px; border-radius: 8px; font-size: 13.5px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 40px; padding: 24px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 15px; color: var(--accent-amber); margin-bottom: 8px; }
+    .journal-textarea {
+      width: 100%; height: 110px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 8px 18px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 12px; color: var(--accent-olive); margin-left: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Epistemologi Skeptisisme & Kesaksian</span>
+      <span style="color:var(--accent-terracotta);">David Hume</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Audit Kejujuran di Pulau Terpencil</h1>
+      <p class="hero-subtitle">
+        Ketika seorang pemeriksa senior menolak memercayai laporan kas tanpa kebocoran karena bertentangan dengan tiga puluh tahun pengalamannya membongkar tabiat manusia.
+      </p>
+    </header>
+
+    <!-- NARRATIVE SECTION -->
+    <article class="narrative-body">
+      <p>
+        Selama tiga puluh tahun memimpin investigasi tindak pidana korupsi di lebih dari seribu kabupaten di seluruh nusantara, Drs. Bambang Tejo (58 tahun) memegang satu aksioma tak tergoyahkan: <em>di mana ada tumpukan uang tunai bantuan sosial tanpa pengawasan ketat, di situ niscaya terjadi kebocoran dan penyalahgunaan wewenang</em>.
+      </p>
+      <p>
+        Bagi Bambang, aksioma ini bukan prasangka melainkan kesimpulan induktif dari seribu berkas perkara nyata yang ia sidik. Tidak pernah ada satu pun pengecualian sepanjang tiga dekade hidupnya.
+      </p>
+      <p>
+        Namun pagi ini di ruang kerjanya di Jakarta, Siti Nurhaliza (28 tahun)—auditor muda peraih predikat terbaik yang terkenal memiliki integritas moral tanpa cela—meletakkan berkas audit dana bansos senilai Rp 120 Miliar dari sebuah kepulauan terpencil di Maluku Tenggara.
+      </p>
+      
+      <div class="dialogue-box">
+        <div class="dialogue-speaker">Siti Nurhaliza • Auditor Forensik Lapangan</div>
+        <p>"Pak Bambang, kami memeriksa 45 desa adat selama tiga bulan. Hasilnya nol rupiah kebocoran. Tidak ada kwitansi fiktif, tidak ada uang pelicin, dan sisa dana Rp 3,8 Miliar dikembalikan utuh ke kas kasda oleh para tetua kampung karena target sembako warga telah terpenuhi. Hukum adat <em>Larvul Ngabal</em> membuat warga memandang mengambil sebutir beras haram sebagai aib kutukan tujuh keturunan. Integritas mereka seratus persen murni."</p>
+      </div>
+
+      <p>
+        Bambang menatap berkas tebal itu, lalu meletakkannya kembali ke meja tanpa membubuhkan tanda tangan pengesahan. Wajahnya mengeras dalam skeptisisme dingin:
+      </p>
+
+      <div class="dialogue-box">
+        <div class="dialogue-speaker">Drs. Bambang Tejo • Pengawas Forensik Senior</div>
+        <p>"Siti, saya mengenal kejujuran dan ketajaman analisismu. Namun dengarkan saya: dalam tiga puluh tahun pengalaman saya memeriksa birokrasi dan tabiat manusia, seribu dari seribu entitas selalu mengejar kepentingan pribadi. Menurut nalar probabilitas David Hume: kemungkinan bahwa kau ditipu oleh persekongkolan pembukuan fiktif tingkat tinggi, tersihir oleh keramahan lokal, atau luput memeriksa rekening tersembunyi jauh lebih besar daripada kemungkinan bahwa kodrat manusia tiba-tiba berubah suci di satu pulau terpencil. Menolak memercayai laporanmu adalah keharusan nalar skeptis yang sehat!"</p>
+      </div>
+
+      <p>
+        Siti membalas dengan mata bergetar: <em>"Bapak menyebut diri sebagai empirisis yang berpegang pada fakta. Namun ketika fakta baru tentang keluhuran manusia hadir di depan mata, Bapak menolaknya semata-mata karena hal itu tidak pernah terjadi di dalam ruang sempit pengalaman masa lalu Bapak!"</em>
+      </p>
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    <section class="fork-card">
+      <div class="fork-header">
+        <h3 class="fork-title">Eksperimen Keputusan: Sikap Manakah yang Memenuhi Nalar Kritis?</h3>
+        <p class="fork-desc">Tentukan pertimbangan epistemologis Anda dalam menimbang kesaksian tentang integritas manusia.</p>
+      </div>
+      <div class="fork-options">
+        <button class="fork-btn" onclick="triggerFork('opt1')">
+          <div class="fork-label"><span>🛡️ Sikap Bambang (Skeptisisme Humean)</span></div>
+          <p class="fork-subtext">Rasional menolak laporan integritas mutlak sebelum ada pembuktian ulang independen; pengalaman seragam masa lalu adalah benteng pertahanan akal sehat.</p>
+        </button>
+        <button class="fork-btn" onclick="triggerFork('opt2')">
+          <div class="fork-label"><span>🌱 Sikap Siti (Keterbukaan Fenomenologis)</span></div>
+          <p class="fork-subtext">Pengalaman masa lalu yang terbatas tidak boleh menjadi dogma universal; menolak kemungkinan kebajikan baru adalah bentuk sinisme yang menutup mata pada realitas.</p>
+        </button>
+      </div>
+      <div class="fork-feedback" id="fork-feedback-box"></div>
+    </section>
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      <div class="reflection-card">
+        <h4>1. Asumsi Keseragaman Tabiat Manusia</h4>
+        <p>Bambang mengasumsikan bahwa perilaku manusia di seluruh pelosok bumi selalu seragam mengikuti pola koruptif yang pernah ia saksikan. Namun, menyimpulkan tabiat seluruh masyarakat dari sampel masa lalu adalah generalisasi induktif yang tidak memiliki jaminan kepastian mutlak.</p>
+      </div>
+      <div class="reflection-card">
+        <h4>2. Kaidah Hume tentang Bobot Kesaksian</h4>
+        <p>David Hume berargumen bahwa semakin luar biasa suatu klaim menyimpang dari pengalaman umum, semakin besar pula tuntutan bukti yang dibutuhkan. Bagi Bambang, 'kejujuran mutlak birokrasi' adalah peristiwa yang begitu langka sehingga kesaksian auditor tunggal secara statistik belum cukup meyakinkan.</p>
+      </div>
+      <div class="reflection-card">
+        <h4>3. Paradoks Angsa Hitam Moral</h4>
+        <p>Menemukan seribu kasus korupsi tidak pernah membuktikan bahwa semua manusia pasti korup. Sebaliknya, keberadaan satu komunitas adat yang terbukti menjaga amanah secara murni sudah cukup untuk memfalsifikasi generalisasi sinis tentang kodrat manusia.</p>
+      </div>
+      <div class="reflection-card">
+        <h4>4. Rasionalitas Epistemik vs Kebenaran Faktual</h4>
+        <p>Bambang bertindak sepenuhnya rasional secara epistemik berdasarkan data seragam yang ia miliki seumur hidup. Namun rasionalitas skeptis tersebut tetap membuatnya <em>keliru secara faktual</em>, karena dunianya dibatasi oleh lingkungan peradilan yang hanya mempertemukannya dengan orang-orang bersalah.</p>
+      </div>
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Epistemologis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Empirisme Skeptis Hume</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Epistemologi Bayesian</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Kritik Sinisme Epistemik</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Empirisme Skeptis David Hume: "Timbang Probabilitas Tertinggi"</h4>
+      <p>Hume membela kehati-hatian Bambang. Seorang pengamat yang bijak wajib menimbang kemungkinan mana yang lebih besar: apakah tatanan sosiologis manusia yang telah teruji ribuan kali tiba-tiba lenyap, ataukah ada kekhilafan dalam metode audit lapangan? Selama bukti pengujian kedua belum ada, menolak laporan adalah sikap rasional yang menjaga integritas kelembagaan.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Epistemologi Bayesian: "Pembaruan Derajat Keyakinan"</h4>
+      <p>Pendekatan Bayesian menunjukkan bahwa meskipun probabilitas awal (<em>prior probability</em>) tentang kejujuran mutlak sangat rendah, hadirnya bukti kuat dari saksi yang terbukti berkredibilitas tinggi (Dr. Siti) menuntut kita untuk menaikkan derajat keyakinan dan melakukan verifikasi lapangan langsung, bukan menolaknya mentah-mentah.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Kritik Sinisme Epistemik: "Bahaya Kebutaan Paradigma"</h4>
+      <p>Ketika pengalaman masa lalu dijadikan dogma mutlak, skeptisisme ilmiah tergelincir menjadi sinisme yang merusak. Jika institusi audit menolak memercayai kemungkinan adanya pemerintahan yang bersih, mereka akan memadamkan harapan dan merusak insentif moral bagi masyarakat yang sungguh-sungguh hidup jujur.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman Filosofis</h3>
+
+    <div class="quiz-card">
+      <div class="quiz-question">1. Menurut epistemologi David Hume, mengapa sikap penolakan Bambang terhadap laporan Siti dianggap bernalar secara tepat (<em>reasoned justly</em>), meskipun Bambang mungkin keliru secara faktual?</div>
+      <label class="quiz-option"><input type="radio" name="q1" value="A"> A. Karena secara rasional, derajat keyakinan seseorang wajib diproporsikan sesuai dengan totalitas bobot pengalaman empiris seragam yang telah ia kumpulkan seumur hidup.</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="B"> B. Karena auditor senior memiliki otoritas hukum mutlak untuk membatalkan hasil audit bawahan.</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="C"> C. Karena dana bantuan sosial di Indonesia selalu habis terpakai tanpa sisa.</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="D"> D. Karena masyarakat kepulauan terpencil tidak memahami tata kelola keuangan modern.</label>
+      <button class="quiz-btn" onclick="checkQ1()">Periksa Jawaban</button>
+      <div class="quiz-feedback" id="q1-feedback"></div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-question">2. (Pilihan Majemuk) Pelajaran epistemologi mendalam apa saja yang dapat dipetik dari dilema antara Bambang dan Siti?</div>
+      <label class="quiz-option"><input type="checkbox" name="q2" value="A"> A. Sikap yang sepenuhnya rasional secara epistemik tetap dapat menghasilkan kesimpulan yang salah di hadapan realitas baru yang belum pernah dialami.</label>
+      <label class="quiz-option"><input type="checkbox" name="q2" value="B"> B. Generalisasi induktif dari seribu pengalaman masa lalu tidak pernah menjamin kepastian mutlak bagi kasus berikutnya.</label>
+      <label class="quiz-option"><input type="checkbox" name="q2" value="C"> C. Penyelidik forensik dilarang mempercayai auditor yang berusia lebih muda.</label>
+      <label class="quiz-option"><input type="checkbox" name="q2" value="D"> D. Menolak anomali semata-mata karena kebiasaan masa lalu berisiko mengubah kehati-hatian skeptis menjadi kebutaan dogmatis.</label>
+      <button class="quiz-btn" onclick="checkQ2()">Periksa Jawaban</button>
+      <div class="quiz-feedback" id="q2-feedback"></div>
+    </div>
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Pernahkah pengalaman buruk di masa lalu membuat Anda menolak memercayai ketulusan atau kejujuran seseorang di hadapan Anda? Catat perenungan Anda di bawah:
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan refleksi epistemologis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Fork Feedback
+    function triggerFork(type) {
+      const box = document.getElementById('fork-feedback-box');
+      box.style.display = 'block';
+      if (type === 'opt1') {
+        box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83d\udee1\ufe0f Sikap Skeptisisme Proporsional</h4><p>Anda memprioritaskan kekuatan probabilitas data masa lalu. Langkah ini melindungi institusi dari kelalaian audit, namun membuat Anda buta terhadap terobosan integritas moral nyata yang tumbuh di masyarakat adat.</p>";
+      } else {
+        box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83c\udf31 Sikap Keterbukaan Epistemik</h4><p>Anda bersedia memperbarui keyakinan (*Bayesian updating*) di hadapan kesaksian berintegritas. Sikap ini membuka ruang bagi pengakuan atas kebajikan masyarakat, namun menuntut verifikasi data lanjutan yang sangat ketat.</p>";
+      }
+    }
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    // Quiz 1
+    function checkQ1() {
+      const selected = document.querySelector('input[name="q1"]:checked');
+      const fb = document.getElementById('q1-feedback');
+      fb.style.display = 'block';
+      if (!selected) {
+        fb.className = 'quiz-feedback error';
+        fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+        return;
+      }
+      if (selected.value === 'A') {
+        fb.className = 'quiz-feedback success';
+        fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Bagi David Hume, rasionalitas dinilai dari kepatuhan menimbang derajat keyakinan secara proporsional sesuai dengan bobot total bukti empiris yang dimiliki subjek pada saat itu.";
+      } else {
+        fb.className = 'quiz-feedback error';
+        fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Hume membela sikap skeptis Bambang karena secara epistemik, ia bertindak konsisten dengan seribu data empiris seragam yang telah ia saksikan seumur hidupnya.";
+      }
+    }
+
+    // Quiz 2
+    function checkQ2() {
+      const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value);
+      const fb = document.getElementById('q2-feedback');
+      fb.style.display = 'block';
+      const isCorrect = checked.includes('A') && checked.includes('B') && checked.includes('D') && !checked.includes('C');
+      if (isCorrect) {
+        fb.className = 'quiz-feedback success';
+        fb.innerHTML = "<strong>Luar Biasa! Jawaban Anda Benar (A, B, dan D).</strong><br>Opsi C keliru karena metode pembuktian tidak bergantung pada hierarki senioritas. Dilema induksi membuktikan bahwa pengalaman masa lalu yang konsisten sekalipun tidak pernah menjamin kepastian mutlak di masa depan.";
+      } else {
+        fb.className = 'quiz-feedback error';
+        fb.innerHTML = "<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>A, B, dan D</strong>. Opsi C keliru karena integritas data ilmiah berpijak pada verifikasi faktual, bukan prasangka usia.";
+      }
+    }
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_003_audit_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

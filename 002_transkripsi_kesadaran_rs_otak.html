@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garis Hayat yang Terbelah — Eksperimen Identitas Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Identitas Personal & Paradoks Duplikasi</span>
+      <span style="color:var(--accent-terracotta);">Derek Parfit</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Garis Hayat yang Terbelah</h1>
+      <p class="hero-subtitle">
+        Ketika proses pemindahan pola kesadaran berhasil melahirkan kembali raga yang utuh, sementara napas yang lama terbangun dan dihadapkan pada detik-detik terakhirnya.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      <p>
+        Reza selalu percaya bahwa keberadaannya ditentukan oleh apa yang ia simpan di dalam kepalanya: kenangan masa kecil di kaki bukit bersama almarhum ayahnya, janji setia kepada istrinya saat mereka masih mengontrak rumah petak sempit, serta prinsip keras kepala yang membuatnya menolak suap dari pengusaha tambang mana pun.
+      </p>
+      <p>
+        Ketika dokter memvonis bahwa tumor ganas di pangkal otaknya tak lagi bisa dioperasi dan sisa hidupnya tinggal hitungan hari, sebuah prosedur medis regeneratif mutakhir ditawarkan. Pola saraf, jaringan ingatan, dan seluruh kepribadiannya dipindai secara molekuler untuk ditranskripsikan ke dalam tubuh biologis baru yang sehat dan bebas kanker.
+      </p>
+      <p>
+        Rencananya sederhana dan bersih: saat obat bius bekerja, pemindaian selesai, dan raga baru mulai bernapas, raga lamanya yang sekarat akan dihentikan jantungnya tanpa rasa sakit. Dalam teori, Reza hanya akan merasa terpejam sesaat dan terbangun dengan napas yang segar.
+      </p>
+      <p>
+        Namun pengaruh obat bius pudar lebih cepat dari perkiraan mesin. Reza membuka kelopak matanya yang berat di atas ranjang perawatan. Tenggorokannya tercekat oleh selang oksigen, tubuhnya dingin dan tak sanggup digerakkan.
+      </p>
+      <p>
+        Melalui kaca bening pembatas ruangan, ia melihat pemandangan yang membuat jantungnya berdegup kacau. Di lorong yang terang benderang, seorang pria dengan perawakan tegap dan wajah yang persis dirinya sepuluh tahun lalu sedang merengkuh pundak istrinya. Reza mendengar suara pria itu—suaranya sendiri, dengan tawa renyah yang biasa ia gunakan untuk menenangkan anak bungsunya: <em>"Rina, aku pulang. Badainya sudah lewat. Sekarang kita bisa menata hidup lagi."</em>
+      </p>
+
+      <div class="dialogue-box">
+        <div class="dialogue-speaker">Dokter Penanggung Jawab</div>
+        <p>"Pak Reza, pemindahan pola sinapsis Anda sukses sempurna tanpa distorsi sedikit pun. Lelaki di luar sana mengingat semua yang Anda ingat, mencintai keluarga Anda dengan intensitas yang sama persis, dan akan meneruskan hidup Anda. Namun raga di ranjang ini mengalami penolakan organ dan akan berhenti bernapas dalam beberapa menit. Tenanglah, Anda tidak kehilangan masa depan Anda, karena Anda sedang berdiri di luar sana."</p>
+      </div>
+
+      <p>
+        Reza di atas ranjang menatap jemarinya yang pucat dan gemetar. Sebuah kesadaran dingin dan sepi menyergap dadanya: <em>Jika sosok di luar sana adalah 'Aku', lantas siapa yang saat ini sedang merasa kesakitan dan menatap ajal di ranjang ini? Apakah aku sungguh-sungguh melanjutkan hidup, ataukah aku sedang terbunuh sementara sebuah tiruan sempurna melenggang bebas mengambil alih duniaku?</em>
+      </p>
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    <section class="fork-card">
+      <div class="fork-header">
+        <h3 class="fork-title">Eksperimen Keputusan: Siapakah Diri yang Sejati?</h3>
+        <p class="fork-desc">Di manakah letak hakikat kelangsungan hidup seseorang ketika pola kesadaran dan raga terbelah?</p>
+      </div>
+      <div class="fork-options">
+        <button class="fork-btn" onclick="triggerFork('opt1')">
+          <div class="fork-label"><span>🧬 Raga yang Sedang Sekarat</span></div>
+          <p class="fork-subtext">Identitas terikat mutlak pada keutuhan organisme biologis; pria di luar hanyalah salinan tanpa sambungan batin langsung.</p>
+        </button>
+        <button class="fork-btn" onclick="triggerFork('opt2')">
+          <div class="fork-label"><span>🧠 Pola Batin yang Berkelanjutan</span></div>
+          <p class="fork-subtext">Yang terpenting dari keberadaan manusia adalah kesinambungan ingatan dan karakter (Relasi-R); Reza tetap hidup di raga baru.</p>
+        </button>
+      </div>
+      <div class="fork-feedback" id="fork-feedback-box"></div>
+    </section>
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      <div class="reflection-card">
+        <h4>1. Kesinambungan Psikologis John Locke</h4>
+        <p>Bagi filsuf John Locke, seseorang adalah dirinya sendiri sejauh kesadaran dan ingatannya bersambung ke masa lalu. Dari sudut pandang ini, pria di lorong adalah Reza yang sah karena ia mewarisi seluruh riwayat batin Reza.</p>
+      </div>
+      <div class="reflection-card">
+        <h4>2. Keruntuhan Logika Identitas</h4>
+        <p>Identitas secara logika adalah hubungan satu-ke-satu yang tidak bisa dibagi. Jika proses duplikasi menghasilkan dua individu yang sama-sama sadar secara serentak, maka konsep 'orang yang sama' kehilangan makna matematisnya.</p>
+      </div>
+      <div class="reflection-card">
+        <h4>3. Reduksionisme Derek Parfit</h4>
+        <p>Derek Parfit berargumen bahwa pertanyaan 'apakah sosok itu aku?' adalah perdebatan kata-kata kosong. Yang sungguh-sungguh bernilai dalam kelangsungan hidup bukanlah identitas kaku, melainkan keberlanjutan relasi psikologis (<em>Relasi-R</em>).</p>
+      </div>
+      <div class="reflection-card">
+        <h4>4. Kengerian Sudut Pandang Pertama</h4>
+        <p>Meskipun dunia luar dan keluarga Reza terpuaskan oleh kehadiran raga baru, dari sudut pandang kesadaran yang terbaring di ranjang, kematian tetaplah kepunahan mutlak yang dingin dan tak terwakilkan.</p>
+      </div>
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Identitas</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Animalisme Biologis</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Reduksionisme Parfit</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Fenomenologi Batin</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Animalisme Biologis: "Kita Adalah Hewan Bertubuh Nyata"</h4>
+      <p>Manusia pada hakikatnya adalah organisme biologis yang memiliki lintasan ruang dan waktu tak terputus. Menyalin memori ke raga baru tidak pernah memindahkan subjeknya; raga lama yang sekarat adalah Reza asli yang sedang menghadapi kematian sejati.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Reduksionisme Derek Parfit: "Kelangsungan Pola, Bukan Wadah"</h4>
+      <p>Bagi Parfit, diri bukanlah zat jiwa yang tak terbagi, melainkan untaian jalinan ingatan, niat, dan karakter. Selama untaian itu terus mengalir di raga baru, kelangsungan hidup telah tercapai sebaik mungkin tanpa perlu meratapi wadah materi yang rusak.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Fenomenologi Kesadaran: "Keterisolasian Rasa Subjektif"</h4>
+      <p>Kesadaran orang pertama bersifat privat dan terisolasi. Pria di lorong tidak merasakan sesak napas atau rasa takut yang sedang berkecamuk di dada Reza di atas ranjang. Ketiadaan jembatan rasa ini membuktikan bahwa duplikasi bukanlah pemindahan diri, melainkan kelahiran individu lain.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+
+    <div class="quiz-card">
+      <div class="quiz-question">1. Mengapa momen terbangunnya raga lama di ranjang membongkar kerapuhan klaim bahwa 'Reza telah berhasil berpindah raga'?</div>
+      <label class="quiz-option"><input type="radio" name="q1" value="A"> A. Karena membuktikan bahwa proses pemindaian hanyalah mencetak makhluk kedua, sementara subjek sadar yang pertama tetap terkurung menghadapi kematiannya sendiri.</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="B"> B. Karena peralatan medis rumah sakit belum memiliki sertifikasi internasional.</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="C"> C. Karena keluarga pasien menolak menerima kehadiran raga baru.</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="D"> D. Karena memori masa lalu manusia tidak dapat direkam oleh komputer.</label>
+      <button class="quiz-btn" onclick="checkQ1()">Periksa Jawaban</button>
+      <div class="quiz-feedback" id="q1-feedback"></div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-question">2. (Pilihan Majemuk) Gagasan filosofis manakah yang tepat dalam menelaah paradoks kelangsungan hidup manusia pada cerita ini?</div>
+      <label class="quiz-option"><input type="checkbox" name="q2" value="A"> A. Yang terpenting dalam kelangsungan hidup menurut Parfit adalah kesinambungan psikologis (Relasi-R), bukan keutuhan zat materi yang persis sama.</label>
+      <label class="quiz-option"><input type="checkbox" name="q2" value="B"> B. Kematian raga biologis tidak dapat dihapuskan maknanya bagi subjek yang mengalaminya, kendati salinan dirinya hidup makmur di luar sana.</label>
+      <label class="quiz-option"><input type="checkbox" name="q2" value="C"> C. Identitas personal dapat dimiliki oleh dua tubuh yang berbeda secara bersamaan tanpa menimbulkan kontradiksi logika.</label>
+      <label class="quiz-option"><input type="checkbox" name="q2" value="D"> D. Paradoks duplikasi menantang anggapan awam bahwa identitas diri adalah entitas tunggal yang mutlak dan tak terbagi.</label>
+      <button class="quiz-btn" onclick="checkQ2()">Periksa Jawaban</button>
+      <div class="quiz-feedback" id="q2-feedback"></div>
+    </div>
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Jika suatu hari ingatan dan seluruh kepribadian Anda dapat disalin sempurna ke wadah baru untuk melanjutkan impian Anda, apakah kematian raga Anda saat ini tetap menjadi akhir dari keberadaan Anda? Tuliskan perenungan Anda di bawah:
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan tentang hakikat diri Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Fork Feedback
+    function triggerFork(type) {
+      const box = document.getElementById('fork-feedback-box');
+      box.style.display = 'block';
+      if (type === 'opt1') {
+        box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83e\uddec Pandangan Animalisme</h4><p>Anda melihat bahwa keberadaan seseorang tidak terpisahkan dari organisme tubuhnya. Bagi Reza di ranjang, prosedur ini adalah pembunuhan yang tragis, bukan keselamatan hidup.</p>";
+      } else {
+        box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83e\udde0 Pandangan Reduksionisme Parfit</h4><p>Anda memandang bahwa yang berharga dari manusia adalah pola batin, cinta, dan tujuannya. Sepanjang pola itu terus hidup dan berdaya di dunia, keberadaan Reza tidak musnah.</p>";
+      }
+    }
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    // Quiz 1
+    function checkQ1() {
+      const selected = document.querySelector('input[name="q1"]:checked');
+      const fb = document.getElementById('q1-feedback');
+      fb.style.display = 'block';
+      if (!selected) {
+        fb.className = 'quiz-feedback error';
+        fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+        return;
+      }
+      if (selected.value === 'A') {
+        fb.className = 'quiz-feedback success';
+        fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Kehadiran dua raga yang sama-sama sadar meruntuhkan ilusi pemindahan identitas. Bagi subjek di atas ranjang, ia tetap menghadapi kematian biologis mutlak yang tidak terobati oleh keberadaan sosok di luar.";
+      } else {
+        fb.className = 'quiz-feedback error';
+        fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Inti dari paradoks duplikasi adalah menyingkap bahwa penyalinan psikologis tidak menghapus kenyataan ajal dari subjek yang sedang mengalaminya.";
+      }
+    }
+
+    // Quiz 2
+    function checkQ2() {
+      const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value);
+      const fb = document.getElementById('q2-feedback');
+      fb.style.display = 'block';
+      const isCorrect = checked.includes('A') && checked.includes('B') && checked.includes('D') && !checked.includes('C');
+      if (isCorrect) {
+        fb.className = 'quiz-feedback success';
+        fb.innerHTML = "<strong>Luar Biasa! Jawaban Anda Benar (A, B, dan D).</strong><br>Opsi C keliru karena secara hukum logika formal (hukum identitas A = A), satu entitas tidak bisa identik secara numerik dengan dua individu yang terpisah secara spasial.";
+      } else {
+        fb.className = 'quiz-feedback error';
+        fb.innerHTML = "<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>A, B, dan D</strong>. Opsi C keliru karena dalam logika filsafat, dua entitas yang berbeda tidak bisa menjadi satu hal yang sama secara numerik.";
+      }
+    }
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_002_refined_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

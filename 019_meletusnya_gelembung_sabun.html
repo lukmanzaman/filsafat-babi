@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pecahnya Gelembung Sandiwara — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Kehendak Bebas & Kausalitas</span>
+      <span style="color:var(--accent-terracotta);">Baruch Spinoza & Determinisme</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Pecahnya Gelembung Sandiwara</h1>
+      <p class="hero-subtitle">
+        Ketika panggung drama yang diyakini sebagai semesta nyata retak oleh kenyataan mentah yang tak mengenal naskah sutradara.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Warga Komunitas Lembah Harmoni hidup dalam ketenangan yang terisolasi di balik benteng perbukitan. Sejak kanak-kanak, seluruh pengetahuan mereka tentang dunia luar diperoleh murni melalui tayangan serial drama sandiwara televisi yang dipancarkan oleh menara pusat setiap malam.
+        </p>
+        <p>
+          Bagi warga, kisah-kisah di layar kaca bukan fiksi; itu adalah kosmologi realitas. Mereka meyakini bahwa hidup selalu terbagi rapi antara tokoh protagonis yang berhati emas dan antagonis yang culas, bahwa setiap kejahatan pasti terbongkar dalam episode ketiga puluh, dan bahwa takdir selalu berujung pada resolusi moral yang memuaskan.
+        </p>
+        <p>
+          Satria, seorang teknisi pemancar muda, suatu hari memanjat tebing di luar batas terlarang untuk memperbaiki kabel antena. Di puncak bukit, ia menemukan celah pandang ke arah kota metropolitan di lembah seberang.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Catatan Penemuan Satria</div>
+          <p>"Dunia di luar sana tidak memiliki musik latar penanda bahaya. Orang jahat bisa hidup makmur hingga tua tanpa pembalasan karma, orang baik bisa tertabrak truk tanpa alasan puitis, dan peristiwa-peristiwa terjadi secara acak, dingin, tanpa ada sutradara yang merancang keadilan."</p>
+        </div>
+        <p>
+          Gelembung kepastian naratif yang membuai Satria seumur hidup seketika pecah berkeping-keping. Dunia nyata bukanlah melodrama dengan pesan moral yang rapi; alam semesta adalah jalinan hukum alam yang acak dan tak acuh terhadap harapan manusia akan cerita indah.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Ilusi Naratif vs Realitas Absurd</h3>
+            <p class="fork-desc">Apakah lebih baik hidup dalam ilusi naratif yang menenangkan atau menatap realitas mentah yang dingin?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🕯️ Kenyamanan Gelembung Makna</span></div>
+              <p class="fork-subtext">Menjaga mitos dan narasi moral demi memberi tatanan psikologis dan stabilitas sosial bagi komunitas.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>⚡ Keberanian Menatap Fakta</span></div>
+              <p class="fork-subtext">Meruntuhkan segala ilusi kenyamanan demi hidup otentik di hadapan kenyataan alam apa adanya.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Kebutuhan Manusia akan Struktur Naratif</h4>
+          <p>Psikologi manusia cenderung memproyeksikan struktur cerita (awal, konflik, resolusi) ke dalam peristiwa acak hidupnya demi menghindari kengerian ketiadaan pola.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Kritik Baruch Spinoza atas Teleologi Alam</h4>
+          <p>Spinoza menegaskan bahwa alam semesta tidak bekerja demi tujuan (<em>final cause</em>) atau kepuasan moral manusia. Alam bekerja murni menurut keniscayaan hukum sebab-akibat alamiah.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Konstruksi Sosial atas Realitas</h4>
+          <p>Banyak keyakinan yang kita anggap sebagai 'hukum kodrat' sebenarnya hanyalah konvensi budaya dan drama sosial yang diulang-ulang oleh media dan otoritas.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Kebebasan melalui Demitologisasi</h4>
+          <p>Kematangan berpikir dimulai ketika seseorang berani melepaskan harapan kekanak-kanakan bahwa dunia selalu adil dan siap memikul tanggung jawab atas maknanya sendiri.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Naturalisme Spinoza</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Eksistensialisme Absurdisme Albert Camus</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Sosiologi Pengetahuan Peter Berger</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Deus Sive Natura (Tuhan atau Alam)</h4>
+      <p>Bagi Spinoza, memproyeksikan emosi dan skenario moral manusia ke alam semesta adalah kekanak-kanakan. Memahami alam apa adanya adalah sumber kedamaian batin sejati (<em>amor fati</em>).</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Benturan Hasrat Makna dan Keheningan Dunia</h4>
+      <p>Camus mendefinisikan <em>absurd</em> sebagai jurang pemisah antara kerinduan manusia akan keteraturan dan ketidakpedulian mutlak alam semesta. Keberanian sejati adalah hidup dalam kejujuran absurditas itu.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Kanopi Sakral (The Sacred Canopy)</h4>
+      <p>Masyarakat membangun 'kanopi simbolis' melalui cerita, agama, dan norma untuk melindungi diri dari kekacauan anomi. Merusak kanopi tersebut menuntut kekuatan mental luar biasa.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa penemuan Satria tentang dunia luar meruntuhkan fondasi pandangan hidup warga Lembah Harmoni?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena ia menyadari bahwa kenyataan dunia tidak digerakkan oleh naskah moral atau keadilan puitis, melainkan oleh keacakan hukum alam yang netral.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena biaya langganan siaran televisi di kota luar jauh lebih mahal.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena warga kota di luar mengenakan pakaian yang tidak sesuai dengan tradisi lokal.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena menara pemancar antena membutuhkan penggantian suku cadang baterai.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah dari fenomena sehari-hari berikut yang mencerminkan kecenderungan manusia hidup dalam 'gelembung naratif'?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Meyakini bahwa setiap musibah bencana alam pasti merupakan hukuman langsung atas dosa politik kelompok tertentu.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Mengharapkan bahwa orang yang berbuat curang pasti akan langsung mengalami kebangkrutan dalam waktu dekat.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Mengakui bahwa penyakit kanker dapat menyerang siapa saja karena mutasi genetik acak.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Menganggap kegagalan pribadi sebagai 'ujian takdir' yang sengaja dirancang untuk menjadikan diri kita tokoh utama yang sukses nanti.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Pernahkah Anda menyadari bahwa salah satu keyakinan hidup yang Anda pegang erat sejak kecil ternyata hanyalah 'cerita rekaan' yang ditanamkan lingkungan Anda?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Inti dari eksperimen ini adalah kesadaran bahwa kategori-kategori moral dan drama yang kita ciptakan tidak inheren dalam struktur fisik alam semesta.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Inti dari eksperimen ini adalah kesadaran bahwa kategori-kategori moral dan drama yang kita ciptakan tidak inheren dalam struktur fisik alam semesta.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah pengakuan ilmiah objektif atas keacakan biologis, bukan proyeksi naratif melodramatis.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah pengakuan ilmiah objektif atas keacakan biologis, bukan proyeksi naratif melodramatis.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-amber); margin-bottom:4px;\">\ud83d\udd6f\ufe0f Perlindungan Mitos</h4><p>Anda melihat pentingnya cerita bersama dalam menjaga kewarasan sosial. Tanpa ilusi keteraturan, banyak jiwa akan tenggelam dalam keputusasaan nihilistik.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\u26a1 Kejujuran Otentik</h4><p>Anda memilih menatap dunia tanpa kacamata dongeng. Di hadapan realitas mentah, Anda bebas menciptakan makna hidup Anda sendiri yang merdeka.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_019_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hukuman Bernama Keabadian — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Makna Hidup & Keabadian</span>
+      <span style="color:var(--accent-terracotta);">Bernard Williams</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Hukuman Bernama Keabadian</h1>
+      <p class="hero-subtitle">
+        Ketika waktu tak lagi berbatas, setiap ambisi, gairah, dan makna hidup perlahan memudar menjadi kebosanan abadi yang tak berujung.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Tiga ratus tahun lalu, saat usianya masih dua puluh lima tahun, Ratna menemukan dan meminum senyawa biokimia penstabil telomer mutlak yang menghentikan penuaan sel raganya untuk selamanya. Saat itu, ia membayangkan masa depan tanpa batas: mempelajari semua bahasa, menguasai semua instrumen musik, dan melihat peradaban manusia berevolusi.
+        </p>
+        <p>
+          Kini, di abad keempat hidupnya, Ratna duduk di tepi jendela apartemennya menatap kota metropolitan yang telah berganti wajah puluhan kali. Ia telah menjadi dokter bedah, arsitek, novelis, pelaut, astronom, dan diplomat. Ia telah menguasai dua belas bahasa dan memainkan seluruh simfoni klasik di luar kepala.
+        </p>
+        <p>
+          Namun alih-alih merasakan kepuasan agung, sebuah kehampaan dingin melumpuhkan jiwanya. Delapan generasi kekasih, sahabat, anak, dan cucunya telah menua, sakit, dan dikuburkan, meninggalkan Ratna sendirian di lorong waktu.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Pengakuan Batin Ratna</div>
+          <p>"Ketika waktu tidak pernah habis, tidak ada pilihan yang mendesak. Mengapa harus menyelesaikan lukisan hari ini jika aku punya seribu tahun lagi? Mengapa harus memperjuangkan cinta jika aku tahu pasanganku akan memutih rambutnya dan meninggalkanku sendiri? Kematian yang dulu kutakuti ternyata adalah bingkai yang memberi harga pada lukisan kehidupan."</p>
+        </div>
+        <p>
+          Ratna menyadari bahwa hasrat manusia (<em>categorical desires</em>) bersifat terbatas dan terikat pada kefanaan. Tanpa batas akhir kematian, segala proyek eksistensial kehilangan bobot kesungguhannya. Keabadian biologis tanpa henti bukanlah anugerah dewa, melainkan kutukan penjara kebosanan abadi yang tak memiliki pintu keluar.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Kasus Makropulos (Bernard Williams)</h3>
+            <p class="fork-desc">Apakah kehidupan tanpa batas kematian merupakan berkah tertinggi atau kutukan eksistensial?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>⏳ Nilai Kefanaan (Kematian Memberi Makna)</span></div>
+              <p class="fork-subtext">Keterbatasan waktu adalah syarat mutlak yang membuat pilihan, komitmen, dan keberanian manusia bernilai.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>♾️ Transhumanisme Keabadian</span></div>
+              <p class="fork-subtext">Keabadian selalu lebih baik daripada kepunahan; kebosanan hanyalah masalah kurangnya kreativitas dan adaptasi.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Argumen Kasus Makropulos Bernard Williams</h4>
+          <p>Williams berargumen bahwa keabadian manusiawi akan selalu berujung pada salah satu dari dua hal buruk: kebosanan beku yang mematikan rasa (<em>tedium</em>), atau perubahan karakter yang begitu drastis sehingga kita bukan lagi diri kita yang asli.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Hasrat Kategoris (Categorical Desires)</h4>
+          <p>Hasrat mendasar yang memberi kita alasan untuk terus hidup (seperti proyek karya, membesarkan anak, cinta). Dalam keabadian, semua hasrat ini pada akhirnya akan habis terpuaskan atau kehilangan urgensinya.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Kematian sebagai Syarat Keindahan Eksistensial</h4>
+          <p>Sebagaimana lagu yang indah membutuhkan nada penutup, kehidupan manusia memperoleh keanggunan dan kesungguhan justru karena ia fana dan tak terulang.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Tragedi Keterisolasian Waktu</h4>
+          <p>Makhluk abadi terhukum untuk menyaksikan seluruh relasi sosialnya hancur oleh waktu, menjadikannya orang asing abadi di tengah generasi yang silih berganti.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Filsafat Eksistensialisme Martin Heidegger</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Transhumanisme Nick Bostrom</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Stoikisme Seneca & Marcus Aurelius</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Sein-zum-Tode (Mengada Menuju Kematian)</h4>
+      <p>Heidegger menyatakan bahwa kesadaran akan kematian adalah penentu otentisitas keberadaan manusia (<em>Dasein</em>). Menghapus kematian berarti meruntuhkan struktur temporal yang memungkinkan kita mengambil keputusan bermakna.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Penaklukan Kematian Involunter</h4>
+      <p>Transhumanis menentang Williams dengan menyatakan bahwa potensi eksplorasi ilmiah, seni, dan pengembangan kesadaran di alam semesta bersifat tak terbatas, sehingga keabadian dapat terus diperbarui tanpa rasa jenuh.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Kualitas Hidup di Atas Kuantitas Waktu</h4>
+      <p>Seneca mengingatkan bahwa hidup ini cukup panjang jika digunakan dengan bijaksana. Menginginkan umur tanpa batas adalah keserakahan yang lahir dari ketidakmampuan menikmati saat ini.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Menurut analisis filosofis Bernard Williams, mengapa keabadian pada akhirnya menjadi kutukan psikologis bagi manusia?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena seluruh hasrat kategoris yang memberi alasan hidup akan habis terpuaskan, melahirkan kebosanan eksistensial yang beku dan hilangnya makna pilihan.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena biaya hidup selama ratusan tahun akan menghabiskan seluruh tabungan bank.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena teknologi kedokteran masa depan tidak lagi mampu mengobati penyakit flu biasa.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena paspor perjalanan antar-negara memiliki masa kedaluwarsa lima tahunan.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Faktor-faktor manakah yang menjelaskan mengapa 'kematian' justru memberi nilai berharga pada pilihan hidup kita saat ini?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Keterbatasan waktu menciptakan kelangkaan eksistensial yang menuntut keberanian memilih satu jalan dan mengorbankan jalan lain.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Kematian memberikan tenggat waktu alami yang mendorong dedikasi, karya, dan ketulusan komitmen cinta.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Kematian memastikan bahwa semua orang kaya di dunia akan kehilangan seluruh uangnya secara otomatis.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Pengorbanan diri kehilangan bobot keluhurannya jika seseorang tahu ia tidak pernah bisa mati atau terluka permanen.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Jika Anda ditawari pil keabadian fisik hari ini dengan syarat Anda tidak akan pernah bisa mati selamanya, apakah Anda akan meminumnya? Mengapa?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Williams menunjukkan bahwa agar keabadian bermakna, seseorang harus mempertahankan karakter dirinya; namun jika karakter itu bertahan, kebosanan mutlak tak terelakkan begitu semua tujuan hidup selesai dijelajahi.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Williams menunjukkan bahwa agar keabadian bermakna, seseorang harus mempertahankan karakter dirinya; namun jika karakter itu bertahan, kebosanan mutlak tak terelakkan begitu semua tujuan hidup selesai dijelajahi.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah generalisasi materialis yang bukan merupakan argumen filosofis tentang makna eksistensial kefanaan.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah generalisasi materialis yang bukan merupakan argumen filosofis tentang makna eksistensial kefanaan.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\u23f3 Keanggunan Hidup yang Fana</h4><p>Anda memahami bahwa nilai hidup terletak pada kerapuhan dan keterbatasannya. Setiap detik berharga justru karena detik itu tidak akan pernah kembali lagi.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\u267e\ufe0f Hasrat Eksplorasi Abadi</h4><p>Anda menolak pasrah pada batas biologis. Anda meyakini bahwa semesta menyimpan misteri tak bertepi yang selalu layak untuk dipelajari selamanya.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_020_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

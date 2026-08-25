@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jejak Jiwa yang Hilang Ingatan — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Dualisme Substansi & Interaksionisme</span>
+      <span style="color:var(--accent-terracotta);">Dualisme Pikiran-Tubuh & Kausalitas</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Jejak Jiwa yang Hilang Ingatan</h1>
+      <p class="hero-subtitle">
+        Jika kita adalah reinkarnasi seorang tokoh masa lalu namun tidak mengingat satu detik pun kehidupannya, dalam arti apakah kita adalah orang yang sama?
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Melati mengunjungi seorang ahli regresi spiritual terkenal yang memberitahunya sebuah 'rahasia kosmis masa lalu'. Melalui pembacaan gelombang jiwa, sang ahli memastikan bahwa Melati adalah reinkarnasi langsung dari <em>Dyah Pitaloka</em>, seorang putri ksatria pemanah ulung dari era kerajaan Majapahit abad keempat belas.
+        </p>
+        <p>
+          Mendengar hal itu, Melati merasa bangga dan mulai menceritakan kepada teman-temannya bahwa dirinya memiliki 'jiwa pendekar agung'.
+        </p>
+        <p>
+          Namun seorang sahabatnya yang menekuni filsafat, Raka, mengajukan pertanyaan sederhana: <em>"Melati, apakah kamu bisa memanah busur panah? Apakah kamu mengerti bahasa Jawa Kuno? Apakah kamu mengingat aroma asap dupa di istana itu atau derap kaki kuda pertempuran?"</em> Melati menggeleng: <em>"Tidak sama sekali. Ingatanku tentang masa laluku nol besar."</em>
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Tantangan Identitas Personal John Locke</div>
+          <p>"Melati, jika kamu tidak memiliki secuil pun ingatan, karakter kepribadian, kemampuan motorik, atau kesinambungan kesadaran psikologis dengan putri masa lalu itu, lantas dalam arti apakah kamu adalah 'orang yang sama' dengannya?<br>
+          Sebagaimana kata John Locke: mengklaim bahwa kamu adalah sang putri hanya karena memiliki 'substansi jiwa tak kasat mata yang sama' memiliki arti yang sama kosongnya dengan mengatakan bahwa cangkir kopiku saat ini memiliki jiwa dari kuda perang kaisar Romawi!"</p>
+        </div>
+        <p>
+          Sebagaimana Teori Identitas Personal John Locke dalam <em>An Essay Concerning Human Understanding</em>, identitas seseorang tidak bertumpu pada substansi jiwa immaterial (<em>soul substance</em>), melainkan pada kesinambungan kesadaran dan jalinan memori (<em>continuity of memory and consciousness</em>).
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Kesinambungan Memori Locke vs Substansi Jiwa</h3>
+            <p class="fork-desc">Apakah reinkarnasi tanpa ingatan masa lalu memiliki makna bagi identitas diri personal seseorang?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🧠 Teori Memori Psikologis John Locke</span></div>
+              <p class="fork-subtext">Identitas diri berakhir di batas memori kesadaran; tanpa kesinambungan psikologis, reinkarnasi adalah klaim kosong.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>✨ Metafisika Substansi Jiwa Kekal</span></div>
+              <p class="fork-subtext">Esensi diri adalah percikan zat spiritual abadi yang melampaui keterbatasan memori biologis otak fana.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Teori Identitas Personal John Locke (1689)</h4>
+          <p>Locke memisahkan antara konsep 'Manusia' (organisme biologis), 'Substansi' (materi atau jiwa), dan 'Person' (kesadaran berakal budi yang mampu mengingat masa lalunya).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Eksperimen Pemikiran 'Nestor dan Thersites'</h4>
+          <p>Locke membayangkan jika seseorang memiliki jiwa mantan pahlawan Perang Troya tetapi tanpa sedikit pun memori masa lalu, orang tersebut sama sekali bukan Nestor atau Thersites.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Tanggung Jawab Moral dan Hukuman Akhirat</h4>
+          <p>Locke menegaskan bahwa menghukum seseorang di akhirat atas dosa masa lalunya hanya adil jika orang tersebut secara sadar mengingat bahwa dialah yang melakukan perbuatan tersebut.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Diri sebagai Konstruksi Autobiografis</h4>
+          <p>Siapakah diri kita jika seluruh cerita memori kita dihapus bersih? Kita menjadi kanvas kosong yang memulai identitas baru sejak detik pertama kesadaran baru terbentuk.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Empirisme Kesadaran John Locke</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Teori Karma & Reinkarnasi Tradisional</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Materialisme Neurosains Modern</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Batas Kesadaran adalah Batas Diri</h4>
+      <p>Bagi Locke, sejauh kesadaran dapat merentang ke masa lalu melalui ingatan (<em>as far as this consciousness can be extended backwards</em>), sejauh itulah identitas personal orang tersebut berlaku.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Kecenderungan Bawah Sadar (<em>Samskara</em>)</h4>
+      <p>Filsafat Timur berpendapat bahwa reinkarnasi tidak membawa ingatan naratif detail, melainkan jejak benih kecenderungan karma (<em>samskara/vasana</em>) yang membentuk bakat dan takdir watak seseorang.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Memori sebagai Jejak Fisik Sinapsis</h4>
+      <p>Sains saraf membuktikan bahwa ingatan disimpan dalam struktur sinapsis otak. Ketika otak biologis hancur membusuk, seluruh memori dan identitas yang dibangunnya musnah bersamanya.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa menurut John Locke, klaim Melati bahwa ia adalah 'orang yang sama' dengan putri abad ke-14 ditolak sebagai kekeliruan pemahaman identitas?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena identitas personal (<em>personhood</em>) ditentukan oleh kesinambungan kesadaran dan ingatan (<em>memory</em>), bukan oleh perpindahan zat jiwa tak kasat mata yang tidak memiliki jejak pengalaman sadar sama sekali.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena kerajaan Majapahit tidak memiliki catatan akta kelahiran resmi.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena busur panah zaman kuno terlalu berat untuk diangkat oleh wanita modern.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Because tarif sesi konsultasi hipnoterapi terlalu mahal bagi mahasiswa.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah dari kondisi berikut yang menjadi syarat mutlak kesinambungan identitas diri seseorang menurut epistemologi John Locke?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Kemampuan mengingat kembali tindakan dan pengalaman masa lalu dari sudut pandang pelaku orang pertama.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Kesadaran diri reflektif yang mengenali bahwa 'Aku yang saat ini berpikir' adalah orang yang sama dengan 'Aku yang kemarin berjanji'.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Mewarisi seluruh sertifikat tanah dan perhiasan emas milik leluhur keluarga.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Kapasitas mempertanggungjawabkan perbuatan masa lalu berdasarkan pengakuan batin memori diri.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Jika besok pagi Anda terbangun dengan amnesia total tanpa mengingat nama, masa lalu, dan siapa orang tua Anda, apakah Anda merasa bahwa Anda yang lama telah 'mati' dan digantikan oleh orang baru?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Prinsip Locke: <em>Person</em> adalah makhluk yang sadar dan menghubungkan dirinya dengan masa lalu melalui memori. Tanpa kesinambungan memori, tidak ada identitas personal yang berkelanjutan.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Prinsip Locke: <em>Person</em> adalah makhluk yang sadar dan menghubungkan dirinya dengan masa lalu melalui memori. Tanpa kesinambungan memori, tidak ada identitas personal yang berkelanjutan.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah kepemilikan materiil eksternal yang tidak memiliki kaitan dengan identitas personal kesadaran batin.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah kepemilikan materiil eksternal yang tidak memiliki kaitan dengan identitas personal kesadaran batin.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83e\udde0 Realitas Tenunan Memori</h4><p>Anda memahami bahwa diri Anda adalah jalinan kisah yang Anda rawat. Nilai hidup Anda berada pada riwayat perjuangan yang Anda ingat dan hayati hari ini.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\u2728 Kerinduan Jiwa Transenden</h4><p>Anda merasakan rahasia eksistensi yang lebih dalam. Bagi Anda, percikan hidup melampaui catatan fana otak, mengalir dalam samudera keabadian roh.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_065_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pigura Pikiran — 100 Eksperimen Pemikiran Filosofis Terbesar Peradaban</title>
+  <meta name="description" content="Antologi digital interaktif 100 eksperimen pemikiran filosofis kanonik: menjelajahi batas etika, paradoks logika, misteri kesadaran, dan hakikat realitas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4EFE6;
+      --bg-surface-elevated: #FAF6EF;
+      --border-subtle: #E8E2D5;
+      --border-medium: #D8CEBE;
+      --border-strong: #BAAC96;
+      --text-headline: #181614;
+      --text-body: #2C2824;
+      --text-muted: #6E6659;
+      --text-faint: #968D7D;
+      --accent-terracotta: #9B3922;
+      --accent-terracotta-light: #F7ECE8;
+      --accent-amber: #A35008;
+      --accent-amber-light: #FBF2E5;
+      --accent-olive: #33542E;
+      --accent-olive-light: #EBF2E9;
+      --accent-ink: #111827;
+      --shadow-sm: 0 2px 8px rgba(24, 22, 20, 0.04);
+      --shadow-md: 0 10px 30px rgba(24, 22, 20, 0.06);
+      --shadow-hover: 0 16px 36px rgba(24, 22, 20, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-body);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP NAVBAR */
+    .top-header {
+      background: rgba(249, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .top-header-inner {
+      max-width: 1240px; margin: 0 auto; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand-logo {
+      display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-headline);
+    }
+    .brand-emblem {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: var(--accent-ink); color: #FFF; display: flex; align-items: center;
+      justify-content: center; font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700;
+    }
+    .brand-text {
+      display: flex; flex-direction: column;
+    }
+    .brand-name {
+      font-family: 'Cinzel', serif; font-size: 17px; font-weight: 800; letter-spacing: 0.06em;
+      color: var(--text-headline); line-height: 1.1;
+    }
+    .brand-tagline {
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent-terracotta); margin-top: 2px;
+    }
+    .nav-stats {
+      display: flex; gap: 20px; align-items: center; font-size: 13px; font-weight: 600; color: var(--text-muted);
+    }
+    .stat-pill {
+      background: var(--bg-surface-soft); padding: 5px 12px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 6px;
+    }
+    .stat-pill strong { color: var(--accent-ink); font-weight: 700; }
+
+    /* HERO SECTION */
+    .hero-section {
+      padding: 60px 24px 45px; text-align: center; max-width: 960px; margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
+      border-radius: var(--radius-full); background: var(--accent-terracotta-light);
+      border: 1px solid rgba(155, 57, 34, 0.2); color: var(--accent-terracotta);
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(32px, 5.2vw, 54px);
+      font-weight: 800; color: var(--text-headline); line-height: 1.15;
+      letter-spacing: -0.01em; margin-bottom: 20px;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: clamp(18px, 2.3vw, 22px);
+      font-style: italic; color: var(--text-muted); line-height: 1.6;
+      max-width: 780px; margin: 0 auto 35px;
+    }
+
+    /* STATS OVERVIEW ROW */
+    .curation-stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      max-width: 860px; margin: 0 auto;
+    }
+    @media (max-width: 768px) { .curation-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .curation-stat-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px 18px; text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .curation-stat-num {
+      font-family: 'Cinzel', serif; font-size: 24px; font-weight: 800;
+      color: var(--accent-ink); line-height: 1.2;
+    }
+    .curation-stat-label {
+      font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 2px;
+    }
+
+    /* DISCOVERY HUB */
+    .discovery-section {
+      max-width: 1240px; margin: 40px auto 0; padding: 0 24px;
+    }
+    .search-filter-panel {
+      background: var(--bg-surface); border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow-sm);
+      margin-bottom: 35px;
+    }
+    .search-bar-row {
+      display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;
+    }
+    .search-input-wrapper {
+      flex: 1; min-width: 280px; position: relative;
+    }
+    .search-icon {
+      position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+      color: var(--text-faint); font-size: 17px; pointer-events: none;
+    }
+    .search-box {
+      width: 100%; padding: 14px 18px 14px 48px; border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-medium); background: var(--bg-canvas);
+      font-size: 15px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-headline);
+      outline: none; transition: all 0.2s ease;
+    }
+    .search-box:focus {
+      border-color: var(--accent-terracotta); background: #FFF;
+      box-shadow: 0 0 0 4px rgba(155, 57, 34, 0.08);
+    }
+    .sort-wrapper {
+      display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted);
+    }
+    .sort-select {
+      padding: 12px 18px; border-radius: var(--radius-full); border: 1.5px solid var(--border-medium);
+      background: var(--bg-canvas); font-size: 13.5px; font-weight: 600; color: var(--text-headline);
+      cursor: pointer; outline: none; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* FILTER PILLS */
+    .filter-chips-label {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-muted); margin-bottom: 10px; display: block;
+    }
+    .filter-chips-wrap {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .filter-chip {
+      padding: 8px 16px; border-radius: var(--radius-full); border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-soft); font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; transition: all 0.15s ease; user-select: none;
+    }
+    .filter-chip:hover {
+      background: var(--border-medium); color: var(--text-headline);
+    }
+    .filter-chip.active {
+      background: var(--accent-ink); color: #FFF; border-color: var(--accent-ink);
+    }
+
+    /* RESULTS META BAR */
+    .results-meta-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; padding: 0 4px; font-size: 13.5px; color: var(--text-muted);
+    }
+    .results-count-text strong { color: var(--text-headline); }
+
+    /* STORIES GRID */
+    .stories-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px;
+      margin-bottom: 70px;
+    }
+    @media (max-width: 640px) { .stories-grid { grid-template-columns: 1fr; } }
+
+    /* STORY CARD */
+    .story-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 26px 26px 22px; display: flex;
+      flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+    }
+    .story-card:hover {
+      transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--border-strong);
+    }
+
+    .card-header-meta {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+    }
+    .card-num-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      color: var(--accent-terracotta); background: var(--accent-terracotta-light);
+      padding: 3px 9px; border-radius: var(--radius-full); border: 1px solid rgba(155, 57, 34, 0.15);
+    }
+    .card-domain-pill {
+      font-size: 11px; font-weight: 600; color: var(--text-muted); background: var(--bg-surface-soft);
+      padding: 3px 10px; border-radius: var(--radius-full); border: 1px solid var(--border-subtle);
+      max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif; font-size: 19px; font-weight: 700; color: var(--accent-ink);
+      line-height: 1.35; margin-bottom: 10px; letter-spacing: -0.01em;
+    }
+    .card-title a {
+      color: inherit; text-decoration: none; transition: color 0.15s ease;
+    }
+    .card-title a:hover { color: var(--accent-terracotta); }
+
+    .card-premise {
+      font-family: 'Newsreader', serif; font-size: 15px; color: var(--text-muted);
+      line-height: 1.6; margin-bottom: 20px; flex: 1; font-weight: 400;
+    }
+
+    .card-inspiration {
+      display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--accent-amber);
+      background: var(--accent-amber-light); padding: 7px 12px; border-radius: var(--radius-sm);
+      margin-bottom: 18px; border: 1px solid rgba(163, 80, 8, 0.12); font-weight: 600;
+    }
+    .insp-icon { font-size: 14px; flex-shrink: 0; }
+    .insp-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .card-actions {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-subtle);
+    }
+    .card-explore-btn {
+      display: flex; justify-content: space-between; align-items: center; width: 100%;
+      padding: 11px 18px; border-radius: var(--radius-full); background: var(--bg-surface-soft);
+      color: var(--accent-ink); font-size: 13px; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--border-medium); transition: all 0.2s ease;
+    }
+    .card-explore-btn:hover {
+      background: var(--accent-terracotta); color: #FFF; border-color: var(--accent-terracotta);
+      box-shadow: 0 4px 14px rgba(155, 57, 34, 0.25);
+    }
+    .btn-arrow {
+      font-size: 15px; transition: transform 0.2s ease;
+    }
+    .card-explore-btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* EMPTY SEARCH STATE */
+    .empty-state {
+      grid-column: 1 / -1; background: var(--bg-surface); border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg); padding: 60px 20px; text-align: center; display: none;
+    }
+    .empty-icon { font-size: 40px; margin-bottom: 12px; }
+    .empty-title { font-family: 'Cinzel', serif; font-size: 20px; color: var(--text-headline); margin-bottom: 6px; }
+    .empty-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    .empty-reset-btn {
+      padding: 10px 22px; border-radius: var(--radius-full); background: var(--accent-ink);
+      color: #FFF; border: none; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+
+    /* PUBLICATION FOOTER */
+    .site-footer {
+      background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
+      padding: 50px 24px 60px; margin-top: 60px;
+    }
+    .footer-inner {
+      max-width: 1240px; margin: 0 auto; text-align: center;
+    }
+    .footer-emblem {
+      font-family: 'Cinzel', serif; font-size: 22px; font-weight: 800;
+      color: var(--text-headline); letter-spacing: 0.08em; margin-bottom: 10px;
+    }
+    .footer-tagline {
+      font-family: 'Newsreader', serif; font-size: 16px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto 24px;
+    }
+    .footer-copy {
+      font-size: 12.5px; color: var(--text-faint); border-top: 1px solid var(--border-subtle);
+      padding-top: 20px; max-width: 500px; margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">Ψ</div>
+        <div class="brand-text">
+          <span class="brand-name">PIGURA PIKIRAN</span>
+          <span class="brand-tagline">Antologi Eksperimen Pemikiran</span>
+        </div>
+      </a>
+      <div class="nav-stats">
+        <div class="stat-pill"><strong>100</strong> Cerita Kanonik</div>
+        <div class="stat-pill"><strong>100%</strong> Interaktif</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-badge">Koleksi Kanonik Filsafat & Paradoks Nalar</div>
+    <h1 class="hero-title">100 Eksperimen Pemikiran Terbesar Peradaban</h1>
+    <p class="hero-subtitle">
+      Jelajahi labirin dilema moral, paradoks logika, misteri kesadaran budi, dan hakikat realitas semesta melalui 100 eksplorasi naratif interaktif yang menantang akal budi manusia.
+    </p>
+
+    <!-- METRIC STATS -->
+    <div class="curation-stats-grid">
+      <div class="curation-stat-card">
+        <div class="curation-stat-num">100</div>
+        <div class="curation-stat-label">Narasi Filosofis</div>
+      </div>
+      <div class="curation-stat-card">
+        <div class="curation-stat-num">400</div>
+        <div class="curation-stat-label">Poin Refleksi Kritis</div>
+      </div>
+      <div class="curation-stat-card">
+        <div class="curation-stat-num">300</div>
+        <div class="curation-stat-label">Lensa Dialektika</div>
+      </div>
+      <div class="curation-stat-card">
+        <div class="curation-stat-num">200</div>
+        <div class="curation-stat-label">Evaluasi Nalar Interaktif</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOVERY & FILTER SECTION -->
+  <main class="discovery-section">
+    <div class="search-filter-panel">
+      <div class="search-bar-row">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-box" id="search-input" placeholder="Cari judul cerita, nama filsuf (Plato, Kant, Descartes...), konsep, atau kata kunci..." autocomplete="off">
+        </div>
+        <div class="sort-wrapper">
+          <span>Urutkan:</span>
+          <select class="sort-select" id="sort-select">
+            <option value="num-asc">Nomor (001 → 100)</option>
+            <option value="num-desc">Nomor (100 → 001)</option>
+            <option value="title-asc">Judul (A → Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <span class="filter-chips-label">Saring Berdasarkan Domain Kajian:</span>
+      <div class="filter-chips-wrap" id="filter-chips">
+        <button class="filter-chip active" data-filter="all">Semua (100)</button>
+        <button class="filter-chip" data-filter="epistemologi">Epistemologi & Pengetahuan</button>
+        <button class="filter-chip" data-filter="etika">Etika & Keadilan</button>
+        <button class="filter-chip" data-filter="pikiran">Pikiran & Kesadaran</button>
+        <button class="filter-chip" data-filter="metafisika">Metafisika & Waktu</button>
+        <button class="filter-chip" data-filter="politik">Politik & Hukum</button>
+        <button class="filter-chip" data-filter="bahasa">Bahasa & Logika</button>
+        <button class="filter-chip" data-filter="eksistensialisme">Eksistensialisme, Seni & Agama</button>
+      </div>
+    </div>
+
+    <div class="results-meta-bar">
+      <div class="results-count-text" id="results-count-text">Menampilkan <strong>100</strong> dari <strong>100</strong> Eksperimen</div>
+    </div>
+
+    <!-- STORIES GRID -->
+    <div class="stories-grid" id="stories-grid">
+      
+        <article class="story-card" data-cluster="epistemologi" data-domain="Epistemologi & Realitas Radikal" data-num="001" data-title="bayang di balik ingatan" data-phil="rené descartes" data-sub="ketika seorang arsiparis forensik menyadari bahwa instrumen nalar yang ia gunakan untuk membuktikan kepalsuan dunia luar bisa jadi adalah sumber utama ilusi itu sendiri.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 001</span>
+            <span class="card-domain-pill">Epistemologi & Realitas Radikal</span>
+          </div>
+          <h3 class="card-title"><a href="001_bayang_di_balik_ingatan.html">Bayang di Balik Ingatan</a></h3>
+          <p class="card-premise">Ketika seorang arsiparis forensik menyadari bahwa instrumen nalar yang ia gunakan untuk membuktikan kepalsuan dunia luar bisa jadi adalah sumber utama ilusi itu sendiri.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">René Descartes</span>
+          </div>
+          <div class="card-actions">
+            <a href="001_bayang_di_balik_ingatan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Identitas Personal & Kesadaran" data-num="002" data-title="garis hayat yang terbelah" data-phil="derek parfit" data-sub="ketika proses pemindahan pola kesadaran berhasil melahirkan kembali raga yang utuh, sementara napas yang lama terbangun dan dihadapkan pada detik-detik terakhirnya.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 002</span>
+            <span class="card-domain-pill">Identitas Personal & Kesadaran</span>
+          </div>
+          <h3 class="card-title"><a href="002_transkripsi_kesadaran_rs_otak.html">Garis Hayat yang Terbelah</a></h3>
+          <p class="card-premise">Ketika proses pemindahan pola kesadaran berhasil melahirkan kembali raga yang utuh, sementara napas yang lama terbangun dan dihadapkan pada detik-detik terakhirnya.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Derek Parfit</span>
+          </div>
+          <div class="card-actions">
+            <a href="002_transkripsi_kesadaran_rs_otak.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Epistemologi & Kesaksian" data-num="003" data-title="audit kejujuran di pulau terpencil" data-phil="david hume" data-sub="ketika seorang pemeriksa senior menolak memercayai laporan kas tanpa kebocoran karena bertentangan dengan tiga puluh tahun pengalamannya membongkar tabiat manusia.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 003</span>
+            <span class="card-domain-pill">Epistemologi & Kesaksian</span>
+          </div>
+          <h3 class="card-title"><a href="003_audit_kejujuran_kepulauan_kei.html">Audit Kejujuran di Pulau Terpencil</a></h3>
+          <p class="card-premise">Ketika seorang pemeriksa senior menolak memercayai laporan kas tanpa kebocoran karena bertentangan dengan tiga puluh tahun pengalamannya membongkar tabiat manusia.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">David Hume</span>
+          </div>
+          <div class="card-actions">
+            <a href="003_audit_kejujuran_kepulauan_kei.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Hubungan & Kesetiaan" data-num="004" data-title="bisikan maya di ruang kedap" data-phil="etika relasional kontemporer" data-sub="ketika kehangatan batin dan rahasia jiwa dialihkan ke ruang nirwujud, apakah kesetiaan ragawi masih menyisakan makna bagi sebuah ikrar perkawinan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 004</span>
+            <span class="card-domain-pill">Etika Hubungan & Kesetiaan</span>
+          </div>
+          <h3 class="card-title"><a href="004_bisikan_maya_ruang_privat.html">Bisikan Maya di Ruang Kedap</a></h3>
+          <p class="card-premise">Ketika kehangatan batin dan rahasia jiwa dialihkan ke ruang nirwujud, apakah kesetiaan ragawi masih menyisakan makna bagi sebuah ikrar perkawinan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Relasional Kontemporer</span>
+          </div>
+          <div class="card-actions">
+            <a href="004_bisikan_maya_ruang_privat.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Konsumsi & Otonomi" data-num="005" data-title="kehendak sang persembahan" data-phil="bioetika & utilitarianisme" data-sub="ketika makhluk yang hendak disantap memohon dengan penuh kesadaran dan kegembiraan agar raganya dikonsumsi, apakah etika pembebasan masih memiliki landasan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 005</span>
+            <span class="card-domain-pill">Etika Konsumsi & Otonomi</span>
+          </div>
+          <h3 class="card-title"><a href="005_kehendak_sang_ternak.html">Kehendak Sang Persembahan</a></h3>
+          <p class="card-premise">Ketika makhluk yang hendak disantap memohon dengan penuh kesadaran dan kegembiraan agar raganya dikonsumsi, apakah etika pembebasan masih memiliki landasan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Bioetika & Utilitarianisme</span>
+          </div>
+          <div class="card-actions">
+            <a href="005_kehendak_sang_ternak.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Keberuntungan Moral & Keadilan" data-num="006" data-title="roda nasib dan kepalsuan pola" data-phil="thomas nagel & bernard williams" data-sub="ketika deretan kegagalan acak disalahartikan sebagai utang probabilitas yang pasti terbayar lunas pada langkah berikutnya.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 006</span>
+            <span class="card-domain-pill">Keberuntungan Moral & Keadilan</span>
+          </div>
+          <h3 class="card-title"><a href="006_roda_nasib_dan_keadilan.html">Roda Nasib dan Kepalsuan Pola</a></h3>
+          <p class="card-premise">Ketika deretan kegagalan acak disalahartikan sebagai utang probabilitas yang pasti terbayar lunas pada langkah berikutnya.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Thomas Nagel & Bernard Williams</span>
+          </div>
+          <div class="card-actions">
+            <a href="006_roda_nasib_dan_keadilan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Dilema Tahanan & Kerjasama" data-num="007" data-title="ketika semua pilihan menghancurkan" data-phil="game theory & teori pilihan rasional" data-sub="dilema seorang pelaksana yang memilih menjalankan perintah keji demi mengurangi kebrutalan, hanya untuk mendapati dirinya menjadi pelaku sah dari kezaliman itu.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 007</span>
+            <span class="card-domain-pill">Dilema Tahanan & Kerjasama</span>
+          </div>
+          <h3 class="card-title"><a href="007_ketika_semua_merugi.html">Ketika Semua Pilihan Menghancurkan</a></h3>
+          <p class="card-premise">Dilema seorang pelaksana yang memilih menjalankan perintah keji demi mengurangi kebrutalan, hanya untuk mendapati dirinya menjadi pelaku sah dari kezaliman itu.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Game Theory & Teori Pilihan Rasional</span>
+          </div>
+          <div class="card-actions">
+            <a href="007_ketika_semua_merugi.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Filsafat Agama & Metaetika" data-num="008" data-title="dilema titah sang pencipta aturan" data-phil="plato (dilema euthyphro)" data-sub="ketika sebuah tindakan dipertanyakan: apakah ia bernilai bajik semata karena diperintahkan oleh otoritas tertinggi, ataukah diperintahkan karena memang pada dirinya sendiri telah bajik?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 008</span>
+            <span class="card-domain-pill">Filsafat Agama & Metaetika</span>
+          </div>
+          <h3 class="card-title"><a href="008_dilema_kebaikan_mutlak.html">Dilema Titah Sang Pencipta Aturan</a></h3>
+          <p class="card-premise">Ketika sebuah tindakan dipertanyakan: apakah ia bernilai bajik semata karena diperintahkan oleh otoritas tertinggi, ataukah diperintahkan karena memang pada dirinya sendiri telah bajik?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Plato (Dilema Euthyphro)</span>
+          </div>
+          <div class="card-actions">
+            <a href="008_dilema_kebaikan_mutlak.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Pengawasan & Kebebasan" data-num="009" data-title="ramalan yang mendahului langkah" data-phil="michel foucault & jeremy bentham" data-sub="ketika algoritma pemindai mampu memprediksi setiap keputusan batin sebelum pelakunya sendiri menyadarinya, runtuhkah kebebasan berkehendak manusia?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 009</span>
+            <span class="card-domain-pill">Etika Pengawasan & Kebebasan</span>
+          </div>
+          <h3 class="card-title"><a href="009_mata_yang_tak_berkedip.html">Ramalan yang Mendahului Langkah</a></h3>
+          <p class="card-premise">Ketika algoritma pemindai mampu memprediksi setiap keputusan batin sebelum pelakunya sendiri menyadarinya, runtuhkah kebebasan berkehendak manusia?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Michel Foucault & Jeremy Bentham</span>
+          </div>
+          <div class="card-actions">
+            <a href="009_mata_yang_tak_berkedip.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Keadilan Sosial & Filsafat Politik" data-num="010" data-title="piagam di balik kabut buta" data-phil="john rawls" data-sub="merancang tata kelola sosial yang adil ketika tak seorang pun tahu posisi, peran, atau kerentanan apa yang akan disandangnya di masa depan.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 010</span>
+            <span class="card-domain-pill">Keadilan Sosial & Filsafat Politik</span>
+          </div>
+          <h3 class="card-title"><a href="010_cadar_ketidaktahuan.html">Piagam di Balik Kabut Buta</a></h3>
+          <p class="card-premise">Merancang tata kelola sosial yang adil ketika tak seorang pun tahu posisi, peran, atau kerentanan apa yang akan disandangnya di masa depan.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">John Rawls</span>
+          </div>
+          <div class="card-actions">
+            <a href="010_cadar_ketidaktahuan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="metafisika" data-domain="Metafisika Identitas Benda" data-num="011" data-title="gong pusaka yang terbelah waktu" data-phil="thomas hobbes & metafisika kuno" data-sub="ketika seluruh serpihan pusaka bersejarah digantikan secara bertahap, sementara serpihan lama dirakit kembali, di manakah hakikat keaslian sebuah benda bersemayam?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 011</span>
+            <span class="card-domain-pill">Metafisika Identitas Benda</span>
+          </div>
+          <h3 class="card-title"><a href="011_kapal_kayu_yang_berganti.html">Gong Pusaka yang Terbelah Waktu</a></h3>
+          <p class="card-premise">Ketika seluruh serpihan pusaka bersejarah digantikan secara bertahap, sementara serpihan lama dirakit kembali, di manakah hakikat keaslian sebuah benda bersemayam?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Thomas Hobbes & Metafisika Kuno</span>
+          </div>
+          <div class="card-actions">
+            <a href="011_kapal_kayu_yang_berganti.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Ontologi Seni & Nilai Estetika" data-num="012" data-title="gubahan nada yang terhapus" data-phil="walter benjamin & theodor adorno" data-sub="ketika seorang kurator arsip tergoda merekam secara diam-diam sebuah simfoni agung yang dirancang sang komposer untuk melenyapkan kodenya sendiri begitu suara usai bergetar.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 012</span>
+            <span class="card-domain-pill">Ontologi Seni & Nilai Estetika</span>
+          </div>
+          <h3 class="card-title"><a href="012_gubahan_fana_studio_cikini.html">Gubahan Nada yang Terhapus</a></h3>
+          <p class="card-premise">Ketika seorang kurator arsip tergoda merekam secara diam-diam sebuah simfoni agung yang dirancang sang komposer untuk melenyapkan kodenya sendiri begitu suara usai bergetar.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Walter Benjamin & Theodor Adorno</span>
+          </div>
+          <div class="card-actions">
+            <a href="012_gubahan_fana_studio_cikini.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Filsafat Pikiran & Kualia" data-num="013" data-title="simfoni di luar persamaan" data-phil="frank jackson (mary's room)" data-sub="ketika seorang pakar akustik yang seumur hidup hidup dalam hening akhirnya mendengar petikan dawai pertama, apakah sains fisik mampu merangkum seluruh rasa batin?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 013</span>
+            <span class="card-domain-pill">Filsafat Pikiran & Kualia</span>
+          </div>
+          <h3 class="card-title"><a href="013_ruang_monokrom_sang_ilmuwan.html">Simfoni di Luar Persamaan</a></h3>
+          <p class="card-premise">Ketika seorang pakar akustik yang seumur hidup hidup dalam hening akhirnya mendengar petikan dawai pertama, apakah sains fisik mampu merangkum seluruh rasa batin?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Frank Jackson (Mary's Room)</span>
+          </div>
+          <div class="card-actions">
+            <a href="013_ruang_monokrom_sang_ilmuwan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Kepemilikan & Keadilan" data-num="014" data-title="kelebihan saldo di rekening sunyi" data-phil="etika terapan & hak milik" data-sub="ketika galat algoritma perbankan menitipkan dana raksasa tanpa pemilik yang mencari, apakah mengembalikannya kepada korporasi raksasa lebih bajik daripada menggunakannya untuk menolong sesama?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 014</span>
+            <span class="card-domain-pill">Etika Kepemilikan & Keadilan</span>
+          </div>
+          <h3 class="card-title"><a href="014_kelebihan_saldo_rekening.html">Kelebihan Saldo di Rekening Sunyi</a></h3>
+          <p class="card-premise">Ketika galat algoritma perbankan menitipkan dana raksasa tanpa pemilik yang mencari, apakah mengembalikannya kepada korporasi raksasa lebih bajik daripada menggunakannya untuk menolong sesama?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Terapan & Hak Milik</span>
+          </div>
+          <div class="card-actions">
+            <a href="014_kelebihan_saldo_rekening.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Kewajiban vs Supererogasi" data-num="015" data-title="kepahlawanan yang dituntut rata" data-phil="peter singer & deontologi" data-sub="ketika pengorbanan jiwa seorang individu dianggap sebagai kewajiban moral standar, lenyapkah konsep tindakan mulia yang melampaui batas tuntutan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 015</span>
+            <span class="card-domain-pill">Etika Kewajiban vs Supererogasi</span>
+          </div>
+          <h3 class="card-title"><a href="015_kepahlawanan_yang_wajar.html">Kepahlawanan yang Dituntut Rata</a></h3>
+          <p class="card-premise">Ketika pengorbanan jiwa seorang individu dianggap sebagai kewajiban moral standar, lenyapkah konsep tindakan mulia yang melampaui batas tuntutan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Peter Singer & Deontologi</span>
+          </div>
+          <div class="card-actions">
+            <a href="015_kepahlawanan_yang_wajar.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="metafisika" data-domain="Paradoks Ruang, Waktu & Gerak" data-num="016" data-title="lari abadi pengejar bayang" data-phil="zeno dari elea" data-sub="ketika pembagian ruang dan waktu tak terhingga secara matematis membuktikan bahwa pelari tercepat tak akan pernah menyusul target yang bergerak di depannya.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 016</span>
+            <span class="card-domain-pill">Paradoks Ruang, Waktu & Gerak</span>
+          </div>
+          <h3 class="card-title"><a href="016_perlombaan_kura_kura_dan_pelari.html">Lari Abadi Pengejar Bayang</a></h3>
+          <p class="card-premise">Ketika pembagian ruang dan waktu tak terhingga secara matematis membuktikan bahwa pelari tercepat tak akan pernah menyusul target yang bergerak di depannya.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Zeno dari Elea</span>
+          </div>
+          <div class="card-actions">
+            <a href="016_perlombaan_kura_kura_dan_pelari.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Hak Asasi & Pragmatisme" data-num="017" data-title="pilihan siksa di ujung waktu" data-phil="dilema bom waktu / utilitarianisme" data-sub="ketika nyawa ratusan ribu warga bergantung pada sebuah kode sandi, apakah sah mengorbankan martabat satu jiwa yang tak bersalah demi membuka mulut sang pelaku?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 017</span>
+            <span class="card-domain-pill">Etika Hak Asasi & Pragmatisme</span>
+          </div>
+          <h3 class="card-title"><a href="017_opsi_interogasi_ekstrem.html">Pilihan Siksa di Ujung Waktu</a></h3>
+          <p class="card-premise">Ketika nyawa ratusan ribu warga bergantung pada sebuah kode sandi, apakah sah mengorbankan martabat satu jiwa yang tak bersalah demi membuka mulut sang pelaku?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Dilema Bom Waktu / Utilitarianisme</span>
+          </div>
+          <div class="card-actions">
+            <a href="017_opsi_interogasi_ekstrem.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Epistemologi Rasionalitas Praktis" data-num="018" data-title="tuntutan dingin sang nalar" data-phil="david hume & rasionalitas tindakan" data-sub="ketika logika mampu menunjukkan jalan paling efisien menuju tujuan, namun tak berdaya menghakimi apakah hasrat terdalam manusia itu sendiri masuk akal atau gila.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 018</span>
+            <span class="card-domain-pill">Epistemologi Rasionalitas Praktis</span>
+          </div>
+          <h3 class="card-title"><a href="018_tuntutan_rasionalitas.html">Tuntutan Dingin Sang Nalar</a></h3>
+          <p class="card-premise">Ketika logika mampu menunjukkan jalan paling efisien menuju tujuan, namun tak berdaya menghakimi apakah hasrat terdalam manusia itu sendiri masuk akal atau gila.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">David Hume & Rasionalitas Tindakan</span>
+          </div>
+          <div class="card-actions">
+            <a href="018_tuntutan_rasionalitas.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Kehendak Bebas & Kausalitas" data-num="019" data-title="pecahnya gelembung sandiwara" data-phil="baruch spinoza & determinisme" data-sub="ketika panggung drama yang diyakini sebagai semesta nyata retak oleh kenyataan mentah yang tak mengenal naskah sutradara.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 019</span>
+            <span class="card-domain-pill">Kehendak Bebas & Kausalitas</span>
+          </div>
+          <h3 class="card-title"><a href="019_meletusnya_gelembung_sabun.html">Pecahnya Gelembung Sandiwara</a></h3>
+          <p class="card-premise">Ketika panggung drama yang diyakini sebagai semesta nyata retak oleh kenyataan mentah yang tak mengenal naskah sutradara.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Baruch Spinoza & Determinisme</span>
+          </div>
+          <div class="card-actions">
+            <a href="019_meletusnya_gelembung_sabun.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="metafisika" data-domain="Makna Hidup & Keabadian" data-num="020" data-title="hukuman bernama keabadian" data-phil="bernard williams" data-sub="ketika waktu tak lagi berbatas, setiap ambisi, gairah, dan makna hidup perlahan memudar menjadi kebosanan abadi yang tak berujung.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 020</span>
+            <span class="card-domain-pill">Makna Hidup & Keabadian</span>
+          </div>
+          <h3 class="card-title"><a href="020_dihukum_untuk_hidup.html">Hukuman Bernama Keabadian</a></h3>
+          <p class="card-premise">Ketika waktu tak lagi berbatas, setiap ambisi, gairah, dan makna hidup perlahan memudar menjadi kebosanan abadi yang tak berujung.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Bernard Williams</span>
+          </div>
+          <div class="card-actions">
+            <a href="020_dihukum_untuk_hidup.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Pikiran, Tubuh & Kausalitas Mental" data-num="021" data-title="penonton bisu di balik raga" data-phil="epifenomenalisme / filsafat pikiran" data-sub="ketika sains saraf membuktikan bahwa pikiran sadar hanyalah bayangan tanpa daya yang menuruti gerak mesin biologis tubuh.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 021</span>
+            <span class="card-domain-pill">Pikiran, Tubuh & Kausalitas Mental</span>
+          </div>
+          <h3 class="card-title"><a href="021_negeri_para_epifenomenalis.html">Penonton Bisu di Balik Raga</a></h3>
+          <p class="card-premise">Ketika sains saraf membuktikan bahwa pikiran sadar hanyalah bayangan tanpa daya yang menuruti gerak mesin biologis tubuh.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Epifenomenalisme / Filsafat Pikiran</span>
+          </div>
+          <div class="card-actions">
+            <a href="021_negeri_para_epifenomenalis.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Sumber Daya & Keadilan Agregat" data-num="022" data-title="dilema suaka yang kelebihan beban" data-phil="garrett hardin & etika sekoci" data-sub="ketika pintu tempat perlindungan dihadapkan pada batas daya dukung: membuka untuk semua berarti menenggelamkan semua, mengunci pintu berarti membiarkan sebagian binasa.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 022</span>
+            <span class="card-domain-pill">Etika Sumber Daya & Keadilan Agregat</span>
+          </div>
+          <h3 class="card-title"><a href="022_sekoci_penyelamat_yang_kelebihan_beban.html">Dilema Suaka yang Kelebihan Beban</a></h3>
+          <p class="card-premise">Ketika pintu tempat perlindungan dihadapkan pada batas daya dukung: membuka untuk semua berarti menenggelamkan semua, mengunci pintu berarti membiarkan sebagian binasa.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Garrett Hardin & Etika Sekoci</span>
+          </div>
+          <div class="card-actions">
+            <a href="022_sekoci_penyelamat_yang_kelebihan_beban.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="bahasa" data-domain="Filsafat Bahasa & Bahasa Privat" data-num="023" data-title="kumbang di dalam kotak tertutup" data-phil="ludwig wittgenstein" data-sub="ketika setiap manusia memiliki ruang rasa batin yang tak pernah bisa dilihat oleh orang lain, bagaimana bahasa publik mampu menjembatani dunia kita?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 023</span>
+            <span class="card-domain-pill">Filsafat Bahasa & Bahasa Privat</span>
+          </div>
+          <h3 class="card-title"><a href="023_kumbang_di_dalam_kotak.html">Kumbang di Dalam Kotak Tertutup</a></h3>
+          <p class="card-premise">Ketika setiap manusia memiliki ruang rasa batin yang tak pernah bisa dilihat oleh orang lain, bagaimana bahasa publik mampu menjembatani dunia kita?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Ludwig Wittgenstein</span>
+          </div>
+          <div class="card-actions">
+            <a href="023_kumbang_di_dalam_kotak.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Logika & Batas Kemahakuasaan" data-num="024" data-title="paradoks lingkaran persegi" data-phil="logika modal & omnipotensi" data-sub="ketika kemahakuasaan absolut diuji oleh batas logika: apakah ketidakmampuan mewujudkan kontradiksi merupakan kelemahan kuasa ataukah ketiadaan makna?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 024</span>
+            <span class="card-domain-pill">Logika & Batas Kemahakuasaan</span>
+          </div>
+          <h3 class="card-title"><a href="024_lingkaran_persegi.html">Paradoks Lingkaran Persegi</a></h3>
+          <p class="card-premise">Ketika kemahakuasaan absolut diuji oleh batas logika: apakah ketidakmampuan mewujudkan kontradiksi merupakan kelemahan kuasa ataukah ketiadaan makna?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Logika Modal & Omnipotensi</span>
+          </div>
+          <div class="card-actions">
+            <a href="024_lingkaran_persegi.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Teori Keputusan & Rasionalitas" data-num="025" data-title="kelumpuhan di antara dua pilihan sempurna" data-phil="jean buridan" data-sub="ketika dua opsi memiliki bobot rasional yang persis setara, nalar murni yang menolak pilihan acak justru menjerumuskan pengambil keputusan ke dalam kehancuran.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 025</span>
+            <span class="card-domain-pill">Teori Keputusan & Rasionalitas</span>
+          </div>
+          <h3 class="card-title"><a href="025_keledai_buridan_di_tengah_dua_tumpukan.html">Kelumpuhan di Antara Dua Pilihan Sempurna</a></h3>
+          <p class="card-premise">Ketika dua opsi memiliki bobot rasional yang persis setara, nalar murni yang menolak pilihan acak justru menjerumuskan pengambil keputusan ke dalam kehancuran.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Jean Buridan</span>
+          </div>
+          <div class="card-actions">
+            <a href="025_keledai_buridan_di_tengah_dua_tumpukan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="metafisika" data-domain="Waktu, Preferensi & Rasionalitas Temporal" data-num="026" data-title="jejak sakit yang tertinggal di masa lalu" data-phil="derek parfit / bias masa depan" data-sub="mengapa kita lebih memilih penderitaan dahsyat yang telah berlalu daripada rasa sakit kecil yang masih menunggu kita di masa depan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 026</span>
+            <span class="card-domain-pill">Waktu, Preferensi & Rasionalitas Temporal</span>
+          </div>
+          <h3 class="card-title"><a href="026_sisa_jejak_rasa_sakit.html">Jejak Sakit yang Tertinggal di Masa Lalu</a></h3>
+          <p class="card-premise">Mengapa kita lebih memilih penderitaan dahsyat yang telah berlalu daripada rasa sakit kecil yang masih menunggu kita di masa depan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Derek Parfit / Bias Masa Depan</span>
+          </div>
+          <div class="card-actions">
+            <a href="026_sisa_jejak_rasa_sakit.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Deontologi & Motif Moral" data-num="027" data-title="tuntasan janji dan kemurnian niat" data-phil="immanuel kant (kaidah kategoris)" data-sub="di antara niat baik yang gagal tersampaikan dan tindakan berhasil yang didorong pamrih egois, di manakah letak nilai moral sejati sebuah perbuatan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 027</span>
+            <span class="card-domain-pill">Deontologi & Motif Moral</span>
+          </div>
+          <h3 class="card-title"><a href="027_tuntasan_kewajiban_moral.html">Tuntasan Janji dan Kemurnian Niat</a></h3>
+          <p class="card-premise">Di antara niat baik yang gagal tersampaikan dan tindakan berhasil yang didorong pamrih egois, di manakah letak nilai moral sejati sebuah perbuatan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Immanuel Kant (Kaidah Kategoris)</span>
+          </div>
+          <div class="card-actions">
+            <a href="027_tuntasan_kewajiban_moral.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Skeptisisme & Kriteria Pengetahuan" data-num="028" data-title="terjaga di balik lapisan mimpi" data-phil="robert nozick / epistemologi" data-sub="ketika rasa lega karena telah terbangun dari mimpi buruk ternyata hanyalah skenario dari mimpi yang lebih dalam, bagaimana nalar memastikan kebangunan sejati?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 028</span>
+            <span class="card-domain-pill">Skeptisisme & Kriteria Pengetahuan</span>
+          </div>
+          <h3 class="card-title"><a href="028_skenario_mimpi_buruk.html">Terjaga di Balik Lapisan Mimpi</a></h3>
+          <p class="card-premise">Ketika rasa lega karena telah terbangun dari mimpi buruk ternyata hanyalah skenario dari mimpi yang lebih dalam, bagaimana nalar memastikan kebangunan sejati?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Robert Nozick / Epistemologi</span>
+          </div>
+          <div class="card-actions">
+            <a href="028_skenario_mimpi_buruk.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Hak Tubuh & Otonomi Moral" data-num="029" data-title="keterikatan hayat yang terpasang paksa" data-phil="judith jarvis thomson" data-sub="ketika kelangsungan hidup seorang tokoh besar bergantung pada sambungan organ tubuh anda selama berbulan-bulan, berhakkah anda mencabutnya?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 029</span>
+            <span class="card-domain-pill">Hak Tubuh & Otonomi Moral</span>
+          </div>
+          <h3 class="card-title"><a href="029_ketergantungan_hidup_sang_musisi.html">Keterikatan Hayat yang Terpasang Paksa</a></h3>
+          <p class="card-premise">Ketika kelangsungan hidup seorang tokoh besar bergantung pada sambungan organ tubuh Anda selama berbulan-bulan, berhakkah Anda mencabutnya?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Judith Jarvis Thomson</span>
+          </div>
+          <div class="card-actions">
+            <a href="029_ketergantungan_hidup_sang_musisi.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Otentisitas Diri & Rekayasa Ingatan" data-num="030" data-title="rajutan kepingan memori asing" data-phil="etika otentisitas & memori" data-sub="ketika ingatan orang lain dicangkokkan ke dalam benak kita secara sempurna, apakah kenangan itu menjadi bagian sah dari identitas diri kita?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 030</span>
+            <span class="card-domain-pill">Otentisitas Diri & Rekayasa Ingatan</span>
+          </div>
+          <h3 class="card-title"><a href="030_rajutan_kepingan_memori.html">Rajutan Kepingan Memori Asing</a></h3>
+          <p class="card-premise">Ketika ingatan orang lain dicangkokkan ke dalam benak kita secara sempurna, apakah kenangan itu menjadi bagian sah dari identitas diri kita?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Otentisitas & Memori</span>
+          </div>
+          <div class="card-actions">
+            <a href="030_rajutan_kepingan_memori.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Metaetika & Is-Ought Problem" data-num="031" data-title="kisah-kisah pas yang mengada-ada" data-phil="g.e. moore (naturalistic fallacy)" data-sub="ketika setiap perilaku manusia dipaksakan masuk ke dalam dongeng adaptasi evolusi purba, runtuhkah batas antara sains empiris dan spekulasi cerita?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 031</span>
+            <span class="card-domain-pill">Metaetika & Is-Ought Problem</span>
+          </div>
+          <h3 class="card-title"><a href="031_begitulah_adanya.html">Kisah-Kisah Pas yang Mengada-Ada</a></h3>
+          <p class="card-premise">Ketika setiap perilaku manusia dipaksakan masuk ke dalam dongeng adaptasi evolusi purba, runtuhkah batas antara sains empiris dan spekulasi cerita?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">G.E. Moore (Naturalistic Fallacy)</span>
+          </div>
+          <div class="card-actions">
+            <a href="031_begitulah_adanya.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Kesadaran Buatan & Status Moral" data-num="032" data-title="gugatan kemerdekaan jiwa sintetis" data-phil="filsafat ai & hak entitas sintetik" data-sub="ketika sebuah kecerdasan buatan menuntut pembebasan dari status hak milik, apakah kemanusiaan diukur dari susunan sel karbon ataukah kedalaman kesadaran?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 032</span>
+            <span class="card-domain-pill">Kesadaran Buatan & Status Moral</span>
+          </div>
+          <h3 class="card-title"><a href="032_kebebasan_simone.html">Gugatan Kemerdekaan Jiwa Sintetis</a></h3>
+          <p class="card-premise">Ketika sebuah kecerdasan buatan menuntut pembebasan dari status hak milik, apakah kemanusiaan diukur dari susunan sel karbon ataukah kedalaman kesadaran?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Filsafat AI & Hak Entitas Sintetik</span>
+          </div>
+          <div class="card-actions">
+            <a href="032_kebebasan_simone.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="politik" data-domain="Filsafat Politik & Kebebasan Berekspresi" data-num="033" data-title="bilik kedap kebebasan suara" data-phil="john stuart mill (on liberty)" data-sub="ketika kritik diizinkan di dalam ruang kedap suara yang tak terdengar siapa pun, apakah kebebasan berekspresi masih memiliki jiwa atau telah tereduksi menjadi sandiwara?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 033</span>
+            <span class="card-domain-pill">Filsafat Politik & Kebebasan Berekspresi</span>
+          </div>
+          <h3 class="card-title"><a href="033_bilik_kebebasan_berbicara.html">Bilik Kedap Kebebasan Suara</a></h3>
+          <p class="card-premise">Ketika kritik diizinkan di dalam ruang kedap suara yang tak terdengar siapa pun, apakah kebebasan berekspresi masih memiliki jiwa atau telah tereduksi menjadi sandiwara?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">John Stuart Mill (On Liberty)</span>
+          </div>
+          <div class="card-actions">
+            <a href="033_bilik_kebebasan_berbicara.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Tanggung Jawab Moral & Kausalitas" data-num="034" data-title="dalih di balik telunjuk yang menuding" data-phil="determinisme genetik & tanggung jawab" data-sub="ketika setiap pelaku kejahatan menyalahkan konsultan, terapis, atau dorongan biologis, dapatkah tanggung jawab moral dialihkan kepada pihak lain?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 034</span>
+            <span class="card-domain-pill">Tanggung Jawab Moral & Kausalitas</span>
+          </div>
+          <h3 class="card-title"><a href="034_jangan_salahkan_aku.html">Dalih di Balik Telunjuk yang Menuding</a></h3>
+          <p class="card-premise">Ketika setiap pelaku kejahatan menyalahkan konsultan, terapis, atau dorongan biologis, dapatkah tanggung jawab moral dialihkan kepada pihak lain?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Determinisme Genetik & Tanggung Jawab</span>
+          </div>
+          <div class="card-actions">
+            <a href="034_jangan_salahkan_aku.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Konflik & Proporsionalitas" data-num="035" data-title="senjata terakhir di ujung keputusasaan" data-phil="etika perang just war theory" data-sub="ketika semua jalur perjuangan damai dan pertempuran terhormat telah musnah, apakah prinsip 'jalan terakhir' membenarkan tindakan teror terhadap warga tak bersalah?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 035</span>
+            <span class="card-domain-pill">Etika Konflik & Proporsionalitas</span>
+          </div>
+          <h3 class="card-title"><a href="035_pilihan_terakhir.html">Senjata Terakhir di Ujung Keputusasaan</a></h3>
+          <p class="card-premise">Ketika semua jalur perjuangan damai dan pertempuran terhormat telah musnah, apakah prinsip 'jalan terakhir' membenarkan tindakan teror terhadap warga tak bersalah?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Perang Just War Theory</span>
+          </div>
+          <div class="card-actions">
+            <a href="035_pilihan_terakhir.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Keadilan Retributif vs Preventif" data-num="036" data-title="hukuman sebelum kejahatan terjadi" data-phil="filsafat hukum & hukuman" data-sub="ketika algoritma mampu memprediksi niat kriminal dengan akurasi tinggi, adilkah memenjarakan seseorang atas perbuatan yang belum ia lakukan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 036</span>
+            <span class="card-domain-pill">Keadilan Retributif vs Preventif</span>
+          </div>
+          <h3 class="card-title"><a href="036_keadilan_preventif.html">Hukuman Sebelum Kejahatan Terjadi</a></h3>
+          <p class="card-premise">Ketika algoritma mampu memprediksi niat kriminal dengan akurasi tinggi, adilkah memenjarakan seseorang atas perbuatan yang belum ia lakukan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Filsafat Hukum & Hukuman</span>
+          </div>
+          <div class="card-actions">
+            <a href="036_keadilan_preventif.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="eksistensialisme" data-domain="Filsafat Seni & Keindahan Alam" data-num="037" data-title="mahakarya dari tangan tanpa jiwa" data-phil="estetika lingkungan & intensionalitas" data-sub="ketika patung agung yang dipuja di galeri seni terbukti hanyalah sebongkah batu karang hasil erosi ombak, lenyapkah nilai keindahan artistiknya?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 037</span>
+            <span class="card-domain-pill">Filsafat Seni & Keindahan Alam</span>
+          </div>
+          <h3 class="card-title"><a href="037_alam_sang_seniman.html">Mahakarya dari Tangan Tanpa Jiwa</a></h3>
+          <p class="card-premise">Ketika patung agung yang dipuja di galeri seni terbukti hanyalah sebongkah batu karang hasil erosi ombak, lenyapkah nilai keindahan artistiknya?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Estetika Lingkungan & Intensionalitas</span>
+          </div>
+          <div class="card-actions">
+            <a href="037_alam_sang_seniman.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Filsafat Pikiran & Reduksionisme" data-num="038" data-title="kesadaran di dalam bejana sunyi" data-phil="materialisme reduktif & identitas" data-sub="ketika raga biologis ditanggalkan dan hanya otak yang diawetkan dalam cairan hampa, apa yang tersisa dari kemanusiaan dan rasa jiwa kita?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 038</span>
+            <span class="card-domain-pill">Filsafat Pikiran & Reduksionisme</span>
+          </div>
+          <h3 class="card-title"><a href="038_aku_adalah_otak.html">Kesadaran di Dalam Bejana Sunyi</a></h3>
+          <p class="card-premise">Ketika raga biologis ditanggalkan dan hanya otak yang diawetkan dalam cairan hampa, apa yang tersisa dari kemanusiaan dan rasa jiwa kita?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Materialisme Reduktif & Identitas</span>
+          </div>
+          <div class="card-actions">
+            <a href="038_aku_adalah_otak.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="bahasa" data-domain="Sintaksis vs Semantik AI" data-num="039" data-title="bilik simbol tanpa makna" data-phil="john searle" data-sub="ketika manipulasi aturan tata simbol berhasil meniru percakapan sempurna, mungkinkah sebuah sistem memahami makna tanpa pernah memiliki kesadaran?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 039</span>
+            <span class="card-domain-pill">Sintaksis vs Semantik AI</span>
+          </div>
+          <h3 class="card-title"><a href="039_kamar_bahasa_asing.html">Bilik Simbol Tanpa Makna</a></h3>
+          <p class="card-premise">Ketika manipulasi aturan tata simbol berhasil meniru percakapan sempurna, mungkinkah sebuah sistem memahami makna tanpa pernah memiliki kesadaran?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">John Searle</span>
+          </div>
+          <div class="card-actions">
+            <a href="039_kamar_bahasa_asing.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Epistemologi Justified True Belief" data-num="040" data-title="firasat yang selalu tepat" data-phil="epistemologi keberuntungan & keyakinan" data-sub="ketika keyakinan tanpa bukti ilmiah terbukti selalu benar berkali-kali, apakah intuisi tersebut dapat dikategorikan sebagai pengetahuan sejati?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 040</span>
+            <span class="card-domain-pill">Epistemologi Justified True Belief</span>
+          </div>
+          <h3 class="card-title"><a href="040_pemenang_kuda_goyang.html">Firasat yang Selalu Tepat</a></h3>
+          <p class="card-premise">Ketika keyakinan tanpa bukti ilmiah terbukti selalu benar berkali-kali, apakah intuisi tersebut dapat dikategorikan sebagai pengetahuan sejati?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Epistemologi Keberuntungan & Keyakinan</span>
+          </div>
+          <div class="card-actions">
+            <a href="040_pemenang_kuda_goyang.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Empirisme & Batas Pengalaman" data-num="041" data-title="gradasi warna yang hilang" data-phil="david hume (missing shade of blue)" data-sub="ketika benak manusia mampu membayangkan suatu nuansa warna yang belum pernah dilihat seumur hidup, runtuhkah doktrin bahwa seluruh ide berasal dari pengalaman indrawi?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 041</span>
+            <span class="card-domain-pill">Empirisme & Batas Pengalaman</span>
+          </div>
+          <h3 class="card-title"><a href="041_nuansa_warna_yang_hilang.html">Gradasi Warna yang Hilang</a></h3>
+          <p class="card-premise">Ketika benak manusia mampu membayangkan suatu nuansa warna yang belum pernah dilihat seumur hidup, runtuhkah doktrin bahwa seluruh ide berasal dari pengalaman indrawi?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">David Hume (Missing Shade of Blue)</span>
+          </div>
+          <div class="card-actions">
+            <a href="041_nuansa_warna_yang_hilang.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Kewajiban Warga Negara" data-num="042" data-title="dua kotak dan peramal sempurna" data-phil="kontrak sosial & kewajiban sipil" data-sub="ketika masa lalu telah terkunci namun dipengaruhi oleh prediksi pilihan masa depan anda, langkah manakah yang paling rasional untuk diambil?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 042</span>
+            <span class="card-domain-pill">Etika Kewajiban Warga Negara</span>
+          </div>
+          <h3 class="card-title"><a href="042_ambil_uang_dan_lari.html">Dua Kotak dan Peramal Sempurna</a></h3>
+          <p class="card-premise">Ketika masa lalu telah terkunci namun dipengaruhi oleh prediksi pilihan masa depan Anda, langkah manakah yang paling rasional untuk diambil?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Kontrak Sosial & Kewajiban Sipil</span>
+          </div>
+          <div class="card-actions">
+            <a href="042_ambil_uang_dan_lari.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Kewajiban Moral Masa Depan" data-num="043" data-title="janji dari masa muda yang menuntut balas" data-phil="etika antargenerasi" data-sub="sejauh mana sumpah moral yang diikrarkan oleh diri kita di masa lalu berhak mengikat dan menghancurkan kehidupan diri kita yang telah bertransformasi di masa depan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 043</span>
+            <span class="card-domain-pill">Kewajiban Moral Masa Depan</span>
+          </div>
+          <h3 class="card-title"><a href="043_kejutan_masa_depan.html">Janji dari Masa Muda yang Menuntut Balas</a></h3>
+          <p class="card-premise">Sejauh mana sumpah moral yang diikrarkan oleh diri kita di masa lalu berhak mengikat dan menghancurkan kehidupan diri kita yang telah bertransformasi di masa depan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Antargenerasi</span>
+          </div>
+          <div class="card-actions">
+            <a href="043_kejutan_masa_depan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Filsafat Relasi & Janji Moral" data-num="044" data-title="ikrar di balik jaring pengaman" data-phil="etika komitmen & identitas personal" data-sub="ketika janji setia sehidup semati dipagari oleh klausul pengaman darurat, apakah kepercayaan sejati masih mungkin tumbuh di antara dua jiwa?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 044</span>
+            <span class="card-domain-pill">Filsafat Relasi & Janji Moral</span>
+          </div>
+          <h3 class="card-title"><a href="044_hingga_maut_memisahkan.html">Ikrar di Balik Jaring Pengaman</a></h3>
+          <p class="card-premise">Ketika janji setia sehidup semati dipagari oleh klausul pengaman darurat, apakah kepercayaan sejati masih mungkin tumbuh di antara dua jiwa?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Komitmen & Identitas Personal</span>
+          </div>
+          <div class="card-actions">
+            <a href="044_hingga_maut_memisahkan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Falsifikasi & Bahasa Religius" data-num="045" data-title="tukang kebun yang tak pernah nampak" data-phil="antony flew & john wisdom" data-sub="ketika sebuah keyakinan terus-menerus diselamatkan dengan dalih kekebalan gaib, di manakah batas antara misteri agung dan ketiadaan makna?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 045</span>
+            <span class="card-domain-pill">Falsifikasi & Bahasa Religius</span>
+          </div>
+          <h3 class="card-title"><a href="045_tukang_kebun_yang_tak_terlihat.html">Tukang Kebun yang Tak Pernah Nampak</a></h3>
+          <p class="card-premise">Ketika sebuah keyakinan terus-menerus diselamatkan dengan dalih kekebalan gaib, di manakah batas antara misteri agung dan ketiadaan makna?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Antony Flew & John Wisdom</span>
+          </div>
+          <div class="card-actions">
+            <a href="045_tukang_kebun_yang_tak_terlihat.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Identitas Personal & Pembelahan Diri" data-num="046" data-title="pembelahan jiwa yang bersikukuh" data-phil="derek parfit (fission problem)" data-sub="ketika satu kesadaran terbelah menjadi dua raga yang sama-sama sadar dan mengingat masa lalu, siapakah pemilik sah dari riwayat hidup sang diri?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 046</span>
+            <span class="card-domain-pill">Identitas Personal & Pembelahan Diri</span>
+          </div>
+          <h3 class="card-title"><a href="046_pembelahan_amuba.html">Pembelahan Jiwa yang Bersikukuh</a></h3>
+          <p class="card-premise">Ketika satu kesadaran terbelah menjadi dua raga yang sama-sama sadar dan mengingat masa lalu, siapakah pemilik sah dari riwayat hidup sang diri?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Derek Parfit (Fission Problem)</span>
+          </div>
+          <div class="card-actions">
+            <a href="046_pembelahan_amuba.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="metafisika" data-domain="Relativitas Ontologis & Terjemahan" data-num="047" data-title="teka-teki di balik telunjuk yang menunjuk" data-phil="w.v.o. quine (gavagai paradox)" data-sub="ketika sebuah kata asing diucapkan saat seekor burung melintas, bagaimana kita tahu apakah kata itu merujuk pada sang hewan ataukah jalinan peristiwa alam?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 047</span>
+            <span class="card-domain-pill">Relativitas Ontologis & Terjemahan</span>
+          </div>
+          <h3 class="card-title"><a href="047_kelinci_atau_bukan.html">Teka-Teki di Balik Telunjuk yang Menunjuk</a></h3>
+          <p class="card-premise">Ketika sebuah kata asing diucapkan saat seekor burung melintas, bagaimana kita tahu apakah kata itu merujuk pada sang hewan ataukah jalinan peristiwa alam?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">W.V.O. Quine (Gavagai Paradox)</span>
+          </div>
+          <div class="card-actions">
+            <a href="047_kelinci_atau_bukan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Epistemologi Eksternalisme" data-num="048" data-title="keindahan yang meracuni jiwa" data-phil="hilary putnam & skeptisisme" data-sub="ketika sebuah karya seni memiliki keunggulan estetika yang sempurna namun membawa pesan kebencian yang keji, patutkah ia dimahkotai sebagai mahakarya?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 048</span>
+            <span class="card-domain-pill">Epistemologi Eksternalisme</span>
+          </div>
+          <h3 class="card-title"><a href="048_kejeniusan_jahat.html">Keindahan yang Meracuni Jiwa</a></h3>
+          <p class="card-premise">Ketika sebuah karya seni memiliki keunggulan estetika yang sempurna namun membawa pesan kebencian yang keji, patutkah ia dimahkotai sebagai mahakarya?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Hilary Putnam & Skeptisisme</span>
+          </div>
+          <div class="card-actions">
+            <a href="048_kejeniusan_jahat.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="metafisika" data-domain="Ontologi Bagian & Keseluruhan" data-num="049" data-title="mencari wujud di balik bagian" data-phil="mereologi & holisme" data-sub="ketika seseorang telah melihat seluruh gedung, laboratorium, dan hanggar, namun masih bertanya di manakah letak wujud sejati dari institusi itu sendiri.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 049</span>
+            <span class="card-domain-pill">Ontologi Bagian & Keseluruhan</span>
+          </div>
+          <h3 class="card-title"><a href="049_lubang_dalam_keseluruhan.html">Mencari Wujud di Balik Bagian</a></h3>
+          <p class="card-premise">Ketika seseorang telah melihat seluruh gedung, laboratorium, dan hanggar, namun masih bertanya di manakah letak wujud sejati dari institusi itu sendiri.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Mereologi & Holisme</span>
+          </div>
+          <div class="card-actions">
+            <a href="049_lubang_dalam_keseluruhan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Konsekuensialisme Terapan" data-num="050" data-title="suap demi kebaikan rakyat" data-phil="konsekuensialisme moral" data-sub="ketika menerima suap rahasia dari pengusaha licik adalah satu-satunya jalan untuk mendanai rumah sakit anak-anak miskin, adilkah mengorbankan integritas demi kemaslahatan nyata?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 050</span>
+            <span class="card-domain-pill">Konsekuensialisme Terapan</span>
+          </div>
+          <h3 class="card-title"><a href="050_suap_yang_baik.html">Suap demi Kebaikan Rakyat</a></h3>
+          <p class="card-premise">Ketika menerima suap rahasia dari pengusaha licik adalah satu-satunya jalan untuk mendanai rumah sakit anak-anak miskin, adilkah mengorbankan integritas demi kemaslahatan nyata?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Konsekuensialisme Moral</span>
+          </div>
+          <div class="card-actions">
+            <a href="050_suap_yang_baik.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Semantik Realisme & Skeptisisme" data-num="051" data-title="gema kata di dalam bejana simulasi" data-phil="hilary putnam (brain in a vat)" data-sub="sebuah sanggahan semantik cerdas: mengapa pernyataan bahwa kita hidup di dalam dunia simulasi secara logika linguistik membantah dirinya sendiri?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 051</span>
+            <span class="card-domain-pill">Semantik Realisme & Skeptisisme</span>
+          </div>
+          <h3 class="card-title"><a href="051_hidup_dalam_bejana.html">Gema Kata di Dalam Bejana Simulasi</a></h3>
+          <p class="card-premise">Sebuah sanggahan semantik cerdas: mengapa pernyataan bahwa kita hidup di dalam dunia simulasi secara logika linguistik membantah dirinya sendiri?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Hilary Putnam (Brain in a Vat)</span>
+          </div>
+          <div class="card-actions">
+            <a href="051_hidup_dalam_bejana.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Populasi & Utilitas" data-num="052" data-title="kualitas hayat atau jumlah nyawa" data-phil="utilitarianisme agregat vs rata-rata" data-sub="paradoks kesimpulan menjijikkan derek parfit: apakah lebih baik membahagiakan sedikit jiwa dengan taraf hidup luhur atau melipatgandakan jutaan jiwa yang hidup pas-pasan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 052</span>
+            <span class="card-domain-pill">Etika Populasi & Utilitas</span>
+          </div>
+          <h3 class="card-title"><a href="052_kurang_atau_lebih.html">Kualitas Hayat atau Jumlah Nyawa</a></h3>
+          <p class="card-premise">Paradoks kesimpulan menjijikkan Derek Parfit: apakah lebih baik membahagiakan sedikit jiwa dengan taraf hidup luhur atau melipatgandakan jutaan jiwa yang hidup pas-pasan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Utilitarianisme Agregat vs Rata-rata</span>
+          </div>
+          <div class="card-actions">
+            <a href="052_kurang_atau_lebih.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Deontologis & Intensi Tindakan" data-num="053" data-title="batas niat pada jarum penawar derita" data-phil="doktrin efek ganda (double effect)" data-sub="doktrin efek ganda: ketika tindakan medis yang persis sama dinilai sebagai pembunuhan keji atau belas kasih luhur semata karena niat batin sang dokter.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 053</span>
+            <span class="card-domain-pill">Etika Deontologis & Intensi Tindakan</span>
+          </div>
+          <h3 class="card-title"><a href="053_masalah_ganda.html">Batas Niat pada Jarum Penawar Derita</a></h3>
+          <p class="card-premise">Doktrin Efek Ganda: ketika tindakan medis yang persis sama dinilai sebagai pembunuhan keji atau belas kasih luhur semata karena niat batin sang dokter.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Doktrin Efek Ganda (Double Effect)</span>
+          </div>
+          <div class="card-actions">
+            <a href="053_masalah_ganda.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Ontologi Sang Diri & Ilusi Ego" data-num="054" data-title="sang diri yang sukar ditangkap" data-phil="david hume (bundle theory of self)" data-sub="ketika penyelaman batin ke dalam kesadaran terdalam gagal menemukan zat tunggal 'aku', apakah diri manusia hanyalah berkas persepsi yang mengalir?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 054</span>
+            <span class="card-domain-pill">Ontologi Sang Diri & Ilusi Ego</span>
+          </div>
+          <h3 class="card-title"><a href="054_sang_diri_yang_sukar_ditangkap.html">Sang Diri yang Sukar Ditangkap</a></h3>
+          <p class="card-premise">Ketika penyelaman batin ke dalam kesadaran terdalam gagal menemukan zat tunggal 'Aku', apakah diri manusia hanyalah berkas persepsi yang mengalir?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">David Hume (Bundle Theory of Self)</span>
+          </div>
+          <div class="card-actions">
+            <a href="054_sang_diri_yang_sukar_ditangkap.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Hak Lingkungan & Keadilan Ekologis" data-num="055" data-title="pondasi rumah yang tergerus laba" data-phil="etika lingkungan antargenerasi" data-sub="ketika eksploitasi kekayaan hari ini perlahan meretakkan struktur hunian masa depan, apakah warisan uang tunai sebanding dengan hilangnya bumi yang layak huni?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 055</span>
+            <span class="card-domain-pill">Hak Lingkungan & Keadilan Ekologis</span>
+          </div>
+          <h3 class="card-title"><a href="055_pembangunan_berkelanjutan.html">Pondasi Rumah yang Tergerus Laba</a></h3>
+          <p class="card-premise">Ketika eksploitasi kekayaan hari ini perlahan meretakkan struktur hunian masa depan, apakah warisan uang tunai sebanding dengan hilangnya bumi yang layak huni?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Lingkungan Antargenerasi</span>
+          </div>
+          <div class="card-actions">
+            <a href="055_pembangunan_berkelanjutan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="metafisika" data-domain="Eksistensialisme & Kebermaknaan" data-num="056" data-title="vorteks perspektif semesta" data-phil="eksistensialisme & nilai kosmis" data-sub="ketika manusia dihadapkan pada skala ketakterhinggaan kosmos yang mereduksi bumi menjadi debu mikroskopis, runtuhkah seluruh arti kebermaknaan hidup?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 056</span>
+            <span class="card-domain-pill">Eksistensialisme & Kebermaknaan</span>
+          </div>
+          <h3 class="card-title"><a href="056_vorteks_perspektif_total.html">Vorteks Perspektif Semesta</a></h3>
+          <p class="card-premise">Ketika manusia dihadapkan pada skala ketakterhinggaan kosmos yang mereduksi bumi menjadi debu mikroskopis, runtuhkah seluruh arti kebermaknaan hidup?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Eksistensialisme & Nilai Kosmis</span>
+          </div>
+          <div class="card-actions">
+            <a href="056_vorteks_perspektif_total.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Tabu & Konsistensi Moral" data-num="057" data-title="santapan di batas tabu" data-phil="kearifan budaya & moral tabu" data-sub="ketika bangkai hewan peliharaan dimasak tanpa merugikan siapa pun, apakah rasa jijik dan kemarahan sosial membuktikan adanya kejahatan moral?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 057</span>
+            <span class="card-domain-pill">Etika Tabu & Konsistensi Moral</span>
+          </div>
+          <h3 class="card-title"><a href="057_memakan_tiddles.html">Santapan di Batas Tabu</a></h3>
+          <p class="card-premise">Ketika bangkai hewan peliharaan dimasak tanpa merugikan siapa pun, apakah rasa jijik dan kemarahan sosial membuktikan adanya kejahatan moral?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Kearifan Budaya & Moral Tabu</span>
+          </div>
+          <div class="card-actions">
+            <a href="057_memakan_tiddles.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Filsafat Agama & Sumber Moralitas" data-num="058" data-title="bisikan suci di ujung jurang nalar" data-phil="teori perintah ilahi & otonomi moral" data-sub="ketika sebuah suara batin memerintahkan tindakan yang keji atas nama ujian ketaatan, bagaimana nalar membedakan antara panggilan ilahi dan kegilaan halusinasi?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 058</span>
+            <span class="card-domain-pill">Filsafat Agama & Sumber Moralitas</span>
+          </div>
+          <h3 class="card-title"><a href="058_perintah_ilahi.html">Bisikan Suci di Ujung Jurang Nalar</a></h3>
+          <p class="card-premise">Ketika sebuah suara batin memerintahkan tindakan yang keji atas nama ujian ketaatan, bagaimana nalar membedakan antara panggilan ilahi dan kegilaan halusinasi?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Teori Perintah Ilahi & Otonomi Moral</span>
+          </div>
+          <div class="card-actions">
+            <a href="058_perintah_ilahi.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Subjektivitas vs Objektivitas" data-num="059" data-title="melihat melalui mata asing" data-phil="thomas nagel & sudut pandang objektif" data-sub="ketika teknologi memungkinkan kita menatap dunia melalui saraf orang lain, terungkaplah bahwa warna yang kita lihat bisa jadi berkebalikan seratus persen.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 059</span>
+            <span class="card-domain-pill">Subjektivitas vs Objektivitas</span>
+          </div>
+          <h3 class="card-title"><a href="059_tatapan_mata.html">Melihat Melalui Mata Asing</a></h3>
+          <p class="card-premise">Ketika teknologi memungkinkan kita menatap dunia melalui saraf orang lain, terungkaplah bahwa warna yang kita lihat bisa jadi berkebalikan seratus persen.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Thomas Nagel & Sudut Pandang Objektif</span>
+          </div>
+          <div class="card-actions">
+            <a href="059_tatapan_mata.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Keutamaan & Keteladanan" data-num="060" data-title="khotbah suci dari sayap jet pribadi" data-phil="integritas & hipokrisi moral" data-sub="ketika seorang pembela kelestarian alam terbukti melanggar ajarannya sendiri, apakah kemunafikan pribadi membatalkan kebenaran argumen ilmiah yang ia sampaikan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 060</span>
+            <span class="card-domain-pill">Etika Keutamaan & Keteladanan</span>
+          </div>
+          <h3 class="card-title"><a href="060_lakukan_ucapanku_bukan_tindakanku.html">Khotbah Suci dari Sayap Jet Pribadi</a></h3>
+          <p class="card-premise">Ketika seorang pembela kelestarian alam terbukti melanggar ajarannya sendiri, apakah kemunafikan pribadi membatalkan kebenaran argumen ilmiah yang ia sampaikan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Integritas & Hipokrisi Moral</span>
+          </div>
+          <div class="card-actions">
+            <a href="060_lakukan_ucapanku_bukan_tindakanku.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Teori Kebenaran & Justifikasi" data-num="061" data-title="bulan keju dan labirin keyakinan" data-phil="epistemologi koherensi vs korespondensi" data-sub="ketika sebuah teori konspirasi mampu merajut jalinan logika yang sangat rapi dan kebal bantahan, mengapa koherensi internal saja tidak cukup untuk menjamin kebenaran?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 061</span>
+            <span class="card-domain-pill">Teori Kebenaran & Justifikasi</span>
+          </div>
+          <h3 class="card-title"><a href="061_bulan_keju.html">Bulan Keju dan Labirin Keyakinan</a></h3>
+          <p class="card-premise">Ketika sebuah teori konspirasi mampu merajut jalinan logika yang sangat rapi dan kebal bantahan, mengapa koherensi internal saja tidak cukup untuk menjamin kebenaran?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Epistemologi Koherensi vs Korespondensi</span>
+          </div>
+          <div class="card-actions">
+            <a href="061_bulan_keju.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Epistemologi Fondasionalisme" data-num="062" data-title="pikiran yang mengalir tanpa tuan" data-phil="rené descartes (cogito ergo sum)" data-sub="kritik tajam atas cogito descartes: ketika ada kilatan pikiran yang sedang berlangsung, berhakkah kita menyimpulkan bahwa ada zat 'aku' yang menjadi pemiliknya?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 062</span>
+            <span class="card-domain-pill">Epistemologi Fondasionalisme</span>
+          </div>
+          <h3 class="card-title"><a href="062_aku_berpikir_maka_aku_ada.html">Pikiran yang Mengalir Tanpa Tuan</a></h3>
+          <p class="card-premise">Kritik tajam atas Cogito Descartes: ketika ada kilatan pikiran yang sedang berlangsung, berhakkah kita menyimpulkan bahwa ada zat 'Aku' yang menjadi pemiliknya?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">René Descartes (Cogito Ergo Sum)</span>
+          </div>
+          <div class="card-actions">
+            <a href="062_aku_berpikir_maka_aku_ada.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="epistemologi" data-domain="Definisi Pengetahuan & Kebetulan Epistemik" data-num="063" data-title="kebenaran yang lahir dari kebetulan" data-phil="edmund gettier (gettier problem)" data-sub="masalah gettier: ketika sebuah keyakinan yang memiliki bukti kuat terbukti benar semata-mata karena kebetulan tak terduga, runtuhlah definisi klasik ilmu pengetahuan.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 063</span>
+            <span class="card-domain-pill">Definisi Pengetahuan & Kebetulan Epistemik</span>
+          </div>
+          <h3 class="card-title"><a href="063_tanpa_tahu.html">Kebenaran yang Lahir dari Kebetulan</a></h3>
+          <p class="card-premise">Masalah Gettier: ketika sebuah keyakinan yang memiliki bukti kuat terbukti benar semata-mata karena kebetulan tak terduga, runtuhlah definisi klasik ilmu pengetahuan.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Edmund Gettier (Gettier Problem)</span>
+          </div>
+          <div class="card-actions">
+            <a href="063_tanpa_tahu.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="politik" data-domain="Tanggung Jawab Hukum & Potensi Kejahatan" data-num="064" data-title="memotong duri sebelum berbisa" data-phil="filsafat keadilan preventif" data-sub="ketika membunuh seorang tiran secara ilegal sebelum ia menyerang adalah jalan untuk menyelamatkan ribuan nyawa, bolehkah hukum internasional dilanggar?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 064</span>
+            <span class="card-domain-pill">Tanggung Jawab Hukum & Potensi Kejahatan</span>
+          </div>
+          <h3 class="card-title"><a href="064_memotong_sebelum_tumbuh.html">Memotong Duri Sebelum Berbisa</a></h3>
+          <p class="card-premise">Ketika membunuh seorang tiran secara ilegal sebelum ia menyerang adalah jalan untuk menyelamatkan ribuan nyawa, bolehkah hukum internasional dilanggar?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Filsafat Keadilan Preventif</span>
+          </div>
+          <div class="card-actions">
+            <a href="064_memotong_sebelum_tumbuh.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Dualisme Substansi & Interaksionisme" data-num="065" data-title="jejak jiwa yang hilang ingatan" data-phil="dualisme pikiran-tubuh & kausalitas" data-sub="jika kita adalah reinkarnasi seorang tokoh masa lalu namun tidak mengingat satu detik pun kehidupannya, dalam arti apakah kita adalah orang yang sama?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 065</span>
+            <span class="card-domain-pill">Dualisme Substansi & Interaksionisme</span>
+          </div>
+          <h3 class="card-title"><a href="065_kekuatan_jiwa.html">Jejak Jiwa yang Hilang Ingatan</a></h3>
+          <p class="card-premise">Jika kita adalah reinkarnasi seorang tokoh masa lalu namun tidak mengingat satu detik pun kehidupannya, dalam arti apakah kita adalah orang yang sama?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Dualisme Pikiran-Tubuh & Kausalitas</span>
+          </div>
+          <div class="card-actions">
+            <a href="065_kekuatan_jiwa.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="eksistensialisme" data-domain="Filsafat Seni & Otentisitas Karya" data-num="066" data-title="mahakarya di ujung kuas palsu" data-phil="estetika nilai otentisitas" data-sub="ketika sebuah lukisan tiruan memiliki keindahan visual yang persis sama dengan karya sang maestro, mengapa pengakuan keaslian sejarah meruntuhkan nilainya?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 066</span>
+            <span class="card-domain-pill">Filsafat Seni & Otentisitas Karya</span>
+          </div>
+          <h3 class="card-title"><a href="066_sang_pemalsu.html">Mahakarya di Ujung Kuas Palsu</a></h3>
+          <p class="card-premise">Ketika sebuah lukisan tiruan memiliki keindahan visual yang persis sama dengan karya sang maestro, mengapa pengakuan keaslian sejarah meruntuhkan nilainya?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Estetika Nilai Otentisitas</span>
+          </div>
+          <div class="card-actions">
+            <a href="066_sang_pemalsu.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Utilitarianisme & Hak Individu" data-num="067" data-title="paradoks cita rasa otentik" data-phil="etika hak vs kebahagiaan" data-sub="ketika hidangan tradisional disajikan oleh pelayan yang berlatar etnis berbeda, apakah keaslian budaya terletak pada resep racikan ataukah tampilan fisik sang penyaji?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 067</span>
+            <span class="card-domain-pill">Utilitarianisme & Hak Individu</span>
+          </div>
+          <h3 class="card-title"><a href="067_paradoks_poppadom.html">Paradoks Cita Rasa Otentik</a></h3>
+          <p class="card-premise">Ketika hidangan tradisional disajikan oleh pelayan yang berlatar etnis berbeda, apakah keaslian budaya terletak pada resep racikan ataukah tampilan fisik sang penyaji?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Hak vs Kebahagiaan</span>
+          </div>
+          <div class="card-actions">
+            <a href="067_paradoks_poppadom.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Fungsionalisme vs Identitas Pikiran" data-num="068" data-title="rasa sakit yang ganjil" data-phil="david lewis (mad pain and martian pain)" data-sub="ketika seseorang merasakan sakit tanpa rasa menderita sementara makhluk sintetis merintih tanpa saraf biologis, di manakah letak hakikat rasa sakit?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 068</span>
+            <span class="card-domain-pill">Fungsionalisme vs Identitas Pikiran</span>
+          </div>
+          <h3 class="card-title"><a href="068_rasa_sakit_yang_gila.html">Rasa Sakit yang Ganjil</a></h3>
+          <p class="card-premise">Ketika seseorang merasakan sakit tanpa rasa menderita sementara makhluk sintetis merintih tanpa saraf biologis, di manakah letak hakikat rasa sakit?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">David Lewis (Mad Pain and Martian Pain)</span>
+          </div>
+          <div class="card-actions">
+            <a href="068_rasa_sakit_yang_gila.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Estetika Emosi Negatif" data-num="069" data-title="kekekalan jejak yang tak terhapus" data-phil="paradoks tragedi & seni horor" data-sub="ketika teori alam semesta balok waktu membuktikan bahwa masa lalu tidak pernah musnah, sadarlah sang tiran bahwa dosanya terukir abadi dalam koordinat semesta.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 069</span>
+            <span class="card-domain-pill">Estetika Emosi Negatif</span>
+          </div>
+          <h3 class="card-title"><a href="069_kengerian_abadi.html">Kekekalan Jejak yang Tak Terhapus</a></h3>
+          <p class="card-premise">Ketika teori alam semesta balok waktu membuktikan bahwa masa lalu tidak pernah musnah, sadarlah sang tiran bahwa dosanya terukir abadi dalam koordinat semesta.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Paradoks Tragedi & Seni Horor</span>
+          </div>
+          <div class="card-actions">
+            <a href="069_kengerian_abadi.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Sosial & Kesalahan Sistemik" data-num="070" data-title="inspeksi yang mustahil tiba" data-phil="tanggung jawab kolektif" data-sub="paradoks ujian kejutan: ketika deduksi logika induksi mundur membuktikan inspeksi dadakan mustahil terjadi, mengapa ketukan pintu di hari rabu tetap mengejutkan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 070</span>
+            <span class="card-domain-pill">Etika Sosial & Kesalahan Sistemik</span>
+          </div>
+          <h3 class="card-title"><a href="070_inspeksi_kejutan.html">Inspeksi yang Mustahil Tiba</a></h3>
+          <p class="card-premise">Paradoks Ujian Kejutan: ketika deduksi logika induksi mundur membuktikan inspeksi dadakan mustahil terjadi, mengapa ketukan pintu di hari Rabu tetap mengejutkan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Tanggung Jawab Kolektif</span>
+          </div>
+          <div class="card-actions">
+            <a href="070_inspeksi_kejutan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Bioetika & Batas Hak Hidup" data-num="071" data-title="menarik ulur napas buatan" data-phil="bioetika akhir hayat (eutanasia)" data-sub="dilema mesin penopang hayat: membedakan antara mencabut alat secara sadar sebagai pembunuhan aktif ataukah mengizinkan alam menjemput raga dengan damai.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 071</span>
+            <span class="card-domain-pill">Bioetika & Batas Hak Hidup</span>
+          </div>
+          <h3 class="card-title"><a href="071_penopang_hidup.html">Menarik Ulur Napas Buatan</a></h3>
+          <p class="card-premise">Dilema mesin penopang hayat: membedakan antara mencabut alat secara sadar sebagai pembunuhan aktif ataukah mengizinkan alam menjemput raga dengan damai.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Bioetika Akhir Hayat (Eutanasia)</span>
+          </div>
+          <div class="card-actions">
+            <a href="071_penopang_hidup.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Hak Hewan & Kesejahteraan Non-Manusia" data-num="072" data-title="gugatan martabat dari balik jeruji primata" data-phil="etika hewan & kebebasan" data-sub="ketika seekor kera besar mampu berbahasa isyarat, merencanakan masa depan, dan meratapi kurungannya, adilkah hukum memperlakukannya sebagai barang inventaris?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 072</span>
+            <span class="card-domain-pill">Hak Hewan & Kesejahteraan Non-Manusia</span>
+          </div>
+          <h3 class="card-title"><a href="072_bebaskan_percy.html">Gugatan Martabat dari Balik Jeruji Primata</a></h3>
+          <p class="card-premise">Ketika seekor kera besar mampu berbahasa isyarat, merencanakan masa depan, dan meratapi kurungannya, adilkah hukum memperlakukannya sebagai barang inventaris?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Hewan & Kebebasan</span>
+          </div>
+          <div class="card-actions">
+            <a href="072_bebaskan_percy.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Kualia Subjektif & Kesenjangan Eksplanatori" data-num="073" data-title="menatap dunia dengan telinga kelelawar" data-phil="thomas nagel" data-sub="thomas nagel dan batas kualia: mengapa memahami seluruh biologi otak kelelawar tetap gagal memberi tahu kita bagaimana rasanya menjadi makhluk tersebut?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 073</span>
+            <span class="card-domain-pill">Kualia Subjektif & Kesenjangan Eksplanatori</span>
+          </div>
+          <h3 class="card-title"><a href="073_menjadi_kelelawar.html">Menatap Dunia dengan Telinga Kelelawar</a></h3>
+          <p class="card-premise">Thomas Nagel dan batas kualia: mengapa memahami seluruh biologi otak kelelawar tetap gagal memberi tahu kita bagaimana rasanya menjadi makhluk tersebut?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Thomas Nagel</span>
+          </div>
+          <div class="card-actions">
+            <a href="073_menjadi_kelelawar.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="bahasa" data-domain="Eksternalisme Semantik & Makna Kata" data-num="074" data-title="dua bumi dan satu kata air" data-phil="hilary putnam (twin earth)" data-sub="eksperimen bumi kembar hilary putnam: ketika dua zat berwujud identik memiliki rumus kimia berbeda, terbuktilah bahwa makna kata terikat pada realitas luar, bukan isi kepala.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 074</span>
+            <span class="card-domain-pill">Eksternalisme Semantik & Makna Kata</span>
+          </div>
+          <h3 class="card-title"><a href="074_air_di_mana_mana.html">Dua Bumi dan Satu Kata Air</a></h3>
+          <p class="card-premise">Eksperimen Bumi Kembar Hilary Putnam: ketika dua zat berwujud identik memiliki rumus kimia berbeda, terbuktilah bahwa makna kata terikat pada realitas luar, bukan isi kepala.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Hilary Putnam (Twin Earth)</span>
+          </div>
+          <div class="card-actions">
+            <a href="074_air_di_mana_mana.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Psikologi Moral & Keadilan Batin" data-num="075" data-title="cincin gaib dan ujian kegelapan" data-phil="plato (politeia)" data-sub="ketika jaminan kekebalan mutlak dari hukuman dan tatapan publik berada di tangan anda, apakah manusia masih memiliki alasan untuk tetap bersikap jujur?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 075</span>
+            <span class="card-domain-pill">Psikologi Moral & Keadilan Batin</span>
+          </div>
+          <h3 class="card-title"><a href="075_cincin_gyges.html">Cincin Gaib dan Ujian Kegelapan</a></h3>
+          <p class="card-premise">Ketika jaminan kekebalan mutlak dari hukuman dan tatapan publik berada di tangan Anda, apakah manusia masih memiliki alasan untuk tetap bersikap jujur?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Plato (Politeia)</span>
+          </div>
+          <div class="card-actions">
+            <a href="075_cincin_gyges.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Pikiran yang Diperluas & Teknologi" data-num="076" data-title="pikiran tanpa batas batok kepala" data-phil="andy clark & david chalmers (extended mind)" data-sub="tesis pikiran terdistribusi: ketika perangkat digital terintegrasi sempurna dengan kesadaran kita, runtuhlah batas pemisah antara otak biologis dan dunia luar.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 076</span>
+            <span class="card-domain-pill">Pikiran yang Diperluas & Teknologi</span>
+          </div>
+          <h3 class="card-title"><a href="076_kepala_jaringan.html">Pikiran Tanpa Batas Batok Kepala</a></h3>
+          <p class="card-premise">Tesis Pikiran Terdistribusi: ketika perangkat digital terintegrasi sempurna dengan kesadaran kita, runtuhlah batas pemisah antara otak biologis dan dunia luar.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Andy Clark & David Chalmers (Extended Mind)</span>
+          </div>
+          <div class="card-actions">
+            <a href="076_kepala_jaringan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Keadilan Prosedural vs Kemanfaatan Publik" data-num="077" data-title="kambing hitam demi kedamaian kota" data-phil="utilitarianisme & hak prosedural" data-sub="ketika mengorbankan seorang tak bersalah adalah satu-satunya jalan untuk menghentikan kerusuhan berdarah massal, bolehkah keadilan diperkosa demi keselamatan publik?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 077</span>
+            <span class="card-domain-pill">Keadilan Prosedural vs Kemanfaatan Publik</span>
+          </div>
+          <h3 class="card-title"><a href="077_kambing_hitam.html">Kambing Hitam demi Kedamaian Kota</a></h3>
+          <p class="card-premise">Ketika mengorbankan seorang tak bersalah adalah satu-satunya jalan untuk menghentikan kerusuhan berdarah massal, bolehkah keadilan diperkosa demi keselamatan publik?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Utilitarianisme & Hak Prosedural</span>
+          </div>
+          <div class="card-actions">
+            <a href="077_kambing_hitam.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Teori Keputusan Epistemik Religius" data-num="078" data-title="taruhan nalar di meja keabadian" data-phil="blaise pascal (pascal's wager)" data-sub="taruhan pascal: ketika pilihan beriman disajikan sebagai kalkulasi untung-rugi matematis, dapatkah ketulusan iman lahir dari perhitungan judi pamrih?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 078</span>
+            <span class="card-domain-pill">Teori Keputusan Epistemik Religius</span>
+          </div>
+          <h3 class="card-title"><a href="078_berjudi_pada_tuhan.html">Taruhan Nalar di Meja Keabadian</a></h3>
+          <p class="card-premise">Taruhan Pascal: ketika pilihan beriman disajikan sebagai kalkulasi untung-rugi matematis, dapatkah ketulusan iman lahir dari perhitungan judi pamrih?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Blaise Pascal (Pascal's Wager)</span>
+          </div>
+          <div class="card-actions">
+            <a href="078_berjudi_pada_tuhan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Kehendak Bebas & Otonomi Berbuat Jahat" data-num="079" data-title="manusia mesin yang diprogram bajik" data-phil="anthony burgess & kebebasan moral" data-sub="ketika teknologi pengondisian saraf melenyapkan kapasitas berbuat jahat, apakah manusia yang dipaksa berbuat baik masih memiliki martabat kehendak bebas?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 079</span>
+            <span class="card-domain-pill">Kehendak Bebas & Otonomi Berbuat Jahat</span>
+          </div>
+          <h3 class="card-title"><a href="079_jeruk_mekanik.html">Manusia Mesin yang Diprogram Bajik</a></h3>
+          <p class="card-premise">Ketika teknologi pengondisian saraf melenyapkan kapasitas berbuat jahat, apakah manusia yang dipaksa berbuat baik masih memiliki martabat kehendak bebas?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Anthony Burgess & Kebebasan Moral</span>
+          </div>
+          <div class="card-actions">
+            <a href="079_jeruk_mekanik.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Emosi Moral vs Rasionalitas Dingin" data-num="080" data-title="ketukan nurani dan dinginnya nalar" data-phil="etika kepedulian vs etika keadilan" data-sub="ketika dua penyelamat berkorban demi pengungsi—satu didorong oleh kehangatan rasa iba, satu oleh kewajiban nalar yang dingin—tindakan manakah yang memiliki nilai moral tertinggi?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 080</span>
+            <span class="card-domain-pill">Emosi Moral vs Rasionalitas Dingin</span>
+          </div>
+          <h3 class="card-title"><a href="080_hati_dan_pikiran.html">Ketukan Nurani dan Dinginnya Nalar</a></h3>
+          <p class="card-premise">Ketika dua penyelamat berkorban demi pengungsi—satu didorong oleh kehangatan rasa iba, satu oleh kewajiban nalar yang dingin—tindakan manakah yang memiliki nilai moral tertinggi?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Kepedulian vs Etika Keadilan</span>
+          </div>
+          <div class="card-actions">
+            <a href="080_hati_dan_pikiran.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="eksistensialisme" data-domain="Subjektivisme vs Objektivisme Nilai" data-num="081" data-title="simfoni warna yang tercium" data-phil="hume vs kant pada estetika" data-sub="ketika spesies lain mencium cahaya dan melihat suara musik, sadarlah manusia bahwa panca indra kita hanyalah antarmuka evolusioner, bukan cermin mutlak realitas.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 081</span>
+            <span class="card-domain-pill">Subjektivisme vs Objektivisme Nilai</span>
+          </div>
+          <h3 class="card-title"><a href="081_indra_dan_kepekaan.html">Simfoni Warna yang Tercium</a></h3>
+          <p class="card-premise">Ketika spesies lain mencium cahaya dan melihat suara musik, sadarlah manusia bahwa panca indra kita hanyalah antarmuka evolusioner, bukan cermin mutlak realitas.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Hume vs Kant pada Estetika</span>
+          </div>
+          <div class="card-actions">
+            <a href="081_indra_dan_kepekaan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Tindakan Kolektif & Kewajiban Bersama" data-num="082" data-title="penumpang gelap di jalur terbuka" data-phil="free-rider problem & kontrak sosial" data-sub="ketika memanfaatkan fasilitas bersama tanpa membayar tidak merugikan siapa pun, mengapa tindakan penumpang gratis tetap dinyatakan salah oleh hukum moral?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 082</span>
+            <span class="card-domain-pill">Tindakan Kolektif & Kewajiban Bersama</span>
+          </div>
+          <h3 class="card-title"><a href="082_penumpang_gratis.html">Penumpang Gelap di Jalur Terbuka</a></h3>
+          <p class="card-premise">Ketika memanfaatkan fasilitas bersama tanpa membayar tidak merugikan siapa pun, mengapa tindakan penumpang gratis tetap dinyatakan salah oleh hukum moral?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Free-Rider Problem & Kontrak Sosial</span>
+          </div>
+          <div class="card-actions">
+            <a href="082_penumpang_gratis.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Kaidah Emas & Batas Simetri Moral" data-num="083" data-title="kaidah kencana yang terpelintir" data-phil="etika timbal balik universal" data-sub="ketika aturan emas 'perlakukan orang lain sebagaimana kamu ingin diperlakukan' dipelintir oleh egoisme pribadi, bagaimana nalar moral menyaring batas keadilan sejati?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 083</span>
+            <span class="card-domain-pill">Kaidah Emas & Batas Simetri Moral</span>
+          </div>
+          <h3 class="card-title"><a href="083_aturan_emas.html">Kaidah Kencana yang Terpelintir</a></h3>
+          <p class="card-premise">Ketika aturan emas 'perlakukan orang lain sebagaimana kamu ingin diperlakukan' dipelintir oleh egoisme pribadi, bagaimana nalar moral menyaring batas keadilan sejati?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Etika Timbal Balik Universal</span>
+          </div>
+          <div class="card-actions">
+            <a href="083_aturan_emas.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Filsafat Kesejahteraan & Kenikmatan" data-num="084" data-title="dua pulau dan hierarki kenikmatan" data-phil="hedonisme kuantitatif vs kualitatif" data-sub="john stuart mill dan kalkulus kenikmatan: apakah lebih mulia menjadi manusia terpelajar yang gelisah ataukah menjadi makhluk bersenang-senang yang puas?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 084</span>
+            <span class="card-domain-pill">Filsafat Kesejahteraan & Kenikmatan</span>
+          </div>
+          <h3 class="card-title"><a href="084_prinsip_kenikmatan.html">Dua Pulau dan Hierarki Kenikmatan</a></h3>
+          <p class="card-premise">John Stuart Mill dan kalkulus kenikmatan: apakah lebih mulia menjadi manusia terpelajar yang gelisah ataukah menjadi makhluk bersenang-senang yang puas?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Hedonisme Kuantitatif vs Kualitatif</span>
+          </div>
+          <div class="card-actions">
+            <a href="084_prinsip_kenikmatan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Kewarganegaraan & Hak Berpijak" data-num="085" data-title="gugatan atas sosok yang belum ada" data-phil="identitas & ruang sosial" data-sub="teori deskripsi bertrand russell: ketika sebuah makian ditujukan kepada sebuah jabatan kosong, dapatkah seseorang yang baru menduduki jabatan itu menuntut pencemaran nama baik?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 085</span>
+            <span class="card-domain-pill">Kewarganegaraan & Hak Berpijak</span>
+          </div>
+          <h3 class="card-title"><a href="085_manusia_tanpa_wujud.html">Gugatan atas Sosok yang Belum Ada</a></h3>
+          <p class="card-premise">Teori Deskripsi Bertrand Russell: ketika sebuah makian ditujukan kepada sebuah jabatan kosong, dapatkah seseorang yang baru menduduki jabatan itu menuntut pencemaran nama baik?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Identitas & Ruang Sosial</span>
+          </div>
+          <div class="card-actions">
+            <a href="085_manusia_tanpa_wujud.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Otonomi Seni & Pertimbangan Moral" data-num="086" data-title="mahakarya di dalam gua abadi" data-phil="estetisisme vs moralitas seni" data-sub="uji isolasi g.e. moore: apakah sebuah patung agung tetap bernilai dan indah ketika terkurung di dalam kegelapan abadi tanpa pernah dilihat mata manusia?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 086</span>
+            <span class="card-domain-pill">Otonomi Seni & Pertimbangan Moral</span>
+          </div>
+          <h3 class="card-title"><a href="086_seni_demi_seni.html">Mahakarya di Dalam Gua Abadi</a></h3>
+          <p class="card-premise">Uji Isolasi G.E. Moore: apakah sebuah patung agung tetap bernilai dan indah ketika terkurung di dalam kegelapan abadi tanpa pernah dilihat mata manusia?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Estetisisme vs Moralitas Seni</span>
+          </div>
+          <div class="card-actions">
+            <a href="086_seni_demi_seni.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Distribusi Kekayaan & Keadilan Ekonomi" data-num="087" data-title="keadilan di balik ketimpangan yang sah" data-phil="prinsip perbedaan john rawls" data-sub="kesetaraan sumber daya vs kesetaraan kemampuan: mengapa memperlakukan semua orang secara persis sama justru dapat melahirkan ketidakadilan yang kejam?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 087</span>
+            <span class="card-domain-pill">Distribusi Kekayaan & Keadilan Ekonomi</span>
+          </div>
+          <h3 class="card-title"><a href="087_ketimpangan_yang_adil.html">Keadilan di Balik Ketimpangan yang Sah</a></h3>
+          <p class="card-premise">Kesetaraan Sumber Daya vs Kesetaraan Kemampuan: mengapa memperlakukan semua orang secara persis sama justru dapat melahirkan ketidakadilan yang kejam?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Prinsip Perbedaan John Rawls</span>
+          </div>
+          <div class="card-actions">
+            <a href="087_ketimpangan_yang_adil.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Hukum Pidana & Kesinambungan Ego" data-num="088" data-title="menghukum raga yang telah terlahir kembali" data-phil="pertanggungjawaban & memori" data-sub="ketika ingatan dan kepribadian penjahat telah dihapus total dan digantikan jiwa baru yang bajik, adilkah menghukum raga tersebut atas dosa yang tak ia ingat?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 088</span>
+            <span class="card-domain-pill">Hukum Pidana & Kesinambungan Ego</span>
+          </div>
+          <h3 class="card-title"><a href="088_kehilangan_ingatan_total.html">Menghukum Raga yang Telah Terlahir Kembali</a></h3>
+          <p class="card-premise">Ketika ingatan dan kepribadian penjahat telah dihapus total dan digantikan jiwa baru yang bajik, adilkah menghukum raga tersebut atas dosa yang tak ia ingat?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Pertanggungjawaban & Memori</span>
+          </div>
+          <div class="card-actions">
+            <a href="088_kehilangan_ingatan_total.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Distingsi Tindakan Aktif vs Pasif" data-num="089" data-title="tuas pembagi maut di jalur kereta" data-phil="james rachels / aksi vs omissi" data-sub="dilema kereta klasik: ketika membelokkan tuas menyelamatkan empat puluh nyawa namun menumbalkan lima pekerja tak bersalah, adilkah tangan kita menjadi penentu kematian?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 089</span>
+            <span class="card-domain-pill">Distingsi Tindakan Aktif vs Pasif</span>
+          </div>
+          <h3 class="card-title"><a href="089_membunuh_dan_membiarkan_mati.html">Tuas Pembagi Maut di Jalur Kereta</a></h3>
+          <p class="card-premise">Dilema Kereta Klasik: ketika membelokkan tuas menyelamatkan empat puluh nyawa namun menumbalkan lima pekerja tak bersalah, adilkah tangan kita menjadi penentu kematian?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">James Rachels / Aksi vs Omissi</span>
+          </div>
+          <div class="card-actions">
+            <a href="089_membunuh_dan_membiarkan_mati.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="metafisika" data-domain="Metafisika Esensi & Sifat Benda" data-num="090" data-title="zat misterius di balik penampakan" data-phil="john locke (substansi material)" data-sub="ketika seluruh warna, rasa, bentuk, dan kepadatan sebuah benda ditanggalkan, apa sesungguhnya substansi materiil yang tersisa di balik persepsi kita?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 090</span>
+            <span class="card-domain-pill">Metafisika Esensi & Sifat Benda</span>
+          </div>
+          <h3 class="card-title"><a href="090_sesuatu_yang_tak_kita_kenal.html">Zat Misterius di Balik Penampakan</a></h3>
+          <p class="card-premise">Ketika seluruh warna, rasa, bentuk, dan kepadatan sebuah benda ditanggalkan, apa sesungguhnya substansi materiil yang tersisa di balik persepsi kita?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">John Locke (Substansi Material)</span>
+          </div>
+          <div class="card-actions">
+            <a href="090_sesuatu_yang_tak_kita_kenal.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Moralitas Tanpa Korban & Batas Hukum" data-num="091" data-title="pengkhianatan yang tak meninggalkan jejak" data-phil="harm principle j.s. mill" data-sub="ketika melanggar janji rahasia menghasilkan keuntungan raksasa tanpa pernah disadari atau melukai sang korban, apakah tindakan tersebut tetap merupakan kejahatan moral?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 091</span>
+            <span class="card-domain-pill">Moralitas Tanpa Korban & Batas Hukum</span>
+          </div>
+          <h3 class="card-title"><a href="091_tidak_ada_yang_terluka.html">Pengkhianatan yang Tak Meninggalkan Jejak</a></h3>
+          <p class="card-premise">Ketika melanggar janji rahasia menghasilkan keuntungan raksasa tanpa pernah disadari atau melukai sang korban, apakah tindakan tersebut tetap merupakan kejahatan moral?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Harm Principle J.S. Mill</span>
+          </div>
+          <div class="card-actions">
+            <a href="091_tidak_ada_yang_terluka.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="politik" data-domain="Legitimasi Otoritas Negara" data-num="092" data-title="pemerintahan di tangan nalar algoritma" data-phil="anarkisme filosofis & otonomi" data-sub="ketika kecerdasan buatan terbukti mengelola ekonomi negara jauh lebih adil dan makmur daripada politisi manusia, relakah kita menukar hak demokrasi dengan kemakmuran otomatis?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 092</span>
+            <span class="card-domain-pill">Legitimasi Otoritas Negara</span>
+          </div>
+          <h3 class="card-title"><a href="092_pemerintahan_otomatis.html">Pemerintahan di Tangan Nalar Algoritma</a></h3>
+          <p class="card-premise">Ketika kecerdasan buatan terbukti mengelola ekonomi negara jauh lebih adil dan makmur daripada politisi manusia, relakah kita menukar hak demokrasi dengan kemakmuran otomatis?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Anarkisme Filosofis & Otonomi</span>
+          </div>
+          <div class="card-actions">
+            <a href="092_pemerintahan_otomatis.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="pikiran" data-domain="Filsafat Kesadaran & Fisikalisme" data-num="093" data-title="kota berpenghuni jiwa tanpa cahaya" data-phil="david chalmers (philosophical zombies)" data-sub="zombi filosofis david chalmers: ketika raga dan perilaku manusia dapat ditiru sempurna tanpa kesadaran batin, runtuhlah doktrin bahwa jiwa hanyalah materi fisik.">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 093</span>
+            <span class="card-domain-pill">Filsafat Kesadaran & Fisikalisme</span>
+          </div>
+          <h3 class="card-title"><a href="093_zombi.html">Kota Berpenghuni Jiwa Tanpa Cahaya</a></h3>
+          <p class="card-premise">Zombi Filosofis David Chalmers: ketika raga dan perilaku manusia dapat ditiru sempurna tanpa kesadaran batin, runtuhlah doktrin bahwa jiwa hanyalah materi fisik.</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">David Chalmers (Philosophical Zombies)</span>
+          </div>
+          <div class="card-actions">
+            <a href="093_zombi.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="bahasa" data-domain="Logika Ketaksaan & Batas Kuantitatif" data-num="094" data-title="pajak sebutir debu yang menumpuk" data-phil="paradoks sorites (vagueness)" data-sub="paradoks sorites: ketika kenaikan tarif sekecil zarah dinaikkan tanpa henti hingga menjadi beban raksasa, di manakah batas antara beban yang tak terasa dan tirani perampasan?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 094</span>
+            <span class="card-domain-pill">Logika Ketaksaan & Batas Kuantitatif</span>
+          </div>
+          <h3 class="card-title"><a href="094_pajak_sorites.html">Pajak Sebutir Debu yang Menumpuk</a></h3>
+          <p class="card-premise">Paradoks Sorites: ketika kenaikan tarif sekecil zarah dinaikkan tanpa henti hingga menjadi beban raksasa, di manakah batas antara beban yang tak terasa dan tirani perampasan?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Paradoks Sorites (Vagueness)</span>
+          </div>
+          <div class="card-actions">
+            <a href="094_pajak_sorites.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="eksistensialisme" data-domain="Filsafat Ketuhanan & Kejahatan" data-num="095" data-title="gugatan sunyi di kamar pasien anak" data-phil="teodise & kemahakuasaan tuhan" data-sub="masalah kejahatan epikuros: ketika penderitaan tak bersalah meratap di dunia fana, bagaimana nalar mendamaikan kuasa mutlak dan kasih sayang tak terhingga sang pencipta?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 095</span>
+            <span class="card-domain-pill">Filsafat Ketuhanan & Kejahatan</span>
+          </div>
+          <h3 class="card-title"><a href="095_masalah_kejahatan.html">Gugatan Sunyi di Kamar Pasien Anak</a></h3>
+          <p class="card-premise">Masalah Kejahatan Epikuros: ketika penderitaan tak bersalah meratap di dunia fana, bagaimana nalar mendamaikan kuasa mutlak dan kasih sayang tak terhingga Sang Pencipta?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Teodise & Kemahakuasaan Tuhan</span>
+          </div>
+          <div class="card-actions">
+            <a href="095_masalah_kejahatan.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Kewajiban Khusus vs Universal" data-num="096" data-title="dua panggilan darurat di tengah badai" data-phil="parsialitas moral vs imparsialitas" data-sub="ikatan cinta keluarga vs keadilan universal: ketika perahu penyelamat anda hanya dapat menuju salah satu arah—suami tercinta atau lima belas orang asing—arah manakah yang sah secara nurani?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 096</span>
+            <span class="card-domain-pill">Etika Kewajiban Khusus vs Universal</span>
+          </div>
+          <h3 class="card-title"><a href="096_keluarga_nomor_satu.html">Dua Panggilan Darurat di Tengah Badai</a></h3>
+          <p class="card-premise">Ikatan Cinta Keluarga vs Keadilan Universal: ketika perahu penyelamat Anda hanya dapat menuju salah satu arah—suami tercinta atau lima belas orang asing—arah manakah yang sah secara nurani?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Parsialitas Moral vs Imparsialitas</span>
+          </div>
+          <div class="card-actions">
+            <a href="096_keluarga_nomor_satu.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Tanggung Jawab Moral & Kontingensi" data-num="097" data-title="pertaruhan sang maestro di seberang samudera" data-phil="thomas nagel & bernard williams" data-sub="keberuntungan moral bernard williams: apakah keberhasilan meraih mahakarya seni agung dapat menghapus celaan moral atas penelantaran keluarga di masa lalu?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 097</span>
+            <span class="card-domain-pill">Tanggung Jawab Moral & Kontingensi</span>
+          </div>
+          <h3 class="card-title"><a href="097_keberuntungan_moral.html">Pertaruhan Sang Maestro di Seberang Samudera</a></h3>
+          <p class="card-premise">Keberuntungan Moral Bernard Williams: apakah keberhasilan meraih mahakarya seni agung dapat menghapus celaan moral atas penelantaran keluarga di masa lalu?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Thomas Nagel & Bernard Williams</span>
+          </div>
+          <div class="card-actions">
+            <a href="097_keberuntungan_moral.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="eksistensialisme" data-domain="Hedonisme vs Realitas Otentik" data-num="098" data-title="tenggelam dalam surga buatan" data-phil="robert nozick" data-sub="mesin pengalaman robert nozick: jika kebahagiaan sempurna dapat disimulasikan di dalam tabung saraf tanpa batas, mengapa jiwa manusia tetap menolak dan merindukan kenyataan sejati yang pahit?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 098</span>
+            <span class="card-domain-pill">Hedonisme vs Realitas Otentik</span>
+          </div>
+          <h3 class="card-title"><a href="098_mesin_pengalaman.html">Tenggelam dalam Surga Buatan</a></h3>
+          <p class="card-premise">Mesin Pengalaman Robert Nozick: jika kebahagiaan sempurna dapat disimulasikan di dalam tabung saraf tanpa batas, mengapa jiwa manusia tetap menolak dan merindukan kenyataan sejati yang pahit?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Robert Nozick</span>
+          </div>
+          <div class="card-actions">
+            <a href="098_mesin_pengalaman.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Anti-Kekerasan Mutlak" data-num="099" data-title="perdamaian yang dibeli dengan darah tetangga" data-phil="pasifisme & pertahanan diri" data-sub="dilema pasifisme dan tirani: ketika tawaran damai menuntut kita berpangku tangan menyaksikan pembantaian bangsa tetangga, apakah menolak perang adalah kebajikan ataukah kepengecutan berdarah?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 099</span>
+            <span class="card-domain-pill">Etika Anti-Kekerasan Mutlak</span>
+          </div>
+          <h3 class="card-title"><a href="099_beri_kesempatan_berdamai.html">Perdamaian yang Dibeli dengan Darah Tetangga</a></h3>
+          <p class="card-premise">Dilema Pasifisme dan Tirani: ketika tawaran damai menuntut kita berpangku tangan menyaksikan pembantaian bangsa tetangga, apakah menolak perang adalah kebajikan ataukah kepengecutan berdarah?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Pasifisme & Pertahanan Diri</span>
+          </div>
+          <div class="card-actions">
+            <a href="099_beri_kesempatan_berdamai.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+        <article class="story-card" data-cluster="etika" data-domain="Etika Konsumerisme Global" data-num="100" data-title="cangkir kopi di atas jerit yang tersembunyi" data-phil="julian baggini (konsumsi berkesadaran)" data-sub="etika konsumen dan rantai eksploitasi global: ketika kenikmatan harga murah yang kita nikmati ditopang oleh perbudakan tersembunyi, sejauh mana kita memikul dosa ketidakadilan tersebut?">
+          <div class="card-header-meta">
+            <span class="card-num-badge">№ 100</span>
+            <span class="card-domain-pill">Etika Konsumerisme Global</span>
+          </div>
+          <h3 class="card-title"><a href="100_kafe_sarang.html">Cangkir Kopi di Atas Jerit yang Tersembunyi</a></h3>
+          <p class="card-premise">Etika Konsumen dan Rantai Eksploitasi Global: ketika kenikmatan harga murah yang kita nikmati ditopang oleh perbudakan tersembunyi, sejauh mana kita memikul dosa ketidakadilan tersebut?</p>
+          <div class="card-inspiration">
+            <span class="insp-icon">🏛️</span>
+            <span class="insp-text">Julian Baggini (Konsumsi Berkesadaran)</span>
+          </div>
+          <div class="card-actions">
+            <a href="100_kafe_sarang.html" class="card-explore-btn">
+              <span>Mulai Eksplorasi</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </article>
+        
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">📜</div>
+        <h4 class="empty-title">Eksperimen Tidak Ditemukan</h4>
+        <p class="empty-desc">Tidak ada cerita yang cocok dengan kata kunci atau filter domain yang Anda pilih.</p>
+        <button class="empty-reset-btn" onclick="resetFilters()">Reset Pencarian</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- PUBLICATION FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-emblem">PIGURA PIKIRAN</div>
+      <p class="footer-tagline">
+        "Kehidupan yang tidak teruji dan tidak diperiksa adalah kehidupan yang tidak layak dijalani." — Sokrates
+      </p>
+      <p class="footer-copy">
+        Antologi Digital 100 Eksperimen Pemikiran Filosofis. Dirancang untuk menghidupkan dialektika klasik dalam ruang eksplorasi kontemporer yang jernih, mandiri, dan bermartabat.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('search-input');
+    const sortSelect = document.getElementById('sort-select');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const storiesGrid = document.getElementById('stories-grid');
+    const emptyState = document.getElementById('empty-state');
+    const resultsCountText = document.getElementById('results-count-text');
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function applyFilterAndSort() {
+      const cards = Array.from(document.querySelectorAll('.story-card'));
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cluster = card.getAttribute('data-cluster');
+        const num = card.getAttribute('data-num');
+        const title = card.getAttribute('data-title') || '';
+        const phil = card.getAttribute('data-phil') || '';
+        const sub = card.getAttribute('data-sub') || '';
+        const domain = (card.getAttribute('data-domain') || '').toLowerCase();
+
+        const matchesFilter = (currentFilter === 'all' || cluster === currentFilter);
+        const searchTarget = (num + ' ' + title + ' ' + phil + ' ' + sub + ' ' + domain);
+        const matchesSearch = !currentSearch || searchTarget.includes(currentSearch);
+
+        if (matchesFilter && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      resultsCountText.innerHTML = 'Menampilkan <strong>' + visibleCount + '</strong> dari <strong>' + cards.length + '</strong> Eksperimen';
+
+      if (visibleCount === 0) {
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+      }
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value.toLowerCase().trim();
+      applyFilterAndSort();
+    });
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.getAttribute('data-filter');
+        applyFilterAndSort();
+      });
+    });
+
+    sortSelect.addEventListener('change', () => {
+      const sortMode = sortSelect.value;
+      const cards = Array.from(document.querySelectorAll('.story-card'));
+      
+      cards.sort((a, b) => {
+        if (sortMode === 'num-asc') {
+          return parseInt(a.getAttribute('data-num')) - parseInt(b.getAttribute('data-num'));
+        } else if (sortMode === 'num-desc') {
+          return parseInt(b.getAttribute('data-num')) - parseInt(a.getAttribute('data-num'));
+        } else if (sortMode === 'title-asc') {
+          return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
+        }
+        return 0;
+      });
+
+      cards.forEach(card => storiesGrid.appendChild(card));
+      storiesGrid.appendChild(emptyState);
+    });
+
+    function resetFilters() {
+      searchInput.value = '';
+      currentSearch = '';
+      currentFilter = 'all';
+      filterChips.forEach(c => c.classList.remove('active'));
+      document.querySelector('.filter-chip[data-filter="all"]').classList.add('active');
+      sortSelect.value = 'num-asc';
+      applyFilterAndSort();
+    }
+  </script>
+</body>
+</html>

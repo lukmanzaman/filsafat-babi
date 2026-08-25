@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelebihan Saldo di Rekening Sunyi — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Etika Kepemilikan & Keadilan</span>
+      <span style="color:var(--accent-terracotta);">Etika Terapan & Hak Milik</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Kelebihan Saldo di Rekening Sunyi</h1>
+      <p class="hero-subtitle">
+        Ketika galat algoritma perbankan menitipkan dana raksasa tanpa pemilik yang mencari, apakah mengembalikannya kepada korporasi raksasa lebih bajik daripada menggunakannya untuk menolong sesama?
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Galih mengelola sebuah panti asuhan mandiri di pinggiran kota yang selama bertahun-tahun hidup dari uluran tangan para dermawan kecil. Keuangan yayasan selalu berada di bibir jurang kebangkrutan: tunggakan sewa gedung menumpuk, dan tiga anak asuhnya membutuhkan operasi medis segera.
+        </p>
+        <p>
+          Suatu sore, saat memeriksa rekening yayasan di mesin ATM, Galih mendapati saldo rekeningnya membengkak menjadi lima ratus juta rupiah. Resi transaksi menunjukkan setoran otomatis antar-bank dengan kode galat kliring dari sebuah konglomerasi finansial multinasional.
+        </p>
+        <p>
+          Galih mengamankan dana tersebut dan menunggu dalam kecemasan. Ia menduga pihak bank akan segera menyadari kekeliruan dalam hitungan jam. Namun hari berganti minggu, dan bulan berganti musim, tidak ada panggilan telepon, surat peringatan, atau pemotongan otomatis.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Pertimbangan Etis Galih</div>
+          <p>"Uang ini bukan hakku, ini milik korporasi raksasa yang mencatat keuntungan triliunan per kuartal. Jika kulaporkan, dana ini hanya akan masuk kembali ke pos pembulatan laba dividen pemegang saham. Namun jika kugunakan, gedung panti ini terselamatkan dan nyawa anak-anak asuhku tertolong. Apakah aku bersalah jika membiarkan galat ini menjadi mukjizat bagi mereka?"</p>
+        </div>
+        <p>
+          Berdasarkan hukum positif dan hak milik formal, menahan uang tersebut adalah penggelapan yang melanggar hukum. Namun dari kacamata kemanusiaan dan keadilan distributif, mengembalikan uang tersebut ke brankas raksasa yang bahkan tidak menyadari kehilangannya tampak seperti kepatuhan buta yang mengorbankan penderitaan manusia nyata.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Hak Milik Formal vs Kemanfaatan Sosial</h3>
+            <p class="fork-desc">Apakah Galih wajib mengembalikan dana salah transfer tersebut atau menggunakannya untuk menyelamatkan panti asuhan?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🏛️ Deontologi Hak Milik Mutlak</span></div>
+              <p class="fork-subtext">Mengembalikan dana ke bank; mengambil apa yang bukan hak milik sah adalah pencurian terlepas dari tujuannya.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>🌱 Utilitarianisme Kemanfaatan Nyata</span></div>
+              <p class="fork-subtext">Menggunakan dana untuk panti; memaksimalkan penyelamatan nyawa manusia nyata tanpa menimbulkan kerugian riil pada korporasi.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Kesucian Hak Milik vs Kebutuhan Mendesak</h4>
+          <p>Filsuf seperti Thomas Aquinas berpendapat bahwa dalam kondisi kebutuhan ekstrem demi kelangsungan hidup, barang-barang dunia kembali menjadi milik bersama untuk mencegah kematian.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Prinsip Kerugian (Harm Principle)</h4>
+          <p>Jika suatu tindakan tidak menimbulkan kerugian nyata (<em>no palpable harm</em>) pada satu orang pun, apakah tindakan itu tetap dapat dinilai salah secara moral semata karena melanggar aturan abstrak?</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Keadilan Prosedural vs Keadilan Substantif</h4>
+          <p>Hukum perbankan menjaga keadilan prosedural agar sistem keuangan tetap stabil, namun keadilan substantif menuntut pencegahan penderitaan manusia nyata.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Bahaya Rasionalisasi Diri</h4>
+          <p>Manusia sangat mahir membungkus keinginan mempertahankan keuntungan pribadi di balik dalih kebajikan sosial dan pengorbanan mulia.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Etika Hak Milik John Locke</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Konsekuensialisme Kesejahteraan Peter Singer</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Etika Keutamaan Aristotelian</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Hak Kepemilikan yang Tak Boleh Dilanggar</h4>
+      <p>Locke menegaskan bahwa hak milik adalah hak alami yang fundamental. Mengambil atau menahan properti pihak lain tanpa persetujuan mereka merusak fondasi masyarakat beradab.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Kewajiban Mencegah Bahaya Buruk</h4>
+      <p>Bagi Singer, jika kita mampu mencegah penderitaan parah tanpa mengorbankan sesuatu yang bernilai moral sebanding, membiarkan dana menganggur di brankas korporasi adalah pemborosan moral.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Kejujuran sebagai Watak Jiwa</h4>
+      <p>Aristoteles akan menanyakan: manusia macam apakah yang terbentuk jika kita membiasakan diri memanfaatkan kelalaian orang lain demi kepentingan kelompok kita sendiri? Integritas tidak bersyarat pada ketahuan atau tidaknya suatu kesalahan.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa kasus kelebihan saldo bank yang tidak terlacak ini memicu dilema etis yang rumit?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena adanya pertentangan tajam antara kewajiban formal menghormati hak milik orang lain dan peluang nyata menyelamatkan anak-anak dari penderitaan medis.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena mesin ATM bank tersebut sudah berusia lebih dari sepuluh tahun.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena yayasan panti asuhan belum memiliki izin operasional dari kementerian sosial.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena uang kertas yang dikeluarkan bank mengalami kerusakan fisik pada nomor serinya.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Pertimbangan filosofis manakah yang mendukung keputusan untuk MENGEMBALIKAN uang tersebut kepada pihak bank?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Kaidah Kategoris Kant: Jika semua orang menahan uang salah transfer, sistem kepercayaan perbankan akan runtuh.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Integritas moral menuntut kejujuran tidak bergantung pada apakah korban menyadari kerugiannya atau tidak.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Menahan uang tersebut secara hukum positif dapat menyeret Galih ke dalam tuntutan pidana yang membahayakan masa depan panti.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Korporasi finansial selalu membagikan seluruh labanya secara gratis kepada seluruh fakir miskin di dunia.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Jika Anda menemukan sejumlah besar uang di jalan tanpa identitas dan tahu pemiliknya adalah orang kaya yang tidak akan jatuh miskin tanpanya, apakah Anda akan mengembalikannya atau menyumbangkannya ke rumah sakit?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Dilema timbul karena melanggar aturan hak milik formal (tidak mengembalikan) menghasilkan dampak kemanusiaan yang sangat positif dan tanpa menimbulkan penderitaan pada pihak korporasi.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Dilema timbul karena melanggar aturan hak milik formal (tidak mengembalikan) menghasilkan dampak kemanusiaan yang sangat positif dan tanpa menimbulkan penderitaan pada pihak korporasi.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "C"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi D keliru secara faktual karena korporasi beroperasi demi laba pemegang saham, bukan badan amal nirlaba universal.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi D keliru secara faktual karena korporasi beroperasi demi laba pemegang saham, bukan badan amal nirlaba universal.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83c\udfdb\ufe0f Kepatuhan pada Aturan Hak Milik</h4><p>Anda menjunjung tinggi aturan universal. Bagaimanapun mendesaknya kebutuhan, mencuri hak orang lain tetaplah pelanggaran batas moral yang merusak integritas diri.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83c\udf31 Prioritas Penyelamatan Jiwa</h4><p>Anda menempatkan nyawa manusia di atas abstraksi angka akuntansi. Anda memandang keadilan sejati adalah mengurangi derita orang tertindas di dunia nyata.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_014_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

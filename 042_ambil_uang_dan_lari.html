@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dua Kotak dan Peramal Sempurna — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Etika Kewajiban Warga Negara</span>
+      <span style="color:var(--accent-terracotta);">Kontrak Sosial & Kewajiban Sipil</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Dua Kotak dan Peramal Sempurna</h1>
+      <p class="hero-subtitle">
+        Ketika masa lalu telah terkunci namun dipengaruhi oleh prediksi pilihan masa depan Anda, langkah manakah yang paling rasional untuk diambil?
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Dr. Fabian adalah fisikawan kuantum sekaligus pembuat superkomputer prediktif <em>Oracle</em> yang memiliki rekor akurasi prediksi seratus persen atas ribuan keputusan manusia sebelumnya tanpa pernah salah sekalipun.
+        </p>
+        <p>
+          Ia mengundang seorang analis strategi, Adrian, untuk mengikuti uji keputusan legendaris di atas meja laboratorium. Di hadapan Adrian, diletakkan dua buah kotak:
+        </p>
+        <p>
+          <strong>Kotak Terbuka (A):</strong> Terlihat jelas berisi uang tunai sebesar seratus juta rupiah.<br>
+          <strong>Kotak Tertutup (B):</strong> Berisi antara <em>Sepuluh Miliar Rupiah</em> atau <em>Kosong Melompong</em>.
+        </p>
+        <p>
+          Aturan permainannya mutlak dan telah selesai kemarin sore: Kemarin, Oracle memindai struktur saraf Adrian dan memprediksi pilihannya hari ini. Jika Oracle memprediksi Adrian akan <em>hanya mengambil Kotak B</em>, Oracle telah memasukkan sepuluh miliar ke dalam Kotak B. Namun jika Oracle memprediksi Adrian akan <em>mengambil Kedua Kotak (A dan B)</em>, Oracle mengosongkan Kotak B.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Pergulatan Dua Mazhab Rasionalitas Adrian</div>
+          <p><strong>Argumen Prinsip Dominansi (Dua Kotak):</strong> "Isi Kotak B sudah ditentukan sejak kemarin sore; uang sepuluh miliar itu ada di sana atau tidak ada. Membuka Kotak A tidak akan mengubah masa lalu secara magis. Mengambil kedua kotak pasti menghasilkan seratus juta lebih banyak daripada hanya mengambil satu kotak!"<br>
+          <strong>Argumen Ekspektasi Utilitas (Satu Kotak B):</strong> "Semua orang yang mengambil dua kotak terbukti pulang hanya membawa seratus juta karena Oracle selalu benar. Semua orang yang memilih Kotak B saja pulang menjadi miliarder sepuluh miliar! Mengapa harus serakah demi seratus juta dan kehilangan sepuluh miliar?"</p>
+        </div>
+        <p>
+          Sebagaimana Paradoks Newcomb (<em>Newcomb's Problem</em>) yang diperkenalkan Robert Nozick, eksperimen ini membelah teori pilihan rasional menjadi dua kubu yang sama-sama brilian: antara penganut Teori Keputusan Kausal (<em>Causal Decision Theory</em>) dan Teori Keputusan Evidensial (<em>Evidential Decision Theory</em>).
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Paradoks Newcomb</h3>
+            <p class="fork-desc">Kotak manakah yang Anda putuskan untuk Anda ambil?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>📦 Hanya Ambil Kotak B (Satu Kotak / 1-Boxer)</span></div>
+              <p class="fork-subtext">Memaksimalkan ekspektasi utilitas; percaya pada akurasi peramal agar mendapatkan sepuluh miliar rupiah.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>📦📦 Ambil Kedua Kotak A & B (Dua Kotak / 2-Boxer)</span></div>
+              <p class="fork-subtext">Mengikuti prinsip dominansi kausal; masa lalu sudah terkunci, ambil kedua kotak untuk memaksimalkan hasil pasti.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Paradoks Newcomb William Newcomb & Robert Nozick (1969)</h4>
+          <p>Nozick mencatat dalam makalahnya bahwa Paradoks Newcomb adalah teka-teki paling memecah belah dalam filsafat keputusan: orang yang memilih 1 kotak menganggap 2-boxer bodoh dan miskin; orang yang memilih 2 kotak menganggap 1-boxer terjebak takhayul kausalitas mundur.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Prinsip Dominansi (Dominance Principle)</h4>
+          <p>Jika opsi mengambil kedua kotak menghasilkan hasil yang lebih baik dalam setiap kemungkinan kondisi masa lalu (10,1 M vs 10 M jika penuh; 100 jt vs 0 jika kosong), nalar kausal menuntut kita memilih kedua kotak.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Teori Keputusan Evidensial vs Kausal</h4>
+          <p>Keputusan evidensial memilih tindakan yang menjadi 'bukti terbaik' atas hasil yang diinginkan (1 kotak). Keputusan kausal hanya memedulikan tindakan yang secara fisik 'mempengaruhi' masa depan.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Ketegangan Kehendak Bebas dan Prediktabilitas Mutlak</h4>
+          <p>Jika sebuah kecerdasan mampu memprediksi pilihan kita dengan kepastian 100%, apakah kebebasan memilih kita hanyalah ilusi yang telah terikat pada kausalitas deterministik?</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Teori Keputusan Kausal (David Lewis & Joyce)</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Teori Keputusan Evidensial (Richard Jeffrey)</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Pragmatisme Sukses Finansial</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Kausalitas Maju dan Penolakan Magic</h4>
+      <p>Penganut CDT bersikukuh memilih 2 kotak. Pilihan Anda saat ini tidak memiliki kekuatan kausal mundur (<em>backward causation</em>) untuk memindahkan uang ke dalam kotak tertutup kemarin sore.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Maksimisasi Nilai Harapan Kondisional</h4>
+      <p>Penganut EDT bersikukuh memilih 1 kotak B. Tindakan memilih satu kotak adalah bukti probabilistik kuat bahwa Anda berada di kelompok orang yang kotak B-nya telah diisi 10 miliar oleh peramal.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>"Jika Kamu Sangat Pintar, Mengapa Kamu Tidak Kaya?"</h4>
+      <p>Kritik praktis terhadap penganut 2 kotak: jika seluruh penganut 2 kotak pulang hanya membawa 100 juta sedangkan seluruh penganut 1 kotak membawa 10 miliar, definisi rasionalitas mana yang sebenarnya gagal?</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Di manakah letak benturan logika inti dalam Paradoks Newcomb antara kubu 'Satu Kotak' dan kubu 'Dua Kotak'?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Benturan antara Prinsip Dominansi Kausal (masa lalu sudah tetap, 2 kotak selalu lebih banyak) dan Prinsip Ekspektasi Utilitas Evidensial (pilihan 1 kotak selalu berkorelasi dengan hasil 10 miliar).</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena kedua kotak tersebut terbuat dari bahan logam yang mudah berkarat.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena uang di dalam kotak A menggunakan mata uang kuno yang tidak laku.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena Dr. Fabian menolak memberikan kunci pembuka gembok kotak B.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah dari pernyataan berikut yang merupakan argumen yang sah dari masing-masing kubu dalam Paradoks Newcomb?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Kubu 1-Kotak: Memilih Kotak B saja adalah satu-satunya strategi yang secara statistik terbukti menghasilkan uang 10 miliar di hadapan peramal andal.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Kubu 2-Kotak: Mengambil Kotak A tidak dapat mengubah secara fisik apakah uang di Kotak B sudah dimasukkan atau tidak pada hari kemarin.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Kubu 1-Kotak: Keputusan memilih Kotak B secara magis menciptakan uang dari udara kosong pada saat kotak dibuka.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Kubu 2-Kotak: Prinsip dominansi menjamin bahwa dalam skenario apa pun, mengambil kedua kotak menghasilkan Rp100 juta lebih banyak daripada hanya Kotak B.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Jika Anda berdiri di depan dua kotak tersebut sekarang dan tahu bahwa peramal itu memiliki akurasi 100% pada 1.000 peserta sebelum Anda, kotak manakah yang akan Anda ambil dengan tangan Anda sendiri?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Paradoks Newcomb mendemonstrasikan konflik tak terdamaikan antara dua prinsip nalar keputusan yang sama-sama kokoh: Prinsip Dominansi vs Prinsip Maksimisasi Nilai Harapan.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Paradoks Newcomb mendemonstrasikan konflik tak terdamaikan antara dua prinsip nalar keputusan yang sama-sama kokoh: Prinsip Dominansi vs Prinsip Maksimisasi Nilai Harapan.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C keliru karena penganut 1-kotak tidak mengklaim sihir kausalitas mundur, melainkan korelasi prediktif atas tipe kepribadian pengambil keputusan.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C keliru karena penganut 1-kotak tidak mengklaim sihir kausalitas mundur, melainkan korelasi prediktif atas tipe kepribadian pengambil keputusan.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83d\udce6 Pilihan 1-Boxer (Miliarder Bijak)</h4><p>Anda mempercayai pola dan bukti nyata. Anda menyingkirkan keserakahan 100 juta demi pulang membawa sepuluh miliar rupiah bersama para pemenang lainnya.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83d\udce6\ud83d\udce6 Pilihan 2-Boxer (Logika Kausal Murni)</h4><p>Anda memegang teguh hukum kausalitas fisika. Anda menolak takhayul bahwa tangan Anda hari ini bisa mengubah fakta materiil kemarin sore.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_042_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

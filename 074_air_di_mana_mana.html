@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dua Bumi dan Satu Kata Air — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Eksternalisme Semantik & Makna Kata</span>
+      <span style="color:var(--accent-terracotta);">Hilary Putnam (Twin Earth)</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Dua Bumi dan Satu Kata Air</h1>
+      <p class="hero-subtitle">
+        Eksperimen Bumi Kembar Hilary Putnam: ketika dua zat berwujud identik memiliki rumus kimia berbeda, terbuktilah bahwa makna kata terikat pada realitas luar, bukan isi kepala.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Ekspedisi antariksa menemukan sebuah eksoplanet yang dinamai <em>Bumi Kembar</em>. Planet tersebut adalah salinan nyaris sempurna dari Bumi kita: iklimnya sama, flora dan faunanya identik, kota-kotanya serupa, dan penduduknya berbicara dalam bahasa Indonesia yang fasih.
+        </p>
+        <p>
+          Di Bumi Kembar, ada cairan jernih tanpa bau yang turun dari langit sebagai hujan, mengalir di sungai-sungai, memuaskan dahaga warga, dan oleh seluruh penduduknya disebut sebagai <em>'Air'</em>.
+        </p>
+        <p>
+          Namun ketika astrobiolog Oscar melakukan uji spektrometri laboratorium, terungkaplah rahasia kimiawi yang mencengangkan: cairan jernih di Bumi Kembar bukan bersenyawa hidrogen-oksigen (H₂O), melainkan senyawa polimer cair kompleks bernama <em>XYZ</em>.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Paradoks Semantik Hilary Putnam</div>
+          <p>Ketika Oscar di Bumi dan Kembaran Oscar di Bumi Kembar sama-sama menatap gelas dan berpikir: <em>"Aku ingin minum air"</em>, keadaan psikologis dan pola saraf di dalam otak kedua manusia itu <strong>persis sama seratus persen</strong>.<br>
+          Namun isi pikiran dan rujukan makna kata mereka <strong>berbeda total</strong>: Oscar di Bumi memikirkan H₂O, sedangkan Kembaran Oscar memikirkan XYZ!<br>
+          Sebagaimana diktum legendaris Putnam: <em>"Makna tidak berada di dalam kepala!" (Meanings just ain't in the head)</em>.</p>
+        </div>
+        <p>
+          Sebagaimana <em>Eksternalisme Semantik</em> (<em>Semantic Externalism</em>) karya Hilary Putnam, makna sebuah konsep tidak semata-mata ditentukan oleh keadaan mental privat individu, melainkan terikat secara kausal pada esensi materiil lingkungan eksternal tempat bahasa tersebut digunakan.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Eksternalisme Putnam vs Internalisme Mental</h3>
+            <p class="fork-desc">Di manakah letak makna sejati dari kata dan pikiran manusia?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🌍 Eksternalisme Semantik (Hilary Putnam)</span></div>
+              <p class="fork-subtext">Makna terikat pada realitas fisik eksternal; esensi kimiawi menentukan rujukan sejati bahasa kita.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>🧠 Internalisme Kognitif (Noam Chomsky)</span></div>
+              <p class="fork-subtext">Makna adalah representasi fungsional di dalam kepala; yang penting adalah konsep dalam pikiran subjek.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Eksperimen Bumi Kembar Hilary Putnam (Twin Earth, 1975)</h4>
+          <p>Makalah klasik <em>The Meaning of 'Meaning'</em> yang membuktikan bahwa dua orang dengan keadaan otak internal yang identik dapat merujuk pada hal yang berbeda karena lingkungan fisik mereka berbeda.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Pembagian Kerja Linguistik (Division of Linguistic Labour)</h4>
+          <p>Masyarakat awam menggunakan kata 'emas' atau 'air' tanpa tahu struktur kimianya; rujukan kata tersebut dijamin oleh komunitas ahli (kimiawan, metalurgis) yang memahami esensi aslinya.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Esensialisme Kripkean (Kripke's Rigidity)</h4>
+          <p>Saul Kripke menunjukkan bahwa istilah jenis alami (<em>natural kinds</em>) seperti 'Air' adalah penanda kaku (<em>rigid designator</em>) bagi H₂O di semua kemungkinan dunia.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Kritik terhadap Subjektivisme Solipsistik</h4>
+          <p>Putnam membongkar anggapan Cartesian bahwa pikiran manusia adalah ruang privat mandiri yang terpisah dari dunia materi: bahasa dan isi pikiran kita berakar kokoh pada interaksi dengan semesta nyata.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Eksternalisme Semantik Hilary Putnam</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Internalisme Noam Chomsky & Jerry Fodor</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Pragmatisme Bahasa Ludwig Wittgenstein</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Keterikatan Kausal Rujukan Bahasa</h4>
+      <p>Putnam menegaskan bahwa definisi kamus tradisional (<em>intension</em>) tidak menentukan rujukan (<em>extension</em>). Esensi materi dunia nyata ikut menyusun isi semantik pikiran manusia.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Bahasa sebagai Organ Biologis Internal (I-Language)</h4>
+      <p>Chomsky berpendapat bahwa linguistik ilmiah mempelajari struktur mental internal (<em>I-Language</em>). Perbedaan molekul XYZ di luar angkasa tidak mengubah kompetensi gramatika kognitif penutur.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Makna adalah Penggunaan dalam Permainan Bahasa</h4>
+      <p>Wittgenstein menekankan bahwa makna kata 'air' hidup dalam praktik kehidupan (<em>Lebensform</em>): menyiram tanaman, membasuh muka, dan melepas dahaga, bukan rumus mikroskopis kimiawi.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa eksperimen 'Bumi Kembar' Hilary Putnam membuktikan bahwa 'makna tidak berada di dalam kepala' (<em>meanings just ain't in the head</em>)?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena dua orang dengan kondisi saraf otak internal yang persis sama terbukti memikirkan dua zat yang berbeda (H₂O vs XYZ) akibat perbedaan struktur lingkungan fisik eksternal mereka.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena cairan XYZ memiliki rasa manis seperti sirup jagung.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena pesawat antariksa NASA kehabisan bahan bakar roket di atmosfer Bumi Kembar.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Because kamus bahasa Indonesia dilarang dibawa ke luar angkasa.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah dari pernyataan berikut yang selaras dengan teori 'Eksternalisme Semantik'?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Penutur bahasa sehari-hari dapat berhasil merujuk pada objek alami tanpa harus menguasai rumus kimia molekulernya secara mendalam.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Makna sebuah kata ditentukan bersama melalui pembagian kerja linguistik dengan para pakar dalam masyarakat.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Semua kata dalam bahasa manusia secara magis terhubung melalui gelombang telepati kosmis.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Isi pikiran kita terikat pada sejarah kausal interaksi tubuh kita dengan materi nyata di dunia luar.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Jika Anda meminum segelas cairan yang terasa, berbau, dan tampak seperti air murni, namun belakangan diberi tahu bahwa itu adalah cairan sintetis laboratorium tanpa molekul H2O, apakah Anda merasa baru saja minum 'air'?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Inti argumen Putnam: keadaan internal psikologis tidak menentukan ekstensi/makna kata secara mandiri; lingkungan eksternal riil ikut menentukan rujukan konsep bahasa kita.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Inti argumen Putnam: keadaan internal psikologis tidak menentukan ekstensi/makna kata secara mandiri; lingkungan eksternal riil ikut menentukan rujukan konsep bahasa kita.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah takhayul mistis yang tidak memiliki landasan ilmiah filsafat analitik.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah takhayul mistis yang tidak memiliki landasan ilmiah filsafat analitik.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83c\udf0d Keterikatan Realitas Nyata</h4><p>Anda memeluk kejujuran materi alam. Makna bahasa dan pikiran kita bukan ilusi terisolasi di batok kepala, melainkan jembatan sejati menuju esensi materi semesta.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83e\udde0 Kedaulatan Konsep Mental</h4><p>Anda melihat dunia dari jendela kesadaran budi. Bagi Anda, kehangatan makna hidup terletak pada fungsi rasa dan pemahaman di dalam batin manusia.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_074_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

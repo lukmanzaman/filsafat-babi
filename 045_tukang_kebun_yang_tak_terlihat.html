@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tukang Kebun yang Tak Pernah Nampak — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Falsifikasi & Bahasa Religius</span>
+      <span style="color:var(--accent-terracotta);">Antony Flew & John Wisdom</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Tukang Kebun yang Tak Pernah Nampak</h1>
+      <p class="hero-subtitle">
+        Ketika sebuah keyakinan terus-menerus diselamatkan dengan dalih kekebalan gaib, di manakah batas antara misteri agung dan ketiadaan makna?
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Dua peneliti astrobiologi, Hendra dan Tania, mendarat di lembah terpencil sebuah planet tak berpenghuni. Di tengah gurun tandus, mereka menemukan formasi kristal silika yang tersusun sangat rapi dan simetris menyerupai taman bunga zen dengan jalur-jalur setapak yang bersih dari debu kosmis.
+        </p>
+        <p>
+          Tania yakin bahwa taman kristal ini dirawat oleh seorang <em>Arsitek Cerdas Tak Terlihat</em>. Hendra meragukannya dan mengusulkan pembuktian ilmiah: mereka memasang sensor inframerah dan kamera termal selama sebulan penuh. Hasilnya nihil: tidak ada wujud fisik yang tertangkap.
+        </p>
+        <p>
+          Tania berkilah: <em>"Tentu saja, Arsitek ini adalah entitas nir-panas yang tak memancarkan radiasi!"</em> Hendra memasang pagar laser tegangan tinggi dan sensor gravitasi mikro. Ketika tidak ada getaran yang melintasi pagar, Tania kembali menambahkan dalih: <em>"Arsitek ini bersifat nir-materi, menembus dinding atom, dan tidak memiliki massa!"</em>
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Tantangan Kritis Hendra</div>
+          <p>"Tania, jika Arsitek yang kamu yakini ini tidak berwujud, tidak memancarkan panas, tidak bersuara, tidak bermassa, dan tidak dapat dideteksi oleh instrumen apa pun di alam semesta... lantas apa bedanya antara 'Arsitek Gaib' milikmu dengan 'Ketiadaan Arsitek Sama Sekali'?"</p>
+        </div>
+        <p>
+          Sebagaimana perdebatan klasik Antony Flew dalam <em>Theology and Falsification</em>, sebuah hipotesis yang kebal dari segala kemungkinan sanggahan empiris (<em>unfalsifiable</em>) akan mengalami 'Kematian Perlahan melalui Seribu Kualifikasi' (<em>death by a thousand qualifications</em>).
+        </p>
+        <p>
+          Jika suatu pernyataan tidak dapat dibayangkan kondisi apa yang mampu membuktikannya salah, maka pernyataan tersebut kehilangan daya klaim faktualnya tentang realitas.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Prinsip Falsifikasi Antony Flew & Karl Popper</h3>
+            <p class="fork-desc">Apakah suatu klaim yang tidak dapat disangkal oleh bukti apa pun memiliki makna faktual?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🔬 Demarkasi Falsifikasionisme (Popper & Flew)</span></div>
+              <p class="fork-subtext">Sebuah klaim faktual wajib memiliki kriteria pembatalan; klaim yang tak bisa disalahkan tidak memiliki nilai ilmiah.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>✨ Perspektif Keyakinan Eksistensial (Hare's Blik)</span></div>
+              <p class="fork-subtext">Keyakinan adalah kacamata dasar (<em>Blik</em>) dalam memaknai dunia, bukan sekadar hipotesis eksperimen laboratorium.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Parabel Tukang Kebun John Wisdom & Antony Flew (1950)</h4>
+          <p>Ilustrasi epistemik tentang dua orang di kebun terlantar. Flew menggunakan perumpamaan ini untuk menantang klaim keagamaan: bukti empiris apa yang dapat membuat seseorang melepaskan keyakinannya?</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Kematian Melalui Seribu Kualifikasi (Death by a Thousand Qualifications)</h4>
+          <p>Ketika suatu gagasan terus-menerus disesuaikan setiap kali dihadapkan pada bukti tandingan, definisi awalnya perlahan menguap hingga kehilangan makna aslinya.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Konsep 'Blik' R.M. Hare</h4>
+          <p>Filsuf R.M. Hare membalas Flew dengan menyatakan bahwa keyakinan religius bukan hipotesis ilmiah yang dapat difalsifikasi, melainkan sikap dasar (<em>blik</em>) yang mendasari cara subjek memandang seluruh realitas.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Batas Metode Saintifik</h4>
+          <p>Sains bekerja dengan menguji hipotesis yang dapat dibantah (<em>falsifiable</em>), namun pengalaman keindahan, cinta, dan makna hidup sering kali melampaui metode verifikasi laboratorium.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Falsifikasionisme Karl Popper & Antony Flew</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Filsafat Bahasa Religius Ludwig Wittgenstein</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Evolusi Epistemik John Hick</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Kriteria Demarkasi Pengetahuan Ilmiah</h4>
+      <p>Popper menegaskan bahwa sains maju bukan dengan mencari pembenaran (<em>verification</em>), melainkan dengan upaya keras membatalkan teori (<em>falsification</em>). Teori yang kebal dari sanggahan adalah pseudosains.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Tata Bahasa Iman sebagai Bentuk Kehidupan</h4>
+      <p>Wittgenstein memandang bahasa religius bukan sebagai klaim fakta empiris yang bersaing dengan fisika, melainkan ekspresi komitmen batin dalam bentuk kehidupan (<em>form of life</em>) tertentu.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Verifikasi Eskatologis (<em>Eschatological Verification</em>)</h4>
+      <p>Hick berargumen bahwa klaim transenden tidak dapat diuji di masa kini, namun tetap memiliki makna karena ia akan terverifikasi secara definitif pada akhir perjalanan eksistensial manusia.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Apa kritik utama Antony Flew terhadap argumen yang terus-menerus menambahkan dalih kekebalan gaib saat menghadapi bukti ilmiah yang menolaknya?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Klaim tersebut mengalami 'kematian melalui seribu kualifikasi' sehingga tidak lagi memiliki perbedaan nyata dengan ketiadaan objek sama sekali.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Peralatan sensor termal luar angkasa membutuhkan kalibrasi ulang baterai surya.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Tanaman kristal silika tidak dapat tumbuh tanpa pasokan gas karbondioksida cair.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Astrobiolog dilarang melakukan penelitian di planet tak berpenghuni.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Ciri-ciri manakah yang menandai bahwa suatu teori atau keyakinan bersifat 'kebal falsifikasi' (unfalsifiable)?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Tidak ada satu pun hasil eksperimen atau bukti nyata yang diizinkan oleh pendukungnya untuk membuktikan kesalahan teori tersebut.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Setiap data yang bertentangan selalu dijelaskan dengan menambahkan alasan pengecualian baru yang tidak dapat diuji.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Teori tersebut dipublikasikan dalam jurnal sains internasional dengan metodologi terbuka.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Teori tersebut mampu mengklaim berhasil menjelaskan semua kemungkinan hasil secara bersamaan tanpa risiko keliru.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Apakah ada keyakinan pribadi yang Anda pegang sedemikian rupa sehingga tidak ada bukti apa pun di dunia ini yang dapat membuat Anda meragukannya? Bagaimana Anda membedakan keyakinan tersebut dari ilusi dogmatis?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Jika sebuah entitas diklaim memiliki sifat-sifat yang membuatnya mustahil dibedakan dari ketiadaan (<em>undetectable in every possible way</em>), pernyataan tersebut kehilangan muatan faktual.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Jika sebuah entitas diklaim memiliki sifat-sifat yang membuatnya mustahil dibedakan dari ketiadaan (<em>undetectable in every possible way</em>), pernyataan tersebut kehilangan muatan faktual.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah ciri dari sains terbuka yang siap diuji dan difalsifikasi oleh komunitas ilmiah.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah ciri dari sains terbuka yang siap diuji dan difalsifikasi oleh komunitas ilmiah.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83d\udd2c Kejernihan Uji Falsifikasi</h4><p>Anda memegang standar kebenaran ilmiah yang jernih. Sebuah klaim hanya bermakna jika ia berani membuka diri untuk diuji dan dibuktikan salah oleh kenyataan.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\u2728 Ruang Misteri Transenden</h4><p>Anda mengakui keterbatasan panca indra manusia. Ada dimensi kebermaknaan batin yang tidak dapat diukur oleh meteran laboratorium fisika.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_045_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

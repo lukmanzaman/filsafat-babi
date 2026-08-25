@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuntasan Janji dan Kemurnian Niat — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Deontologi & Motif Moral</span>
+      <span style="color:var(--accent-terracotta);">Immanuel Kant (Kaidah Kategoris)</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Tuntasan Janji dan Kemurnian Niat</h1>
+      <p class="hero-subtitle">
+        Di antara niat baik yang gagal tersampaikan dan tindakan berhasil yang didorong pamrih egois, di manakah letak nilai moral sejati sebuah perbuatan?
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Empat orang insinyur muda—Hendra, Dodi, Luki, dan Santi—berikrar kepada warga desa terpencil di kaki pegunungan bahwa mereka akan memperbaiki turbin pembangkit listrik desa yang padam sebelum musim badai salju tiba.
+        </p>
+        <p>
+          <strong>Hendra</strong> merancang modul suku cadang pengganti dengan penuh ketulusan hati, namun ia menyerahkan pengirimannya kepada kurir ekspedisi murahan yang tidak bertanggung jawab, sehingga suku cadang itu hilang di jalan dan warga tetap kedinginan.
+        </p>
+        <p>
+          <strong>Dodi</strong> bersemangat menolong, namun ia bekerja ceroboh dan memasang kabel secara terbalik karena terburu-buru ingin segera berlibur, sehingga generator terbakar dan listrik tetap mati.
+        </p>
+        <p>
+          <strong>Luki</strong> sama sekali tidak peduli pada nasib warga desa; ia memperbaiki turbin hingga menyala terang semata-mata karena ingin merekam aksinya demi mendapatkan bonus uang tunai dan promosi jabatan dari direksi perusahaannya.
+        </p>
+        <p>
+          <strong>Santi</strong> bekerja dengan teliti, disiplin, dan tuntas semata-mata karena ia memegang teguh kewajiban moral profesionalnya bahwa janji kepada warga wajib ditepati demi martabat kemanusiaan mereka. Turbin menyala sempurna.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Evaluasi Moral Dewan Kehormatan</div>
+          <p>"Warga desa menikmati terang listrik berkat Luki dan Santi. Namun dari sudut pandang etika murni, apakah Luki yang bertindak demi ketamakan egois memiliki nilai kebajikan moral yang setara dengan Santi yang bertindak murni atas dasar panggilan kewajiban?"</p>
+        </div>
+        <p>
+          Sebagaimana yang ditegaskan Immanuel Kant dalam <em>Groundwork of the Metaphysics of Morals</em>, satu-satunya hal yang baik tanpa syarat di dunia ini adalah <em>Kehendak Baik</em> (<em>Good Will</em>). Tindakan yang berhasil membawa kebaikan lahiriah tetapi didorong semata oleh pamrih egois mungkin patut dipuji secara hukum dan utilitas, namun tidak memiliki nilai moral intrinsik (<em>moral worth</em>).
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Deontologi Kant vs Konsekuensialisme</h3>
+            <p class="fork-desc">Di manakah letak nilai moral tertinggi dari suatu tindakan manusia?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>💎 Deontologi Kantian (Kemurnian Motif Kewajiban)</span></div>
+              <p class="fork-subtext">Nilai moral hanya ada pada tindakan yang dilakukan demi kewajiban (<em>duty for duty's sake</em>), bukan hasil atau pamrih.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>💡 Konsekuensialisme Utilitarian (Hasil Nyata)</span></div>
+              <p class="fork-subtext">Nilai moral ditentukan oleh hasil akhir dan manfaat nyata yang dirasakan oleh para korban/penerima manfaat.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Kehendak Baik Kantian (The Good Will)</h4>
+          <p>Kant menegaskan bahwa bakat, kecerdasan, dan keberuntungan hasil dapat disalahgunakan untuk kejahatan; hanya Kehendak Baik yang bermotifkan ketaatan pada hukum moral yang bernilai mutlak pada dirinya sendiri.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Tindakan Sesuai Kewajiban vs Demi Kewajiban</h4>
+          <p>Kant membedakan tindakan <em>in accordance with duty</em> (tampak baik dari luar tetapi didorong motif egois/pamrih) dan tindakan <em>from duty</em> (dilakukan semata karena itu adalah hal yang benar untuk dilakukan).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Kelemahan Niat Baik Tanpa Kompetensi</h4>
+          <p>Kasus Hendra dan Dodi menunjukkan bahwa niat baik tanpa kehati-hatian teknis dan ketekunan eksekusi tidak membawa keselamatan bagi orang yang membutuhkan pertolongan.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Kesenjangan Penilaian Hukum dan Moral</h4>
+          <p>Sistem hukum memuji dan memberi imbalan pada hasil (Luki dan Santi sama-sama berhasil), namun filsafat moral menelusuri kedalaman integritas batin pelaku.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Deontologi Immanuel Kant</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Utilitarianisme J.S. Mill</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Etika Keutamaan Aristoteles</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Kaidah Kategoris & Kemurnian Motif</h4>
+      <p>Bagi Kant, motif menentukan nilai moral. Jika seorang pedagang jujur hanya agar tokonya laris, tindakannya terpuji secara bisnis namun tidak memiliki nilai moral sejati. Hanya Santi yang memiliki bobot moral murni.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Hasil Konsekuensi Menentukan Nilai</h4>
+      <p>Mill secara eksplisit menolak Kant: motif tindakan hanya relevan untuk menilai karakter pelaku, bukan moralitas tindakan itu sendiri. Menyelamatkan orang tenggelam adalah tindakan baik terlepas dari apakah pelakunya pamrih atau tulus.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Integrasi Niat, Tindakan, dan Karakter</h4>
+      <p>Aristoteles memandang bahwa kebajikan menuntut keselarasan antara niat yang benar (<em>orthos logos</em>), tindakan yang tepat, dan watak yang stabil yang dipraktikkan secara konsisten hingga tuntas.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Menurut etika deontologi Immanuel Kant, mengapa tindakan Luki (memperbaiki turbin demi bonus uang dan promosi) tidak memiliki 'nilai moral intrinsik'?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena tindakannya didorong oleh motif pamrih egois (sarana menuju keuntungan pribadi), bukan lahir dari kesadaran murni akan kewajiban moral terhadap sesama.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena suku cadang turbin yang dipasang Luki memiliki kualitas di bawah standar pabrik.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena direksi perusahaan menolak mencairkan bonus uang tunai yang dijanjikan.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena warga desa menolak menggunakan energi listrik bertenaga surya.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Dari keempat insinyur dalam cerita, manakah evaluasi etis yang tepat berdasarkan perbandingan teori-teori moral?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Santi adalah satu-satunya yang memenuhi standar moralitas tertinggi menurut deontologi Kant karena memadukan motif kewajiban dan eksekusi tuntas.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Bagi utilitarianisme, Luki dan Santi memiliki nilai kebaikan tindakan yang sama karena keduanya berhasil mengalirkan listrik bagi warga.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Hendra dan Dodi membuktikan bahwa niat baik tanpa kehati-hatian tindakan dapat melahirkan akibat buruk yang merugikan orang lain.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Semua insinyur di dunia secara moral dilarang menerima gaji atas pekerjaan profesional mereka.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Ketika Anda membantu seorang teman atau berdonasi, seberapa besar tindakan Anda didorong oleh ketulusan kewajiban murni dibandingkan keinginan untuk merasa baik tentang diri sendiri atau dipuji orang lain?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Kant menegaskan bahwa tindakan hanya memiliki <em>moral worth</em> jika dilakukan demi kewajiban (<em>from duty</em>), bukan demi motif condong hati (<em>inclination</em>) atau imbalan keuntungan pribadi.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Kant menegaskan bahwa tindakan hanya memiliki <em>moral worth</em> jika dilakukan demi kewajiban (<em>from duty</em>), bukan demi motif condong hati (<em>inclination</em>) atau imbalan keuntungan pribadi.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "C"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi D keliru karena menerima upah yang adil atas pekerjaan profesional adalah hak wajar dan tidak dilarang secara moral.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi D keliru karena menerima upah yang adil atas pekerjaan profesional adalah hak wajar dan tidak dilarang secara moral.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83d\udc8e Kemurnian Hati Nurani</h4><p>Anda menjunjung tinggi integritas batin. Di mata Anda, perbuatan baik yang ditunggangi kepalsuan pamrih telah kehilangan kesucian nilainya.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83d\udca1 Kemanfaatan Dunia Nyata</h4><p>Anda memandang bahwa yang terpenting bagi orang yang menderita adalah pertolongan nyata. Dunia diselamatkan oleh tindakan yang berhasil, bukan angan-angan niat di dalam kepala.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_027_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

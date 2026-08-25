@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesadaran di Dalam Bejana Sunyi — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Filsafat Pikiran & Reduksionisme</span>
+      <span style="color:var(--accent-terracotta);">Materialisme Reduktif & Identitas</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Kesadaran di Dalam Bejana Sunyi</h1>
+      <p class="hero-subtitle">
+        Ketika raga biologis ditanggalkan dan hanya otak yang diawetkan dalam cairan hampa, apa yang tersisa dari kemanusiaan dan rasa jiwa kita?
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Hendra selalu membanggakan diri sebagai seorang intelektual murni. Baginya, tubuh fisik hanyalah wadah daging yang ringkih, merepotkan, dan menjadi sumber segala penyakit penuaan. Ia selalu percaya pada diktum fisikalisme reduktif: <em>'Aku pada hakikatnya adalah otakku; pikiran dan jiwaku adalah sirkuit sarafku.'</em>
+        </p>
+        <p>
+          Ketika tubuhnya divonis gagal organ stadium akhir, Hendra menandatangani protokol keabadian radikal: otaknya diangkat secara utuh, diawetkan di dalam bejana cairan nutrisi biokimia steril, dan dihubungkan ke dunia luar murni melalui kamera optik, mikrofon audio, dan modulator suara digital.
+        </p>
+        <p>
+          Awalnya, Hendra merasa menang: ia bebas dari rasa lelah, bebas dari rasa lapar, dan dapat membaca ribuan buku digital dalam hitungan jam.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Pengakuan Batin Hendra di Tahun Ketiga</div>
+          <p>"Namun ada sesuatu yang mati perlahan di dalam diriku. Tanpa aliran hormon adrenalin, aku tak lagi merasakan getar gairah keberanian. Tanpa sensasi tarikan napas di dada dan detak jantung yang berdegup kencang, musik klasik yang kudengar hanyalah grafik frekuensi matematis yang dingin. Tanpa kulit yang bisa disentuh, rasa cinta kepada anak-istriku tereduksi menjadi sekadar kalkulasi kewajiban logika yang hampa."</p>
+        </div>
+        <p>
+          Sebagaimana kritik teori Kognisi Berwujud (<em>Embodied Cognition</em>) karya Maurice Merleau-Ponty dan Antonio Damasio dalam <em>Descartes' Error</em>, manusia bukanlah otak komputasi yang terisolasi di dalam wadah.
+        </p>
+        <p>
+          Kesadaran, emosi, empati, dan makna eksistensial kita berakar secara tak terpisahkan pada interaksi dinamis antara otak, organ-organ visceral tubuh, hormon biologis, dan kebertubuhan kita di dunia nyata.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Otak Terisolasi vs Kognisi Berwujud (Embodied Cognition)</h3>
+            <p class="fork-desc">Apakah hakikat identitas dan emosi manusia dapat bertahan tanpa raga biologis yang utuh?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🧠 Materialisme Serebral Reduktif</span></div>
+              <p class="fork-subtext">Diri adalah struktur komputasi otak; emosi dan empati dapat disimulasikan sepenuhnya melalui sinyal data listrik.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>🧬 Kognisi Berwujud & Holisme Raga (Damasio)</span></div>
+              <p class="fork-subtext">Kesadaran manusia yang bermakna mensyaratkan keterpaduan biologis raga, hormon, dan sensasi visceral.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Teori Kognisi Berwujud (Embodied Cognition)</h4>
+          <p>Pendekatan sains kognitif modern yang menegaskan bahwa proses berpikir bukan hanya manipulasi simbol di korteks otak, melainkan dibentuk oleh struktur biologis tubuh dan interaksi sensori-motorik dengan lingkungan.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Kekeliruan Descartes (Descartes' Error - Antonio Damasio)</h4>
+          <p>Neurosaintis Antonio Damasio membuktikan bahwa nalar dan pengambilan keputusan rasional tidak dapat dipisahkan dari sinyal emosional tubuh (<em>somatic markers</em>); tanpa umpan balik raga, nalar menjadi lumpuh dan patologis.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Fenomenologi Kebertubuhan Maurice Merleau-Ponty</h4>
+          <p>Tubuh bukanlah objek eksternal yang kita miliki (<em>having a body</em>), melainkan cara eksistensial kita mengada di dunia (<em>being a body / corps vecu</em>).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Ilusi Transhumanisme Digital</h4>
+          <p>Gagasan mengunggah pikiran (<em>mind uploading</em>) ke server komputer sering kali mengabaikan fakta bahwa mengubah arsitektur fisik akan secara drastis mengubah atau melenyapkan hakikat kesadaran manusia itu sendiri.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Neurosains Afektif Antonio Damasio</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Fenomenologi Persepsi Merleau-Ponty</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Fungsionalisme Komputasional Klasik</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Penanda Somatik (<em>Somatic Markers</em>)</h4>
+      <p>Damasio membongkar dualisme rasionalitas-emosi. Keputusan manusia berakar pada perasaan biologis tubuh. Mengisolasi otak memutus jembatan biologis yang memberi rasa dan nilai pada persepsi.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Keterjangkaran Raga di Dunia</h4>
+      <p>Merleau-Ponty menyatakan bahwa tubuh adalah jangkar kesadaran kita (<em>anchorage in a world</em>). Melalui gerak otot dan sentuhan kulitlah makna ruang, waktu, dan kehadiran orang lain mewujud.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Pikiran sebagai Perangkat Lunak (<em>Software</em>)</h4>
+      <p>Penganut AI klasik memandang otak sebagai perangkat keras (<em>hardware</em>). Jika input hormon dan sensorik disimulasikan secara sempurna melalui kode digital, fungsionalis berpendapat pengalaman emosi penuh dapat dipulihkan.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa Hendra mengalami kehampaan emosi yang mendalam setelah otaknya dipisahkan dari raga biologisnya menurut teori Antonio Damasio?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena emosi, gairah, dan empati manusia membutuhkan umpan balik biologis dari raga (seperti hormon, detak jantung, dan penanda somatik) yang terputus saat otak diisolasi.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena cairan nutrisi di dalam bejana kaca kekurangan kadar vitamin C alami.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena koneksi kabel serat optik internet mengalami gangguan latensi jaringan.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena kamera optik museum tidak mampu merekam warna hitam dan putih secara bersamaan.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah dari pernyataan berikut yang mendukung pandangan bahwa 'manusia bukan sekadar otak di dalam bejana'?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Sistem saraf usus (enteric nervous system) dan mikrobioma secara aktif memengaruhi suasana hati dan kondisi kejiwaan manusia.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Pengalaman mencintai dan berempati melibatkan respon fisik nyata seperti sentuhan kulit, tatapan mata, dan resonansi detak napas.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Semua jenis komputer mikro di dunia memiliki kemampuan untuk melahirkan anak biologis.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Kognisi manusia terikat erat pada kemampuan tubuh fisik berinteraksi dan bergerak di lingkungan ruang nyata (<em>embodied cognition</em>).</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Pernahkah Anda menyadari bagaimana kondisi fisik tubuh Anda (seperti kelelahan, rasa lapar, atau pelukan hangat) secara langsung membentuk cara Anda berpikir dan menilai orang lain?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Damasio membuktikan bahwa kesadaran afektif manusia berakar pada sinyal raga somatik; tanpa tubuh biologis, nalar otak terisolasi kehilangan dimensi rasa kemanusiaannya.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Damasio membuktikan bahwa kesadaran afektif manusia berakar pada sinyal raga somatik; tanpa tubuh biologis, nalar otak terisolasi kehilangan dimensi rasa kemanusiaannya.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C keliru secara biologis dan teknologi karena komputer bukanlah organisme hidup yang mampu bereproduksi.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C keliru secara biologis dan teknologi karena komputer bukanlah organisme hidup yang mampu bereproduksi.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83e\udde0 Ambisi Reduksi Intelektual</h4><p>Anda melihat nalar murni sebagai puncak eksistensi. Namun waspadalah, tanpa kehangatan raga, keabadian intelek hanyalah penjara es yang sunyi dari cinta.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83e\uddec Syukur atas Raga yang Bernapas</h4><p>Anda memeluk keutuhan kemanusiaan Anda. Raga yang lelah, detak jantung yang berdebar, dan sentuhan jemari adalah mahakarya yang memberi warna pada eksistensi jiwa Anda.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_038_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

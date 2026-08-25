@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simfoni Warna yang Tercium — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Subjektivisme vs Objektivisme Nilai</span>
+      <span style="color:var(--accent-terracotta);">Hume vs Kant pada Estetika</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Simfoni Warna yang Tercium</h1>
+      <p class="hero-subtitle">
+        Ketika spesies lain mencium cahaya dan melihat suara musik, sadarlah manusia bahwa panca indra kita hanyalah antarmuka evolusioner, bukan cermin mutlak realitas.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Dr. Aris adalah utusan diplomatik manusia pertama yang mendarat di planet peradaban <em>Bangsa Sola</em>. Secara biologis dan kecerdasan, makhluk Sola sangat mirip dengan manusia, namun struktur apparatus sensorik saraf mereka mengalami arsitektur silang (<em>cross-modal wiring</em>).
+        </p>
+        <p>
+          Bagi bangsa Sola, spektrum cahaya elektromagnetik yang dilihat manusia sebagai warna ditangkap oleh reseptor penciuman mereka: langit senja yang merah jingga <em>tercium sebagai aroma kayu manis dan mawar</em>, sedangkan warna biru laut <em>tercium sebagai aroma jeruk sitrus segar</em>.
+        </p>
+        <p>
+          Sebaliknya, gelombang getaran akustik ditangkap oleh korteks visual mereka: ketika Simfoni Kesembilan Beethoven dimainkan, bangsa Sola tidak mendengar nada apa pun, melainkan <em>melihat tarian kembang api geometris multi-warna yang memukau di udara</em>.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Pencerahan Epistemik Dr. Aris</div>
+          <p>"Selama ini manusia mengira bahwa mawar itu 'pada hakikatnya berwarna merah' dan musik itu 'pada hakikatnya bersuara merdu'.<br>
+          Kini aku menyadari bahwa alam semesta objektif sesungguhnya hanyalah lautan gelombang foton dan osilasi partikel materiil yang bisu dan tak berwarna! Warna merah dan melodi musik hanyalah antarmuka grafis (<em>user interface</em>) yang diciptakan otak biologis kita untuk bertahan hidup!"</p>
+        </div>
+        <p>
+          Sebagaimana Teori Antarmuka Persepsi (<em>The Interface Theory of Perception</em>) karya Donald Hoffman dan Immanuel Kant (<em>Ding an sich</em>): apa yang kita persepsikan bukanlah realitas itu sendiri secara telanjang, melainkan ikon-ikon sensorik evolusioner yang memandu tindakan kita di dunia.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Realisme Naif vs Konstruktivisme Sensorik</h3>
+            <p class="fork-desc">Apakah panca indra manusia memperlihatkan realitas alam semesta sebagaimana adanya?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🖥️ Teori Antarmuka Persepsi (Hoffman & Kant)</span></div>
+              <p class="fork-subtext">Indra adalah antarmuka visual adaptif; warna dan suara adalah konstruksi internal kesadaran kita.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>🌍 Realisme Langsung (Direct Realism)</span></div>
+              <p class="fork-subtext">Indra mencerminkan properti fisik dunia nyata secara objektif terlepas dari perbedaan apparatus persepsi.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Teori Antarmuka Persepsi Donald Hoffman (2019)</h4>
+          <p>Hoffman dalam <em>The Case Against Reality</em> membuktikan melalui simulasi evolusi bahwa seleksi alam memilih persepsi yang memaksimalkan kebugaran (<em>fitness</em>), bukan persepsi yang mencerminkan kebenaran objektif (<em>truth</em>).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Kualitas Primer vs Sekunder John Locke</h4>
+          <p>Locke membedakan kualitas primer (bentuk, gerak, massa yang objektif ada di benda) dan kualitas sekunder (warna, rasa, bau, bunyi yang merupakan produk interaksi indra kita).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Benda-pada-Dirinya Immanuel Kant (Ding an sich)</h4>
+          <p>Kita hanya dapat mengakses fenomena (dunia sebagaimana ia tampak melalui saringan ruang dan waktu budi kita), bukan noumena (hakikat materi semesta tanpa pengamat).</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Fenomena Sinestesia pada Manusia</h4>
+          <p>Kondisi neurologis nyata di mana manusia mendengar warna atau mencicipi bentuk membuktikan plastisitas dan sifat konstruktif dari representasi sensori otak.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Kantianisme Transendental</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Sains Kognitif Evolusioner</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Realisme Kritis John McDowell</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Kacamata Ruang dan Waktu Budi</h4>
+      <p>Kant menyatakan bahwa pengalaman manusia distrukturkan oleh intuisi ruang-waktu bawaan. Perbedaan apparatus sensorik bangsa Sola membuktikan relativitas bentuk penampakan fenomena.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Ikon Desktop Kesadaran</h4>
+      <p>Sains modern memandang persepsi seperti ikon folder biru di layar komputer: ikon tersebut tidak mirip dengan jutaan transistor silikon di dalam CPU, namun sangat fungsional untuk mengoperasikan data.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Keterbukaan terhadap Dunia yang Nyata</h4>
+      <p>McDowell berpendapat bahwa meskipun medium persepsinya berbeda, kedua spesies tetap berhasil melacak dan berinteraksi secara kausal dengan objek materi yang sama di dunia fisik.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa pengamatan Dr. Aris terhadap bangsa Sola (yang mencium cahaya dan melihat musik) meruntuhkan pandangan 'Realisme Naif' (<em>Naive Realism</em>)?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena hal itu membuktikan bahwa kualitas indrawi seperti warna dan nada musik bukan properti fisik intrinsik yang melekat pada benda mati, melainkan konstruksi antarmuka saraf biologis yang diciptakan oleh masing-masing spesies.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Because partitur musik Beethoven dicetak pada kertas naskah yang mudah lapuk.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena pesawat luar angkasa mengalami gangguan kompas navigasi.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena bangsa Sola menolak menandatangani perjanjian perdagangan bilateral.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah dari pernyataan berikut yang merupakan contoh pembedaan antara 'Kualitas Primer' dan 'Kualitas Sekunder' John Locke?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Kecepatan gerak dan jumlah molekul foton cahaya adalah kualitas primer yang objektif.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Sensasi warna merah di mata manusia atau bau kayu manis di hidung bangsa Sola adalah kualitas sekunder subjektif.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Semua planet di luar angkasa secara hukum internasional harus diberi nama dalam bahasa Yunani.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Bentuk geometris dan massa batuan tetap eksis di alam semesta bahkan jika tidak ada satu pun makhluk hidup yang mengamatinya.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Jika seluruh makhluk berkesadaran di alam semesta tiba-tiba punah malam ini, apakah pohon apel di kebun masih berwarna merah dan berbau harum di dalam kegelapan yang sunyi?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Realisme naif menganggap indra mencerminkan realitas secara telanjang; kasus sinestesia membuktikan kualitas sekunder (warna/suara) adalah ciptaan subjektif antarmuka biologis.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Realisme naif menganggap indra mencerminkan realitas secara telanjang; kasus sinestesia membuktikan kualitas sekunder (warna/suara) adalah ciptaan subjektif antarmuka biologis.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C adalah masalah regulasi penamaan astronomi yang tidak memiliki signifikansi ontologis.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C adalah masalah regulasi penamaan astronomi yang tidak memiliki signifikansi ontologis.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83d\udda5\ufe0f Keindahan Antarmuka Kesadaran</h4><p>Anda memahami bahwa otak Anda adalah pelukis agung. Alam semesta menyediakan kanvas partikel bisu, dan jiwa andalah yang memberinya warna dan simfoni nada.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83c\udf0d Kepastian Bumi Objektif</h4><p>Anda memeluk realitas yang teguh. Di balik perbedaan saluran indra, kita semua bernapas dan berpijak pada hukum fisika semesta yang sama.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_081_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

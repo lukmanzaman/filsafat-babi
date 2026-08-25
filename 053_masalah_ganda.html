@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batas Niat pada Jarum Penawar Derita — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Etika Deontologis & Intensi Tindakan</span>
+      <span style="color:var(--accent-terracotta);">Doktrin Efek Ganda (Double Effect)</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Batas Niat pada Jarum Penawar Derita</h1>
+      <p class="hero-subtitle">
+        Doktrin Efek Ganda: ketika tindakan medis yang persis sama dinilai sebagai pembunuhan keji atau belas kasih luhur semata karena niat batin sang dokter.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Dr. Harun adalah dokter kepala instalasi perawatan paliatif rumah sakit kanker. Di hadapannya, terbaring Pak Broto, seorang pasien kanker tulang stadium akhir yang menderita nyeri hebat tak tertahankan yang membuat tubuhnya kejang-kejang setiap menit.
+        </p>
+        <p>
+          Pak Broto memohon dengan air mata bercucuran: <em>"Dokter Harun, tolong suntikkan morfin dosis tinggi sekarang juga untuk mengakhiri penderitaanku dan membunuhku tanpa rasa sakit! Aku tidak sanggup lagi hidup!"</em>
+        </p>
+        <p>
+          Dr. Harun menggeleng tenang dan menjelaskan batas etika kedokteran: <em>"Pak Broto, hukum dan etika melarang saya menyuntikkan obat dengan NIAT untuk membunuh Anda (eutanasia aktif). Namun, etika mengizinkan saya menyuntikkan 50 miligram analgesik kuat dengan NIAT semata-mata untuk meredakan rasa sakit Anda, meskipun saya tahu dengan kepastian seratus persen bahwa efek samping obat itu akan menghentikan detak jantung Anda dalam tiga puluh menit."</em>
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Paradoks Doktrin Efek Ganda</div>
+          <p>Pak Broto menatap jarum suntik di tangan dokter: "Dokter Harun, zat kimianya persis sama, dosisnya 50 miligram, jarumnya sama, dan akibat kematiannya sama-sama pasti terjadi tiga puluh menit lagi. Bagaimana mungkin pikiran rahasia di dalam kepala Anda mampu mengubah tindakan penyuntikan ini dari tindak pembunuhan menjadi kebajikan medis?"</p>
+        </div>
+        <p>
+          Sebagaimana Doktrin Efek Ganda (<em>Doctrine of Double Effect / DDE</em>) yang dirumuskan Thomas Aquinas dan Philippa Foot, ada perbedaan moral mendasar antara <em>Menginginkan suatu akibat buruk sebagai tujuan atau sarana</em> (<em>intended as an end or means</em>) dan <em>Memperkirakan akibat buruk sebagai dampak samping tak terhindarkan</em> (<em>merely foreseen side-effect</em>).
+        </p>
+        <p>
+          Namun bagi para kritikus konsekuensialis, membedakan moralitas tindakan semata dari 'intensi batin' ketika akibat fisiknya diketahui seratus persen pasti adalah bentuk akrobat kemunafikan psikologis.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Doktrin Efek Ganda (Thomas Aquinas)</h3>
+            <p class="fork-desc">Apakah niat batin sang pelaku membedakan nilai moral dari tindakan yang memiliki konsekuensi fisik identik?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🛡️ Doktrin Efek Ganda (Prioritas Intensi Niat)</span></div>
+              <p class="fork-subtext">Niat menentukan moralitas; meredakan derita dengan efek samping kematian sah, membunuh dengan sengaja dilarang.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>⚖️ Konsekuensialisme Kausal Murni</span></div>
+              <p class="fork-subtext">Jika akibat kematian diketahui pasti, membedakan niat adalah akrobat mental; yang penting adalah pencegahan derita.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Doktrin Efek Ganda Thomas Aquinas (Doctrine of Double Effect)</h4>
+          <p>Prinsip etika klasik: tindakan yang memiliki akibat baik dan buruk diperbolehkan jika: (1) tindakan itu sendiri baik/netral, (2) akibat buruk bukan sarana menuju akibat baik, (3) niat murni untuk akibat baik, dan (4) ada alasan proporsional yang kuat.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Dimensi Intensi vs Prediksi (Intended vs Foreseen)</h4>
+          <p>Perbedaan psikologis dan moral antara menginginkan kematian seseorang sebagai sarana mengakhiri sakit vs menoleransi kematian sebagai dampak sampingan tak terelakkan dari obat pereda nyeri.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Penerapan dalam Etika Militer (Kolateral)</h4>
+          <p>DDE digunakan dalam etika perang untuk membedakan antara mengebom pabrik senjata musuh (dengan kematian warga sipil sebagai efek kolateral tak disengaja) dan mengebom warga sipil secara sengaja untuk meneror musuh.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Kritik Kemunafikan Konseptual</h4>
+          <p>Filsuf seperti Jonathan Bennett mengkritik DDE: jika seorang dokter tahu pasti bahwa dosis tersebut mematikan dan tetap memberikannya, mengklaim bahwa ia 'tidak berniat membunuh' adalah pembelaan diri yang rapuh.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Deontologi Skolastik & Bioetika Katolik</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Konsekuensialisme Peter Singer</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Filsafat Aksi G.E.M. Anscombe & Philippa Foot</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Integritas Niat Moral Murni</h4>
+      <p>DDE adalah pilar bioetika tradisional. Larangan membunuh manusia tak bersalah bersifat mutlak; DDE memungkinkan dokter memberikan perawatan paliatif agresif tanpa melanggar sumpah medis.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Kematian demi Belas Kasih (Eutanasia)</h4>
+      <p>Singer menolak kemunafikan DDE. Jika kematian adalah hasil terbaik yang disetujui pasien demi mengakhiri penderitaan sia-sia, mengakhiri hidup secara cepat dan berbelas kasih adalah kewajiban moral yang jujur.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Struktur Intensionalitas Tindakan</h4>
+      <p>Anscombe dalam <em>Intention</em> menunjukkan bahwa deskripsi suatu tindakan manusia tidak dapat dipisahkan dari intensi pelakunya. Menembak target berbeda dengan menembak manusia, meskipun jarum pelatuk ditarik sama.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Berdasarkan 'Doktrin Efek Ganda' (DDE), mengapa pemberian morfin dosis tinggi oleh Dr. Harun diperbolehkan secara etis?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena niat langsung dokter adalah meredakan rasa sakit ekstrem pasien, sementara kematian pasien hanyalah efek samping yang diperkirakan terjadi (<em>foreseen side effect</em>) dan bukan sarana langsung yang diniatkan.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena pasien telah menandatangani surat wasiat pembagian harta warisan.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena obat morfin dapat dibeli tanpa resep dokter di apotek luar.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena pihak rumah sakit kehabisan tempat tidur untuk pasien baru.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah dari empat syarat utama Doktrin Efek Ganda yang wajib dipenuhi agar suatu tindakan dinilai sah secara moral?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Tindakan awal itu sendiri pada hakikatnya harus bersifat baik secara moral atau setidaknya netral.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Akibat buruk tidak boleh menjadi sarana langsung (<em>means</em>) untuk mencapai akibat baik.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Pelaku wajib mendapatkan kompensasi finansial yang besar atas tindakannya.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Terdapat alasan yang proporsional dan sangat mendesak untuk menoleransi terjadinya akibat buruk tersebut.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Apakah menurut Anda niat batin seseorang di dalam hatinya benar-benar membedakan kebaikan suatu perbuatan, jika hasil akhir nyata dari perbuatan itu tetap persis sama?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>DDE membenarkan tindakan jika niat langsung pelaku (<em>intention</em>) adalah kebaikan (meredakan nyeri), dan keburukan (kematian) bukan merupakan sarana yang sengaja dituju untuk mencapai kebaikan tersebut.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. DDE membenarkan tindakan jika niat langsung pelaku (<em>intention</em>) adalah kebaikan (meredakan nyeri), dan keburukan (kematian) bukan merupakan sarana yang sengaja dituju untuk mencapai kebaikan tersebut.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C keliru karena kompensasi finansial tidak ada hubungannya dengan syarat keabsahan moral Doktrin Efek Ganda.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C keliru karena kompensasi finansial tidak ada hubungannya dengan syarat keabsahan moral Doktrin Efek Ganda.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83d\udee1\ufe0f Kesucian Niat Batin</h4><p>Anda memandang bahwa moralitas manusia bermuara pada kejujuran hati nurani. Niat murni untuk berbelas kasih membedakan tabib penyembuh dari pembunuh berdarah dingin.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\u2696\ufe0f Kejujuran Konsekuensi Nyata</h4><p>Anda menolak persembunyian di balik kata-kata niat. Di hadapan kepastian akibat maut, etika sejati menuntut keberanian mengakui tanggung jawab atas hasil nyata tindakan kita.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_053_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>

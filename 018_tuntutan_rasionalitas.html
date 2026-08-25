@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuntutan Dingin Sang Nalar — Eksperimen Pemikiran Filosofis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F9F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #F4F0E8;
+      --border-subtle: #E6DFD3;
+      --border-strong: #D3C9B8;
+      --text-main: #1F1D1A;
+      --text-muted: #6B6457;
+      --accent-terracotta: #A6442E;
+      --accent-amber: #B45309;
+      --accent-olive: #3F5E38;
+      --accent-ink: #1B2430;
+      --shadow-sm: 0 2px 8px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      padding: 0 20px 80px;
+    }
+    .progress-bar-fixed {
+      position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      z-index: 1000; transition: width 0.1s ease;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 55px);
+      box-shadow: var(--shadow-md);
+      margin-top: 30px;
+    }
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #FBF0ED; color: var(--accent-terracotta); border: 1px solid rgba(166,68,46,0.2);
+    }
+    .hero-header { text-align: center; margin-bottom: 35px; }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 36px);
+      color: var(--accent-ink); line-height: 1.25; margin-bottom: 12px; font-weight: 700;
+    }
+    .hero-subtitle {
+      font-family: 'Newsreader', serif; font-size: 18px; font-style: italic;
+      color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.5;
+    }
+    
+    .narrative-body {
+      font-family: 'Newsreader', serif; font-size: 18.5px; line-height: 1.85; color: #2A2723;
+    }
+    .narrative-body p { margin-bottom: 20px; font-weight: 400; }
+    .dialogue-box {
+      background: #F8F6F0; border-left: 3px solid var(--accent-terracotta);
+      padding: 16px 20px; margin: 22px 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; line-height: 1.65;
+    }
+    .dialogue-speaker {
+      font-weight: 700; color: var(--accent-terracotta); font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+
+    .fork-card {
+      background: #FAF7F2; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 28px; margin: 40px 0; box-shadow: var(--shadow-sm);
+    }
+    .fork-header { text-align: center; margin-bottom: 20px; }
+    .fork-title {
+      font-family: 'Cinzel', serif; font-size: 20px; color: var(--accent-ink); margin-bottom: 6px;
+    }
+    .fork-desc { font-size: 14px; color: var(--text-muted); }
+    .fork-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    }
+    @media (max-width: 640px) { .fork-options { grid-template-columns: 1fr; } }
+    .fork-btn {
+      background: #FFF; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 16px 18px; text-align: left; cursor: pointer; transition: all 0.2s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fork-btn:hover {
+      border-color: var(--accent-terracotta); box-shadow: var(--shadow-md); transform: translateY(-2px);
+    }
+    .fork-label { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 4px; }
+    .fork-subtext { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .fork-feedback {
+      margin-top: 20px; padding: 16px; border-radius: var(--radius-md);
+      background: #FFF; border: 1px solid var(--border-subtle); display: none;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: 19px; color: var(--accent-ink);
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+      margin: 40px 0 22px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .reflection-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px;
+    }
+    @media (max-width: 640px) { .reflection-grid { grid-template-columns: 1fr; } }
+    .reflection-card {
+      background: #FFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .reflection-card h4 {
+      font-size: 14px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 6px;
+    }
+    .reflection-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    .lens-tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 18px;
+    }
+    .lens-tab-btn {
+      padding: 8px 16px; background: none; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .lens-tab-btn.active {
+      color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta);
+    }
+    .lens-content {
+      background: var(--bg-surface-soft); border-radius: var(--radius-md); padding: 20px;
+      border: 1px solid var(--border-subtle); display: none;
+    }
+    .lens-content.active { display: block; }
+    .lens-content h4 { font-size: 15px; color: var(--accent-ink); margin-bottom: 6px; }
+    .lens-content p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    .quiz-card {
+      background: #FFF; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 22px; margin-bottom: 20px;
+    }
+    .quiz-question { font-weight: 700; font-size: 14.5px; color: var(--accent-ink); margin-bottom: 14px; line-height: 1.5; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 9px;
+      font-size: 14px; line-height: 1.55; cursor: pointer; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: #FFF; transition: all 0.15s ease;
+      user-select: none;
+    }
+    .quiz-option:hover {
+      background: var(--bg-surface-soft); border-color: var(--border-medium);
+    }
+    .quiz-option:has(input:checked) {
+      border-color: var(--accent-terracotta); background: #FDF9F7;
+    }
+    .quiz-option input[type="radio"],
+    .quiz-option input[type="checkbox"] {
+      appearance: auto;
+      margin: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-terracotta);
+    }
+    .quiz-option span {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .quiz-btn {
+      background: var(--accent-ink); color: #FFF; border: none; padding: 9px 20px;
+      border-radius: var(--radius-full); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .quiz-feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px;
+      line-height: 1.55; display: none;
+    }
+    .quiz-feedback.success { background: #EDF4EA; border: 1px solid rgba(63,94,56,0.3); color: var(--accent-olive); }
+    .quiz-feedback.error { background: #FDF1EE; border: 1px solid rgba(166,68,46,0.3); color: var(--accent-terracotta); }
+
+    .journal-box {
+      margin-top: 35px; padding: 22px; background: #FFF9F2; border: 1px dashed var(--accent-amber);
+      border-radius: var(--radius-md);
+    }
+    .journal-box h4 { font-size: 14.5px; color: var(--accent-amber); margin-bottom: 6px; }
+    .journal-textarea {
+      width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+      resize: vertical; background: #FFF;
+    }
+    .journal-save-btn {
+      margin-top: 8px; background: var(--accent-amber); color: #FFF; border: none;
+      padding: 7px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .journal-saved-hint { font-size: 11.5px; color: var(--accent-olive); margin-left: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-fixed" id="reading-bar"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <span class="badge">Eksperimen Pemikiran</span>
+      <span>Epistemologi Rasionalitas Praktis</span>
+      <span style="color:var(--accent-terracotta);">David Hume & Rasionalitas Tindakan</span>
+    </nav>
+
+    <header class="hero-header">
+      <h1 class="hero-title">Tuntutan Dingin Sang Nalar</h1>
+      <p class="hero-subtitle">
+        Ketika logika mampu menunjukkan jalan paling efisien menuju tujuan, namun tak berdaya menghakimi apakah hasrat terdalam manusia itu sendiri masuk akal atau gila.
+      </p>
+    </header>
+
+    <!-- NARRATIVE BODY -->
+    <article class="narrative-body">
+      
+        <p>
+          Dr. Sofia adalah konsultan strategi optimasi keputusan paling bergengsi di ibukota. Reputasinya dibangun di atas disiplin nalar yang dingin: ia tidak pernah membiarkan bias emosi atau sentimentalitas mengaburkan kalkulasi efisiensi logis kliennya.
+        </p>
+        <p>
+          Suatu hari, seorang miliarder eksentrik bernama Winata menyewanya untuk merancang rencana hidup sepuluh tahun ke depan. Winata memiliki kekayaan puluhan triliun rupiah, tubuh yang bugar, dan kecerdasan analitis yang tajam.
+        </p>
+        <p>
+          Namun tujuan akhir yang diajukan Winata membuat Sofia tercengang: Winata ingin mengalokasikan seratus persen kekayaannya untuk membangun sebuah menara kubus obsidian hitam setinggi lima ratus meter di tengah gurun terpencil yang sama sekali tidak memiliki fungsi ekonomi, seni, sosial, ataupun tempat tinggal. Ia berniat menghabiskan sisa umurnya di puncak menara itu sambil menggoreskan garis-garis lurus di dinding batu setiap pagi.
+        </p>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">Perdebatan Nalar Sofia dan Winata</div>
+          <p>"Pak Winata, rencana ini sama sekali tidak rasional! Anda bisa menggunakan dana ini untuk membasmi kelaparan, mendanai riset kanker, atau melipatgandakan aset bisnis!" seru Sofia.<br>
+          Winata tersenyum tenang: "Dokter Sofia, nalar Anda dapat menunjukkan cara paling murah dan cepat membangun menara batu itu. Tapi tunjukkan kepada saya satu hukum logika formal yang membuktikan bahwa 'menolong orang' secara inheren lebih rasional daripada 'membangun batu obsidian'?"</p>
+        </div>
+        <p>
+          Sofia terbungkam. Sebagaimana yang dirumuskan David Hume berabad-abad silam, nalar manusia hanyalah pelayan bagi hasrat batin (<em>slave of the passions</em>). Nalar dapat memberitahu kita bagaimana cara mencapai sasaran, namun nalar tidak pernah bisa menentukan tujuan akhir mana yang wajib kita hasrati.
+        </p>
+        <p>
+          Menginginkan kehancuran dunia demi mencegah jari yang tergores, atau membuang seluruh kekayaan demi menumpuk batu di gurun pasir, bukanlah kekeliruan logika matematika—itu adalah misteri hasrat dasar manusia yang berada di luar jangkauan sang nalar.
+        </p>
+        
+    </article>
+
+    <!-- FORK DECISION SIMULATOR -->
+    
+        <section class="fork-card">
+          <div class="fork-header">
+            <h3 class="fork-title">Eksperimen Keputusan: Batas Rasionalitas Instrumental (Hume)</h3>
+            <p class="fork-desc">Apakah nalar mampu menentukan nilai intrinsik dari suatu tujuan hidup manusia?</p>
+          </div>
+          <div class="fork-options">
+            <button class="fork-btn" onclick="triggerFork('opt1')">
+              <div class="fork-label"><span>🧭 Rasionalitas Instrumental Humean</span></div>
+              <p class="fork-subtext">Nalar hanya alat penghitung sarana; hasrat dan tujuan akhir murni bersumber dari dorongan non-rasional.</p>
+            </button>
+            <button class="fork-btn" onclick="triggerFork('opt2')">
+              <div class="fork-label"><span>🏛️ Rasionalisme Nilai Substantif (Kantian)</span></div>
+              <p class="fork-subtext">Nalar praktis murni mampu mendiktekan tujuan moral mana yang wajib dan bermartabat untuk dikejar.</p>
+            </button>
+          </div>
+          <div class="fork-feedback" id="fork-feedback-box"></div>
+        </section>
+        
+
+    <!-- 4 REFLECTION POINTS -->
+    <h3 class="section-title">Poin-Poin Perenungan Filosofis</h3>
+    <div class="reflection-grid">
+      
+        <div class="reflection-card">
+          <h4>1. Diktum David Hume tentang Nalar dan Hasrat</h4>
+          <p>"Nalar adalah, dan seharusnya hanyalah hamba bagi hasrat, dan tak pernah bisa mengklaim tugas lain selain melayani dan mematuhi hasrat tersebut."</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>2. Rasionalitas Instrumental vs Substantif</h4>
+          <p>Rasionalitas instrumental menilai efisiensi sarana (<em>means</em>) untuk mencapai tujuan (<em>ends</em>). Menilai keabsahan tujuan itu sendiri membutuhkan kerangka nilai moral yang tidak tereduksi oleh logika formal murni.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>3. Bukan Irasional, Melainkan Non-Rasional</h4>
+          <p>Menyukai rasa vanila daripada cokelat, atau memilih hidup sunyi daripada pesta, bukanlah hal yang irasional (bertentangan dengan nalar), melainkan preferensi dasar non-rasional.</p>
+        </div>
+        
+        <div class="reflection-card">
+          <h4>4. Krisis Makna Hidup Modern</h4>
+          <p>Masyarakat modern sangat ahli dalam efisiensi teknologi dan kalkulasi ekonomi (sarana), namun sering kali hampa dan kebingungan dalam menentukan arah tujuan hidup yang bermakna.</p>
+        </div>
+        
+    </div>
+
+    <!-- 3-LENS DIALECTICAL SWITCHER -->
+    <h3 class="section-title">3 Lensa Dialektika Analisis</h3>
+    <div class="lens-tabs">
+      <button class="lens-tab-btn active" onclick="switchLens('lens-1', this)">Emotivisme & Skeptisisme David Hume</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-2', this)">Rasionalisme Praktis Immanuel Kant</button>
+      <button class="lens-tab-btn" onclick="switchLens('lens-3', this)">Filsafat Nilai Max Weber</button>
+    </div>
+
+    <div class="lens-content active" id="lens-1">
+      <h4>Batas Kompetensi Nalar Manusia</h4>
+      <p>Hume menegaskan bahwa pertimbangan moral dan hasrat berakar pada sentimen batin (<em>passions</em>). Tidak ada kontradiksi logika dalam memilih kehancuran dunia daripada rasa sakit pada jari kelingking.</p>
+    </div>
+
+    <div class="lens-content" id="lens-2">
+      <h4>Nalar Praktis sebagai Penentu Nilai</h4>
+      <p>Kant menentang Hume dengan menyatakan bahwa nalar praktis murni menetapkan Hukum Moral Kategoris. Kehendak yang rasional secara niscaya harus menghormati martabat kemanusiaan, bukan sekadar melayani nafsu buta.</p>
+    </div>
+
+    <div class="lens-content" id="lens-3">
+      <h4>Rasionalitas Formal vs Substantif</h4>
+      <p>Weber menganalisis modernitas sebagai 'kandang besi' (<em>iron cage</em>) rasionalitas birokrasi formal yang sangat canggih mengelola cara kerja, tetapi kehilangan kepastian tentang nilai-nilai substantif tertinggi.</p>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h3 class="section-title">Kuis Evaluasi Pemahaman</h3>
+    
+        <div class="quiz-card">
+          <div class="quiz-question">1. Mengapa menurut filsafat David Hume, keputusan Winata membangun menara obsidian di gurun tidak dapat dicap sebagai 'kontradiksi logika'?</div>
+          
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="A">
+              <span><strong>A.</strong> Karena nalar bertugas menguji ketepatan sarana untuk mencapai tujuan, sementara tujuan akhir itu sendiri lahir dari preferensi hasrat yang berada di luar wilayah logika benar/salah.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="B">
+              <span><strong>B.</strong> Karena menara obsidian terbukti memiliki daya tarik wisata yang menghasilkan laba besar.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="C">
+              <span><strong>C.</strong> Karena Winata menggunakan bahan bangunan ramah lingkungan yang telah teruji.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="D">
+              <span><strong>D.</strong> Karena pemerintah kota telah menerbitkan izin mendirikan bangunan di kawasan gurun.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q1()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+        
+        <div class="quiz-card">
+          <div class="quiz-question">2. (Pilihan Majemuk) Manakah pernyataan yang membedakan antara tindakan 'irasional' dan pilihan 'non-rasional'?</div>
+          
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="A">
+              <span><strong>A.</strong> Pilihan non-rasional adalah preferensi nilai dasar (seperti menyukai rasa mangga) yang tidak memerlukan pembuktian matematika.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="B">
+              <span><strong>B.</strong> Tindakan irasional adalah bertindak bertentangan dengan sarana terbaik yang diketahui untuk mencapai tujuan yang diinginkan sendiri.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="C">
+              <span><strong>C.</strong> Semua orang yang tidak mengejar keuntungan uang tunai otomatis bertindak secara irasional.</span>
+            </label>
+            
+            <label class="quiz-option">
+              <input type="checkbox" name="q2" value="D">
+              <span><strong>D.</strong> Nalar menjadi irasional ketika ia melanggar prinsip non-kontradiksi dalam proses penalaran logis.</span>
+            </label>
+            
+          <button class="quiz-btn" onclick="checkQuiz_q2()">Periksa Jawaban</button>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+        
+
+    <!-- JOURNAL REFLECTION -->
+    <div class="journal-box">
+      <h4>📓 Jurnal Refleksi Mandiri</h4>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        Apakah tujuan hidup terbesar yang Anda kejar saat ini dapat dibuktikan kebenarannya secara matematika murni, ataukah ia lahir dari bisikan nurani dan hasrat batin yang Anda pilih untuk imani?
+      </p>
+      <textarea class="journal-textarea" id="journal-input" placeholder="Tuliskan perenungan filosofis Anda di sini..."></textarea>
+      <div>
+        <button class="journal-save-btn" onclick="saveJournal()">Simpan Catatan Lokal</button>
+        <span class="journal-saved-hint" id="journal-hint">✓ Tersimpan otomatis di peramban Anda.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Reading Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-bar').style.width = scrolled + '%';
+    });
+
+    // Lens Switcher
+    function switchLens(lensId, btn) {
+      document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lens-content').forEach(c => c.classList.remove('active'));
+      const activeBtn = btn || (window.event && window.event.target ? window.event.target.closest('.lens-tab-btn') : null);
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetContent = document.getElementById(lensId);
+      if (targetContent) targetContent.classList.add('active');
+    }
+
+    
+            function checkQuiz_q1() {
+              const selected = document.querySelector('input[name="q1"]:checked');
+              const fb = document.getElementById('q1-feedback');
+              fb.style.display = 'block';
+              if (!selected) {
+                fb.className = 'quiz-feedback error';
+                fb.innerText = 'Silakan pilih salah satu opsi jawaban terlebih dahulu!';
+                return;
+              }
+              if (selected.value === 'A') {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = "<strong>Tepat Sekali! (Opsi A)</strong><br>Bagi Hume, akal budi tidak menetapkan tujuan akhir; akal hanya membantu kita mencapai apa pun yang kita inginkan. Selama Winata membangun menara tersebut secara efisien tanpa salah hitung, tindakannya rasional secara instrumental.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = "<strong>Kurang Tepat.</strong><br>Jawaban yang tepat adalah <strong>A</strong>. Bagi Hume, akal budi tidak menetapkan tujuan akhir; akal hanya membantu kita mencapai apa pun yang kita inginkan. Selama Winata membangun menara tersebut secara efisien tanpa salah hitung, tindakannya rasional secara instrumental.";
+              }
+            }
+            
+
+            function checkQuiz_q2() {
+              const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value).sort();
+              const fb = document.getElementById('q2-feedback');
+              fb.style.display = 'block';
+              const correct = ["A", "B", "D"];
+              const isCorrect = JSON.stringify(checked) === JSON.stringify(correct);
+              if (isCorrect) {
+                fb.className = 'quiz-feedback success';
+                fb.innerHTML = '<strong>Luar Biasa! Jawaban Anda Benar (' + correct.join(', ') + ').</strong><br>' + "Opsi C keliru karena mengejar nilai seni, spiritualitas, atau ketenangan batin adalah preferensi nilai yang sah dan bukan kegagalan logika.";
+              } else {
+                fb.className = 'quiz-feedback error';
+                fb.innerHTML = '<strong>Jawaban Belum Lengkap/Tepat.</strong><br>Kombinasi yang benar adalah <strong>' + correct.join(', ') + '</strong>. ' + "Opsi C keliru karena mengejar nilai seni, spiritualitas, atau ketenangan batin adalah preferensi nilai yang sah dan bukan kegagalan logika.";
+              }
+            }
+            
+
+        function triggerFork(type) {
+          const box = document.getElementById('fork-feedback-box');
+          box.style.display = 'block';
+          if (type === 'opt1') {
+            box.innerHTML = "<h4 style=\"color:var(--accent-olive); margin-bottom:4px;\">\ud83e\udded Penerimaan Hasrat Manusiawi</h4><p>Anda mengakui bahwa nalar adalah instrumen penuntun, namun api yang menggerakkan kehidupan adalah hasrat, cinta, dan pilihan nilai batin.</p>";
+          } else {
+            box.innerHTML = "<h4 style=\"color:var(--accent-terracotta); margin-bottom:4px;\">\ud83c\udfdb\ufe0f Tuntutan Nalar Objektif</h4><p>Anda percaya bahwa ada tujuan hidup yang secara objektif lebih mulia dan rasional daripada yang lain. Nalar harus mampu menertibkan hasrat yang liar.</p>";
+          }
+        }
+        
+
+    // LocalStorage Journal
+    const STORAGE_KEY = 'reimagined_story_018_journal';
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById('journal-input').value = saved;
+    });
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value;
+      localStorage.setItem(STORAGE_KEY, val);
+      const hint = document.getElementById('journal-hint');
+      hint.style.display = 'inline';
+      setTimeout(() => hint.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>
